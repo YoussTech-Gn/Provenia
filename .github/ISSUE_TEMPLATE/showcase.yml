@@ -1,0 +1,56 @@
+name: Show what you built
+description: A real interface you made with Provenia. Share a link, the agent you used, screenshots, and what the audit caught.
+title: "Showcase: "
+labels:
+  - showcase
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This repository does not host a gallery. A showcase issue is the public record.
+
+        Post work you are allowed to show. A failed check or a skipped render is useful. Leave out invented metrics, quotes, and logos.
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: Repository, pull request, deployed page, or design file that a reader can open.
+      placeholder: "https://"
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent used
+      placeholder: "Claude Code, Cursor, Codex CLI, Windsurf, Gemini CLI, ChatGPT, or Claude on the web"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Instruction version
+      description: The version of SKILL.md you gave the agent.
+      placeholder: "3.2"
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag images into this box. Note the viewport or device for each shot. Label sample content when the UI contains it.
+    validations:
+      required: false
+  - type: textarea
+    id: audit
+    attributes:
+      label: What the audit caught
+      description: Name a check that failed, a value that changed after you inspected the render, or a check that stayed skipped and why.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Sharing
+      options:
+        - label: I can share this link and these images in a public GitHub issue.
+          required: true

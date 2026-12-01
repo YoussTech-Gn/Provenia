@@ -1,0 +1,28 @@
+# Provenia
+
+> Agent-independent design skill. Study visual references, extract their design language, synthesize one original interface, and verify every design value against evidence.
+
+Provenia is one Markdown instruction file, version 3.2. It has no package, server, or required agent. An agent that can read the file can follow it. What the agent can finish depends on the tools it actually has. Rendered checks count only when a render was inspected.
+
+The skill classifies each design value as measured, inferred, derived, designed, or unknown. Unknown values stay unimplemented. One product gets one identity and one signature. The agent reports checks it did not run as skipped.
+
+## Start
+
+- [README](https://github.com/YoussTech-Gn/Provenia/blob/Master/README.md): How to load the skill, what a session can verify, and the limits of the file.
+- [Skill instructions](https://github.com/YoussTech-Gn/Provenia/blob/Master/skills/provenia/SKILL.md): The complete workflow. Read this file before designing.
+- [Raw skill file](https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/skills/provenia/SKILL.md): Plain text, including the YAML frontmatter, for an agent that can fetch a URL.
+
+## Use
+
+- [Example prompts](https://github.com/YoussTech-Gn/Provenia/blob/Master/examples/README.md): Briefs to paste after the skill is loaded. Prompts only. This repository has no sample designs.
+- [AGENTS.md](https://github.com/YoussTech-Gn/Provenia/blob/Master/AGENTS.md): How a coding agent working inside this repository should use the skill and change the repo.
+
+## Optional
+
+- [Changelog](https://github.com/YoussTech-Gn/Provenia/blob/Master/CHANGELOG.md): 3.2.0 is the first version in git history. Earlier drafts are not stored here.
+- [Contributing](https://github.com/YoussTech-Gn/Provenia/blob/Master/CONTRIBUTING.md): How to propose a change to the skill or the docs.
+- [Code of conduct](https://github.com/YoussTech-Gn/Provenia/blob/Master/CODE_OF_CONDUCT.md): Short form of Contributor Covenant 2.1.
+- [Security](https://github.com/YoussTech-Gn/Provenia/blob/Master/SECURITY.md): How to report a problem in the instruction file privately.
+- [Citation](https://github.com/YoussTech-Gn/Provenia/blob/Master/CITATION.cff): Citation metadata for the 3.2.0 text.
+- [License](https://github.com/YoussTech-Gn/Provenia/blob/Master/LICENSE): MIT, copyright YoussTech.
+- [Sharing copy](https://github.com/YoussTech-Gn/Provenia/blob/Master/docs/SHARING.md): Draft posts and the GitHub settings the maintainer still sets by hand.

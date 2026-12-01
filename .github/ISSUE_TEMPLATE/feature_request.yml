@@ -1,0 +1,44 @@
+name: Feature request
+description: A change to the shared skill, or to the docs around it, that other users of the file would share.
+title: "Feature: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A need that belongs to one product is a line in that task's brief. Propose a skill change when every user of `SKILL.md` should inherit it.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What goes wrong with the current instructions or repository files?
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed change
+      description: Describe the behavior you want an agent to follow.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it belongs
+      description: Client-specific commands stay in the README. The skill stays one Markdown file.
+      options:
+        - skills/provenia/SKILL.md
+        - README or other docs
+        - Example prompt
+        - Issue forms or community files
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: non-goals
+    attributes:
+      label: What this change should leave alone
+      description: Name anything the proposal must not require, such as a vendor, a model, an API key, or a claim of measured quality.
+    validations:
+      required: false

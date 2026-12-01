@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Provenia usage guide
+    url: https://github.com/YoussTech-Gn/Provenia/blob/Master/README.md
+    about: How to load the skill, what a session can verify, and the limits of the file.
+  - name: Ask a question in Discussions
+    url: https://github.com/YoussTech-Gn/Provenia/discussions
+    about: Available after Discussions are enabled in repository settings. Until then, open a normal issue.
