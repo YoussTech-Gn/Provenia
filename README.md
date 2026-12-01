@@ -147,6 +147,7 @@ Static screenshots do not uniquely establish font identity, authored shadow para
 |---|---|
 | [SKILL.md](skills/provenia/SKILL.md) | Complete, portable design workflow in one file |
 | README.md | Quick start, installation examples, and scope |
+| [AGENTS.md](AGENTS.md) | Guidance for agents maintaining and improving this repository |
 
 No npm package, API key, server, build step, executable script, or client-specific metadata is required. For a minimal native installation, copy only `skills/provenia`.
 
@@ -161,6 +162,8 @@ These were instruction-following checks. End-to-end behavior across different ag
 [Open an issue](https://github.com/YoussTech-Gn/Provenia/issues) with the instruction version, agent/tool capabilities, anonymized brief and references, observed behavior, and what should improve. Include unavailable checks and distinguish measurements from opinions.
 
 Keep one authoritative SKILL.md. Change the brief for a new task; change the skill only when improving the reusable design policy. Keep client-specific setup notes outside the core instructions.
+
+For future repository work, have your agent read [AGENTS.md](AGENTS.md) first. It covers file responsibilities, portability, validation, versioning, and delivery. It is not required when using the skill in another project.
 
 ## License
 
