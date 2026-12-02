@@ -14,7 +14,7 @@ body:
     id: version
     attributes:
       label: Instruction version
-      description: The version printed at the top of SKILL.md. The current file is 3.2.
+      description: The version printed at the top of SKILL.md.
       placeholder: "3.2"
     validations:
       required: true

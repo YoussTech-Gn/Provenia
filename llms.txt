@@ -2,7 +2,7 @@
 
 > Agent-independent design skill. Study visual references, extract their design language, synthesize one original interface, and verify every design value against evidence.
 
-Provenia is one Markdown instruction file, version 3.2. It has no package, server, or required agent. An agent that can read the file can follow it. What the agent can finish depends on the tools it actually has. Rendered checks count only when a render was inspected.
+Provenia is one Markdown instruction file. It has no package, server, or required agent. An agent that can read the file can follow it. What the agent can finish depends on the tools it actually has. Rendered checks count only when a render was inspected.
 
 The skill classifies each design value as measured, inferred, derived, designed, or unknown. Unknown values stay unimplemented. One product gets one identity and one signature. The agent reports checks it did not run as skipped.
 

@@ -1,13 +1,12 @@
 # Provenia
 
-[![Instructions 3.2](https://img.shields.io/badge/instructions-v3.2-lightgrey)](skills/provenia/SKILL.md)
 [![MIT license](https://img.shields.io/github/license/YoussTech-Gn/Provenia)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/YoussTech-Gn/Provenia)](https://github.com/YoussTech-Gn/Provenia/commits/Master)
 [![GitHub stars](https://img.shields.io/github/stars/YoussTech-Gn/Provenia)](https://github.com/YoussTech-Gn/Provenia)
 
 Study references. Extract their language. Build an original interface. Verify the result honestly.
 
-**Provenia is an agent-independent design skill.** One Markdown file, [skills/provenia/SKILL.md](skills/provenia/SKILL.md), instruction version 3.2. The same file works with any agent that can receive and follow Markdown. The skill itself requires no vendor rewrite, code dependency, account, model, framework, or operating system.
+**Provenia is an agent-independent design skill.** One Markdown file, [skills/provenia/SKILL.md](skills/provenia/SKILL.md). The same file works with any agent that can receive and follow Markdown. The skill itself requires no vendor rewrite, code dependency, account, model, framework, or operating system.
 
 [Quick start](#quick-start) · [Why it is different](#why-it-is-different) · [Examples](examples/README.md) · [Share it](#share-it)
 

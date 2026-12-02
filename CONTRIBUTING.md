@@ -17,7 +17,7 @@ When design policy changes, update the version label in the skill and add a matc
 
 ## Reports
 
-Include the instruction version (now 3.2), the agent, what that agent could actually do, an anonymized brief, what you observed, and which checks ran. Separate a check that ran from a judgment you made by reading the instructions.
+Include the instruction version (printed in the SKILL.md title), the agent, what that agent could actually do, an anonymized brief, what you observed, and which checks ran. Separate a check that ran from a judgment you made by reading the instructions.
 
 Use the forms:
 
