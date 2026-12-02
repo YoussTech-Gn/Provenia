@@ -1,6 +1,6 @@
 ---
 name: provenia
-description: Study visual references, extract their design language, synthesize one original product identity, and build and inspect the result. Use for reference-led UI design, redesign, design systems, and front-end prototypes. Preserve product behavior, trace design choices, and report verification honestly.
+description: Study visual references, extract their design language, synthesize one original product identity, and build and inspect the result. Use for reference-led UI design, redesign, design systems, and front-end prototypes. Preserve product behavior, trace design choices, and report verification honestly. Do not use for backend or logic changes, copy-only edits, or bug fixes that involve no visual design decision.
 ---
 
 # PROVENIA v3.3: Study → Extract → Synthesize → Apply
