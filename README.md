@@ -264,7 +264,7 @@ It keeps the stack it finds. A standalone HTML file is the default only for a br
 They follow the same instructions. Tools, models, and the references you attach change the result. The shared part is the record: evidence classes, one signature, and checks named honestly.
 
 **What version is this?**  
-The skill file says v3.2. The changelog publishes that text as 3.2.0. Git history in this repository starts on 2026-12-01 and does not contain earlier versions.
+The version is printed in the title of `SKILL.md`. The changelog lists each release. Git history in this repository starts on 2026-12-01 and does not contain earlier versions.
 
 ## Show what you built
 
@@ -277,19 +277,20 @@ There is no gallery in this repository. To show work, open a [Showcase issue](ht
 | `skills/provenia/SKILL.md` | The skill. One file. This is the product. |
 | `README.md` | How to load it, what a session can verify, and the limits. |
 | `examples/` | Prompts to paste. No sample output. |
+| `evals/` | Scenarios and pass criteria for checking an agent. No stored results. |
 | `AGENTS.md` | Instructions for a coding agent working in this repository. |
 | `llms.txt` | Short index for an agent discovering the repo. |
 | `docs/SHARING.md` | Draft posts and GitHub settings the maintainer sets by hand. |
 | `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` | How to propose a change, how to behave, how to report a vulnerability. |
 | `CHANGELOG.md`, `CITATION.cff`, `LICENSE` | History, citation, MIT license. |
 
-For a minimal native installation, copy the `skills/provenia` directory. The skill has no `openai.yaml`, provider adapter, npm manifest, build step, API key, or executable script.
+For a minimal native installation, copy the `skills/provenia` directory. The skill has no `openai.yaml`, provider adapter, npm manifest, build step, API key, or required executable script. An optional contrast helper, `skills/provenia/scripts/wcag_contrast.py`, uses only the Python standard library.
 
 ## Limitations and validation
 
 The portable core uses standard Markdown and minimal Agent Skills frontmatter. Static screenshots cannot uniquely establish font identity, authored shadows, motion timing, or responsive behavior. Reference analysis must distinguish observations from new decisions, and unavailable rendering must remain unverified.
 
-Structural validation and checks for client-specific dependencies were performed on v3.2. The instructions were also exercised against three text scenarios: conversation-only specification, full refinement using generic host tools, and an HTML audit without a renderer. These checks do not prove end-to-end operation in every agent. The skill claims no cross-client quality score, accessibility certification, performance number, or study of real users.
+Structural validation and checks for client-specific dependencies were performed on v3.2, and again on the current version with an automated check of frontmatter, links, anchors, and code fences. The instructions were also exercised against three text scenarios: conversation-only specification, full refinement using generic host tools, and an HTML audit without a renderer. These checks do not prove end-to-end operation in every agent. The skill claims no cross-client quality score, accessibility certification, performance number, or study of real users. The current version was also read through by three separate agent dry runs (a bounded change, Arabic RTL screens, and a text-only specification) against the criteria in [evals/](evals/README.md). Those were instruction-following checks by one model family, graded by the maintainer side, with no rendering; they are not a cross-client test.
 
 Full verification requires the actual output, relevant tools, and recorded inspection conditions. The skill changes neither the host's permissions nor the user's product requirements.
 

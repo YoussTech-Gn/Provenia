@@ -11,6 +11,21 @@ Git history starts on 2026-12-01 with two commits: `dd9ddec` (usage guide) and `
 
 ## [Unreleased]
 
+## [3.3.0] - 2026-12-02
+
+### Added
+
+- Scope tiers in `SKILL.md` (Lite, Spec-only, Full) so bounded tasks do not carry the full paperwork. Honesty rules apply in every tier.
+- Arabic and RTL depth in `C3`: Arabic type choice, line height, digits, connected letters, and icon mirroring.
+- Illustrated proof-table rows, a contrast formula, and a sample audit report in Part D. All are marked hypothetical.
+- Non-trigger sentence in the skill `description`.
+- Optional `skills/provenia/scripts/wcag_contrast.py` (standard library only). The skill does not require it.
+- `evals/`: three scenarios and a trigger list. Inputs and criteria only; no results are stored.
+
+### Changed
+
+- `AGENTS.md` keeps the maintenance rules and adds a design-work section. The version now lives in the `SKILL.md` title, this file, and `CITATION.cff`.
+
 ## [3.2.0] - 2026-12-01
 
 ### Added

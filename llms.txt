@@ -23,6 +23,6 @@ The skill classifies each design value as measured, inferred, derived, designed,
 - [Contributing](https://github.com/YoussTech-Gn/Provenia/blob/Master/CONTRIBUTING.md): How to propose a change to the skill or the docs.
 - [Code of conduct](https://github.com/YoussTech-Gn/Provenia/blob/Master/CODE_OF_CONDUCT.md): Short form of Contributor Covenant 2.1.
 - [Security](https://github.com/YoussTech-Gn/Provenia/blob/Master/SECURITY.md): How to report a problem in the instruction file privately.
-- [Citation](https://github.com/YoussTech-Gn/Provenia/blob/Master/CITATION.cff): Citation metadata for the 3.2.0 text.
+- [Citation](https://github.com/YoussTech-Gn/Provenia/blob/Master/CITATION.cff): Citation metadata for the current release.
 - [License](https://github.com/YoussTech-Gn/Provenia/blob/Master/LICENSE): MIT, copyright YoussTech.
 - [Sharing copy](https://github.com/YoussTech-Gn/Provenia/blob/Master/docs/SHARING.md): Draft posts and the GitHub settings the maintainer still sets by hand.

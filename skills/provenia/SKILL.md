@@ -220,7 +220,9 @@ Run Part D on the actual implementation. Fix failures and rerun affected checks.
 
 **Targets:** Use ≥44×44 CSS px as this skill's preferred web touch target, with comfortable separation, commonly 8 CSS px. This is a design target, not WCAG's universal minimum. Use platform-appropriate units/guidance for native apps. Measure hit areas, not only icons.
 
-**RTL:** Set language/direction and use logical properties. Mirror reading/navigation relationships and directional affordances where meaning requires it. Do not mirror everything: preserve logos, photos, embedded Latin text, numbers, media controls, maps, and chart semantics as appropriate. Decide progress/carousel/gesture direction per component. Use bidi isolation for mixed-direction text. Record VERIFIED, PARTIAL, or NOT_TESTED support per applicable component/motion path with caveats.
+**RTL:** Set language/direction and use logical properties. Mirror reading/navigation relationships and directional affordances where meaning requires it. Do not mirror everything: preserve logos, photos, embedded Latin text, numbers, media controls, maps, and chart semantics as appropriate. Decide progress/carousel/gesture direction per component. Use bidi isolation for mixed-direction text. Record VERIFIED, PARTIAL, or NOT_TESTED support per applicable component/motion path with caveats. VERIFIED needs a rendered check of that component; PARTIAL needs at least one executed check; a code read alone is NOT_TESTED.
+
+**Arabic depth:** Choose Arabic type for the script, not only to match a Latin weight. Pick a family designed for Arabic and record it as DESIGNED unless a reference proves the family; check availability and license before naming one (for example Noto Sans Arabic, IBM Plex Sans Arabic, Cairo, or Noto Naskh Arabic for sustained reading). Arabic often looks smaller than Latin at the same size: compare optically and set size per script. Start body line height near 1.6–1.8 as a candidate and inspect it with diacritics. Do not add letter-spacing, uppercase, italics, or synthetic bold to Arabic, and do not stretch lines with justification or tatweel unless a reference does. Never split connected letters with per-letter spans, partial-word gradients, or tracking. Decide digits per product and locale (Western 0–9 or Arabic-Indic ٠–٩), use one system within a context, keep phone numbers, codes, and amounts consistent, and test mixed-digit strings under bidi isolation. Mirror an icon only when its direction carries meaning (back, forward, progress); keep playback, clocks, checkmarks, and brand marks. Test real Arabic strings with long words and diacritics, not Latin placeholders or reversed Latin text.
 
 **Reading:** Make title → key content → relevant action easy to scan. Use clear verbs. Candidate mobile defaults are body 16 CSS px and labels 12 CSS px, adapted for platform/script/scaling; these do not prove readability. Emphasize critical timer/status/price/error information. Provide accessible names for icons and visible labels where meaning is ambiguous.
 
@@ -260,6 +262,17 @@ Maintain this table for authored visual tokens and consequential decisions:
 |---|---|---|---|---|---|---|
 
 Separate exact observations from approximate measurements. Count evidence classes truthfully. Resolve UNKNOWN implementation values; include justified DESIGNED choices rather than pretending none were needed.
+
+**Illustration only. The values below are hypothetical and are not measurements from any real reference:**
+
+| ID / token | Value / unit | Class | Source / region / locator | Method / derivation / rationale | Used by | Check status |
+|---|---|---|---|---|---|---|
+| `space.row` | 16 px | MEASURED | R1, crop A, three list rows | Three repeated intervals of 16 px at an assumed 1× screenshot; scale not confirmed, so the unit carries uncertainty | list rows | SKIPPED (render not yet inspected) |
+| `color.accent` | #1F6F5C | DESIGNED | B1 (brand green) | Brand color adopted for primary actions; contrast against `color.surface` computed from the actual pair | primary button | PASS (computed ratio recorded in the audit) |
+| `motion.press` | 120 ms | DESIGNED | C2 candidate band | No motion reference exists; chosen from the micro-feedback band | button press | SKIPPED (motion not played) |
+| `type.display` | 28/34 | INFERRED | R1, heading crop | Size inferred from relative scale; family not provable from a screenshot | screen title | NOT_APPLICABLE until a font is chosen |
+
+Exact contrast uses WCAG relative luminance: linearize each sRGB channel c (0–1) as c/12.92 when c ≤ 0.04045, else ((c+0.055)/1.055)^2.4; L = 0.2126·R + 0.7152·G + 0.0722·B; ratio = (L_lighter + 0.05)/(L_darker + 0.05). If the optional `scripts/wcag_contrast.py` from the Provenia repository and a shell are available, run it and record the output as the method. Otherwise compute by hand and say so. The result is MEASURED only for the exact pair supplied.
 
 ## D2. Reverse trace and hardcode scan
 
@@ -304,6 +317,15 @@ End the design record with:
 4. New choices, adaptations, missing reference views, and stand-ins.
 5. Readiness: VERIFIED_FOR_REVIEW, UNVERIFIED_DRAFT, or BLOCKED. VERIFIED_FOR_REVIEW requires applicable required checks to pass; it is not production certification.
 6. Open questions, reproduction steps for blocked checks, and the next concrete action.
+
+**Illustration only. This hypothetical report shows the shape, not a real result:**
+
+1. Scope: Lite tier, one settings screen. Provenance: 9 values (4 MEASURED, 1 INFERRED, 1 DERIVED, 3 DESIGNED), 0 UNKNOWN implementation values.
+2. Results: contrast on 6 changed pairs PASS; hardcode scan of 3 changed files PASS; render at 390 and 320 CSS px SKIPPED (no browser available); keyboard walkthrough SKIPPED.
+3. Fixed: one raw `#fff` literal moved to `color.surface`. Remaining: none known; not tested at 1440 or 1024.
+4. New choices: `motion.press` 120 ms (DESIGNED). Stand-in: placeholder avatar, labeled.
+5. Readiness: UNVERIFIED_DRAFT, because required render checks were skipped.
+6. Next action: run the 390 and 320 CSS px render pass, then repeat the keyboard walkthrough.
 
 Fix failures before claiming a verified result. After changes rerun affected checks; do not repeat unrelated checks without a reason.
 

@@ -1,6 +1,6 @@
 # Sharing Provenia
 
-Drafts you can paste. Each one says what the repository contains today: one instruction file, version 3.2, MIT license, copyright YoussTech. Add a star count, a user count, a quote, or a logo only after that thing is real and you are willing to point at it.
+Drafts you can paste. Each one says what the repository contains today: one instruction file, version 3.3, MIT license, copyright YoussTech. Add a star count, a user count, a quote, or a logo only after that thing is real and you are willing to point at it.
 
 Posting is manual. This file does not submit anything.
 
@@ -19,7 +19,7 @@ https://github.com/YoussTech-Gn/Provenia
 ```text
 I published Provenia, a design skill any coding agent can follow.
 
-It is one instruction file (version 3.2). The agent studies reference screens, extracts the design language, and builds an interface with its own identity. Every type size, color, and space has to trace to a measurement or a documented decision. If the agent cannot render the screen, it has to say the work is unverified.
+It is one instruction file (version 3.3). The agent studies reference screens, extracts the design language, and builds an interface with its own identity. Every type size, color, and space has to trace to a measurement or a documented decision. If the agent cannot render the screen, it has to say the work is unverified.
 
 The README has copy-paste steps for Claude Code, Cursor, Codex CLI, Windsurf, Gemini CLI, and for ChatGPT or Claude on the web if you paste the file.
 
@@ -54,7 +54,7 @@ The skill tells the agent to extract a design language, keep one signature for t
 
 https://github.com/YoussTech-Gn/Provenia
 
-Instruction version 3.2. MIT.
+Instruction version 3.3. MIT.
 ```
 
 ### r/cursor
@@ -96,7 +96,7 @@ Provenia is a Markdown skill the agent has to follow. It studies each reference,
 
 https://github.com/YoussTech-Gn/Provenia
 
-One file, instruction version 3.2, MIT.
+One file, instruction version 3.3, MIT.
 ```
 
 ## Hacker News
@@ -114,7 +114,7 @@ Provenia is one SKILL.md file. An agent reads it and does reference-led UI work:
 
 Design values are classified as measured, inferred, derived, designed, or unknown. Unknown values are not supposed to be implemented. Rendered checks, including a 320 CSS px pass for responsive web, count only when the agent actually rendered the screen. Otherwise the result is an unverified draft.
 
-There is no library, no hosted app, and no benchmark. Instruction version 3.2, MIT.
+There is no library, no hosted app, and no benchmark. Instruction version 3.3, MIT.
 https://github.com/YoussTech-Gn/Provenia
 
 Happy to answer how the evidence classes work and where the skill refuses to claim a result.
@@ -143,7 +143,7 @@ Provenia is one Markdown file you give to a coding agent. It studies your visual
 
 Place the file where your agent loads skills, or paste it into a chat. The README covers Claude Code, Cursor, Codex CLI, Windsurf, Gemini CLI, and ChatGPT or Claude on the web.
 
-Instruction version 3.2. MIT license. This is the first public packaging of the skill.
+Instruction version 3.3. MIT license. This is the first public packaging of the skill.
 ```
 
 First comment:
@@ -174,7 +174,7 @@ These cannot be set from a pull request. Do them on [YoussTech-Gn/Provenia](http
 
 - [ ] **Social preview.** Repository Settings → General → Social preview. The public page is still using GitHub's automatic Open Graph image. Upload a 1280×640 image to replace it. Suggested content: the name Provenia and the line "Study references. Extract a language. Build an original interface. Verify it." Leave out other companies' logos, star counts, quotes, and screenshots of work the project did not produce.
 
-- [ ] **Release v3.2.0.** There is no `v3.2.0` tag yet. After this packaging is on `Master`, open Releases → Draft a new release. Tag `v3.2.0` on `Master`. Title: `Provenia 3.2.0`. Release notes can be the 3.2.0 section of [`CHANGELOG.md`](../CHANGELOG.md). The changelog link for 3.2.0 currently points at commit `6b4e090`, which added the skill file. Tag the `Master` commit you intend to publish.
+- [ ] **Release v3.3.0.** There is no `v3.3.0` tag yet. After this packaging is on `Master`, open Releases → Draft a new release. Tag `v3.3.0` on `Master`. Title: `Provenia 3.3.0`. Release notes can be the 3.3.0 section of [`CHANGELOG.md`](../CHANGELOG.md). The changelog link for 3.2.0 currently points at commit `6b4e090`, which added the skill file. Tag the `Master` commit you intend to publish.
 
 - [ ] **Discussions.** Off. `https://github.com/YoussTech-Gn/Provenia/discussions` returns 404. Turn it on under Repository Settings → General → Features → Discussions. The issue-template contact link points there.
 
