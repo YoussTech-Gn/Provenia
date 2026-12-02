@@ -1,114 +1,95 @@
 # Provenia
 
-**Reference-led UI design for AI agents.**
+[![MIT license](https://img.shields.io/github/license/YoussTech-Gn/Provenia)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/YoussTech-Gn/Provenia)](https://github.com/YoussTech-Gn/Provenia/commits/Master)
+[![GitHub stars](https://img.shields.io/github/stars/YoussTech-Gn/Provenia)](https://github.com/YoussTech-Gn/Provenia)
 
-Give your agent a product brief and visual references. Provenia guides it through studying the references, defining an original design language, building the interface, and reporting what it actually verified.
+Study references. Extract their language. Build an original interface. Verify the result honestly.
 
-Use the same **single-file skill** across agents. Adapt the brief to your project; keep the instructions unchanged.
+**Provenia is an agent-independent design skill.** One Markdown file, [skills/provenia/SKILL.md](skills/provenia/SKILL.md). The same file works with any agent that can receive and follow Markdown. The skill itself requires no vendor rewrite, code dependency, account, model, framework, or operating system.
 
-[Read the skill](skills/provenia/SKILL.md) · [Quick start](#quick-start) · [Installation](#installation) · [Workflow](#the-workflow)
+[Quick start](#quick-start) · [Why it is different](#why-it-is-different) · [Examples](examples/README.md) · [Share it](#share-it)
 
-**Instruction version:** 3.2  
-**Skill name:** `provenia`  
-**Format:** Markdown with Agent Skills frontmatter
+## The problem
+
+Agents produce generic, template-looking, unverifiable UI. They reach for a familiar layout, fill in values they never measured, and report the screen as finished. Provenia forces three things before a design counts: evidence for every value, one identity that belongs to this product, and a record of what was actually checked.
+
+## Why it is different
+
+The skill is a procedure with written failure conditions.
+
+- **Evidence, or the value does not ship.** Each design value is classified MEASURED, INFERRED, DERIVED, DESIGNED, or UNKNOWN. A measured value records its source and method. A designed value records the decision and why it was allowed. UNKNOWN values are not implemented. A skipped check is reported as SKIPPED. The skill counts a result as verified only when the checks it depends on ran.
+- **Languages, not templates.** The agent extracts hierarchy, rhythm, proportion, and material behavior from the references you supply. It studies each reference separately. Cloning a composition, or stitching recognizable sections from several products, is a reason to reject the work. Familiar SaaS patterns need cited reference support or an explicit product requirement.
+- **One identity and one signature.** The product gets one identity and one named signature, tied to the job it does, recognizable on the first key screen. Typography or a spatial treatment can be the signature. Animation is optional.
+- **Soul over polish.** Distinctiveness has to come from the product's job. The skill tells the agent not to add ornament, motion, or shadow in order to look finished. A quiet operational screen can carry the identity through precision and structure.
+- **Rendered 320px verification.** For responsive web, inspection includes the live render at 1440, 1024, 768, 390, and 320 CSS px. Code review is not that inspection. When the agent cannot open a browser, emulator, or device, those checks stay skipped and the delivery is an unverified draft.
+
+The same instructions do not give every agent the same tools. A conversation-only session can specify a design and must label rendered checks as skipped.
+
+## Workflow
+
+```mermaid
+flowchart LR
+  Study --> Extract --> Synthesize --> Apply --> Audit
+```
+
+Study → Extract → Synthesize → Apply → Audit.
+
+Intake comes first: scope, constraints, and the tools the agent actually has. The skill's own heading starts at Study because that is where the references enter.
+
+| Phase | Result |
+|---|---|
+| Intake | Scope, constraints, surface modes, available capabilities, and genuine blockers |
+| Study | Separate observations for each reference, with methods and limitations |
+| Extract | Rules for typography, color, spacing, shape, depth, and motion |
+| Synthesize | One identity, signature, tokens, and responsive/state plan |
+| Apply | Requested implementation, using the existing stack and available tools |
+| Audit | Evidence table, executed checks, remaining gaps, and honest readiness |
+
+The skill distinguishes MEASURED, INFERRED, DERIVED, DESIGNED, and UNKNOWN evidence. Test results are separate: PASS, FAIL, SKIPPED, or NOT_APPLICABLE.
+
+A browser-review prototype may be one self-contained HTML file. Existing React, native, or other projects keep the requested implementation format. A conversation-only task may produce a design specification. No client is required to generate files or run tools it does not possess.
 
 ## Quick start
 
-1. Give your agent [SKILL.md](skills/provenia/SKILL.md), your reference images, and the relevant project files. Attach the file, let the agent read it locally, or paste its full contents into the conversation.
-2. Send a brief like this:
+This is the 60-second path. The agent is already open: place one file, then paste one prompt. You do not edit `SKILL.md` when you switch agents. The brief changes. The workflow stays.
+
+The per-client blocks below are convenience paths for hosts with a documented skill folder. The generic prompt is the default, including in tools that are not listed. Other clients may use an importer, a settings page, or ordinary file reading. Use their documented mechanism.
+
+1. Give your agent the complete [SKILL.md](skills/provenia/SKILL.md): attach it, let the agent read the local file, or provide a retrievable file link. If none of those is supported, paste the file's complete text into the conversation.
+2. Add your product brief, reference images, and project files or implementation target.
+3. Send this prompt. It uses ordinary language rather than a client-specific command:
 
 ```text
-Read the complete SKILL.md and use Provenia for this task.
+Read the complete attached SKILL.md and use Provenia for this task.
 
-Product: a focus app for people limiting distracting app use.
-Task: redesign home, session setup, and the active-session screen.
-Target: the existing React Native project; English UI.
-References: attached screenshots.
-Constraints: preserve features, permissions, and business logic.
-Delivery: implement all three screens in the current project.
+Product: [what it does and who uses it]
+Task: [what to analyze, refine, redesign, or build]
+Target: [existing project or requested output]
+References: [attached images/files or accessible links]
+Constraints: [brand, UI language, required screens, unchanged behavior]
 
-Read the project and available design system first.
+Inspect the available project and tools first.
 Ask only for missing information that blocks the task.
-Use your available, authorized tools and report what you verified.
+Apply the workflow with your available, authorized capabilities.
+Report what you measured, designed, implemented, verified, or could not verify.
 ```
 
-3. The agent starts with the brief and reference analysis, then works through the applicable phases. If you want a critique or specification only, say so in the brief.
+Each block below saves one unchanged copy of the skill into the project you want designed. The URL is the file on `Master`. On a machine without `curl`, open that URL in a browser and save it at the same path.
 
-**No change to SKILL.md is needed when you switch agents, frameworks, products, or UI languages.**
+More example briefs: [examples/](examples/README.md).
 
-## What the skill brings to a design task
+### Claude Code
 
-- **Reference analysis:** study each reference separately and record what is visible, measurable, inferred, or missing.
-- **One original identity:** extract a coherent language rather than copy a layout or combine unrelated sections.
-- **Consistent implementation:** define semantic tokens, typography, spacing, shape, depth, and meaningful component states.
-- **Product fidelity:** retain the requested features, business logic, stack, and permissions.
-- **Usable behavior:** account for responsive layout, keyboard and touch access, RTL, text scaling, motion, and recovery states.
-- **Honest verification:** inspect the actual output with available tools and disclose checks that could not run.
-
-The skill distinguishes **MEASURED**, **INFERRED**, **DERIVED**, **DESIGNED**, and **UNKNOWN** evidence. Test outcomes are recorded separately as **PASS**, **FAIL**, **SKIPPED**, or **NOT_APPLICABLE**.
-
-## The workflow
-
-| Phase | What you get |
-|---|---|
-| Intake | Product scope, constraints, surface modes, available capabilities, and real blockers |
-| Study | Separate reference observations with methods, uncertainty, and unseen states |
-| Extract | Rules for typography, palette, spacing, shape, depth, and motion |
-| Synthesize | One identity, a named signature, tokens, and responsive/state behavior |
-| Apply | The requested implementation using the appropriate stack |
-| Audit | Evidence tables, executed checks, findings, and remaining limitations |
-
-The output follows your request: an analysis, a design specification, a standalone HTML prototype, or implementation in your existing app. Staged review is used when requested; a complete implementation request does not require an artificial stop after two screens.
-
-## Installation
-
-Native skill installation is optional. Choose the loading method your agent supports:
-
-| Your environment | Load Provenia this way |
-|---|---|
-| Agent Skills-compatible client | Import or copy the `skills/provenia` directory through its supported mechanism |
-| Agent with file access | Ask it to read `skills/provenia/SKILL.md` completely before starting |
-| Chat with attachments | Attach SKILL.md and include your task brief |
-| Text-only chat | Paste the complete SKILL.md, then your brief |
-
-A repository link alone does not register a persistent skill. If the agent cannot retrieve a linked file, attach or paste it. Directory discovery and invocation syntax depend on the client; `.agents/skills/` is a convention, not a path every agent scans.
-
-To download the source with Git:
+Project skill path: `.claude/skills/provenia/SKILL.md`. Personal path, all projects on this machine: `~/.claude/skills/provenia/SKILL.md`. Docs: [Claude Code skills](https://code.claude.com/docs/en/skills).
 
 ```bash
-git clone https://github.com/YoussTech-Gn/Provenia.git
+mkdir -p .claude/skills/provenia
+curl -fsSL -o .claude/skills/provenia/SKILL.md \
+  https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/skills/provenia/SKILL.md
 ```
 
-<details>
-<summary>Optional: native Codex setup</summary>
-
-Copy `skills/provenia` into the target project's `.agents/skills/` directory. The entry point is:
-
-```text
-.agents/skills/provenia/SKILL.md
-```
-
-Invoke it in the Codex conversation:
-
-```text
-$provenia
-
-Redesign my app using the attached references.
-Preserve the existing features, stack, and business logic.
-```
-
-</details>
-
-<details>
-<summary>Optional: native Claude Code setup</summary>
-
-Copy `skills/provenia` into the target project's `.claude/skills/` directory. The entry point is:
-
-```text
-.claude/skills/provenia/SKILL.md
-```
-
-Invoke it in the Claude Code conversation:
+Then:
 
 ```text
 /provenia
@@ -117,61 +98,223 @@ Refine the existing interface using the attached references.
 Inspect the result and report unavailable checks honestly.
 ```
 
-</details>
+### Cursor
 
-These are convenience examples, not a restriction to two tools. Other agents can load the same file using their documented importer, instruction settings, file-reading tools, or conversation input. No provider-specific rewrite is required.
+Cursor loads project skills from `.cursor/skills/` and from `.agents/skills/`. Docs: [Agent Skills](https://cursor.com/docs/skills), [Rules](https://cursor.com/docs/rules).
 
-## What to include in your brief
+```bash
+mkdir -p .cursor/skills/provenia
+curl -fsSL -o .cursor/skills/provenia/SKILL.md \
+  https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/skills/provenia/SKILL.md
+```
 
-Provide the product's purpose, intended users, required screens or flows, implementation target, real content, visual references, brand constraints, UI languages, and behavior that must remain unchanged. Include any existing design-system files.
+Invoke it with `/provenia` in Agent chat. A rule under `.cursor/rules/` is a pointer, so design tasks pull the skill in even when you forget the slash. Cursor reads `.mdc` files in that folder. Save this as `.cursor/rules/provenia.mdc`:
 
-If you want independent design without references, authorize that explicitly. If you want a review before implementation, specify the review point.
+```markdown
+---
+description: Use the Provenia skill for reference-led UI design, redesign, design systems, and UI audits. Read the full skill file before designing.
+alwaysApply: false
+---
 
-## Available tools determine what can be verified
+When the task is UI design, redesign, a design system, or a design audit, read the complete file `.cursor/skills/provenia/SKILL.md` and follow it. If that path is missing, read `skills/provenia/SKILL.md`. Follow the file rather than a summary of it. Report a measurement, render, or test only when that check ran in this session.
+```
 
-| Capability | What it enables |
+`alwaysApply: false` with a description means Cursor includes the rule when the description matches the task. Personal copy, for every project on this machine: `~/.cursor/skills/provenia/SKILL.md`.
+
+### Codex CLI
+
+Project skill path: `.agents/skills/provenia/SKILL.md`. Docs: [Codex skills](https://developers.openai.com/codex/skills).
+
+```bash
+mkdir -p .agents/skills/provenia
+curl -fsSL -o .agents/skills/provenia/SKILL.md \
+  https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/skills/provenia/SKILL.md
+```
+
+Then:
+
+```text
+$provenia
+
+Redesign my app using the attached references.
+Preserve the existing features, stack, and business logic.
+```
+
+Personal copy: `~/.agents/skills/provenia/SKILL.md`.
+
+### Windsurf
+
+Workspace skill path: `.windsurf/skills/provenia/SKILL.md`. Cascade also discovers `.agents/skills/` for cross-agent compatibility. Docs: [Windsurf skills](https://docs.windsurf.com/windsurf/cascade/skills).
+
+```bash
+mkdir -p .windsurf/skills/provenia
+curl -fsSL -o .windsurf/skills/provenia/SKILL.md \
+  https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/skills/provenia/SKILL.md
+```
+
+In Cascade, type `@provenia`, or describe a design task and let the description match. Personal copy: `~/.codeium/windsurf/skills/provenia/SKILL.md`.
+
+### Gemini CLI
+
+Workspace paths: `.gemini/skills/provenia/SKILL.md` or `.agents/skills/provenia/SKILL.md`. Docs: [Gemini CLI skills](https://geminicli.com/docs/cli/skills/).
+
+```bash
+mkdir -p .gemini/skills/provenia
+curl -fsSL -o .gemini/skills/provenia/SKILL.md \
+  https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/skills/provenia/SKILL.md
+```
+
+Trust the project folder if Gemini CLI asks (`/trust`), then `/skills list` and confirm `provenia` is present. Ask it to use the provenia skill. Activation asks for your consent. The documented installer, from the project directory, is:
+
+```bash
+gemini skills install https://github.com/YoussTech-Gn/Provenia.git \
+  --path skills/provenia --scope workspace
+```
+
+If that command fails on the Gemini CLI you have, use the `curl` block above. The file is the same.
+
+Personal copy: `~/.gemini/skills/provenia/SKILL.md`. A `GEMINI.md` in the project can point at the file in one line. Keep the skill body in `SKILL.md`, because `GEMINI.md` is loaded on every turn.
+
+### ChatGPT and Claude on the web
+
+Paste the whole file. A link is not a substitute when the chat cannot fetch it.
+
+1. Open the raw file: <https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/skills/provenia/SKILL.md>
+2. Copy the entire file, including the YAML frontmatter between the `---` lines.
+3. Paste it as the first message. Send the prompt at the top of this Quick start as the next message, with your brief and references attached.
+
+If the product has a skills or project-files control, attach `SKILL.md` there and you can skip the paste on later chats.
+
+### AGENTS.md pointer
+
+Agents that read `AGENTS.md` (Cursor, Codex, Windsurf, and others) can be pointed at the file. Put `SKILL.md` at `skills/provenia/SKILL.md` in that project, or at one of the skill paths above, and add:
+
+```markdown
+## Interface design
+
+For UI design, redesign, or a design audit, read and follow the complete Provenia skill before producing an interface. Look for it at `skills/provenia/SKILL.md`, then in the skill directory this agent already scans. Report a check only when it ran in this session. Task details stay in the conversation.
+```
+
+This repository's own [AGENTS.md](AGENTS.md) is that pointer for people and agents working on Provenia itself.
+
+## Example prompt
+
+```text
+Use Provenia from the attached SKILL.md.
+
+Product: a focus app for people limiting distracting app use.
+Target: the existing React Native project, with an English UI.
+Task: redesign home, session setup, and the active-session screen.
+References: attached screenshots.
+Constraints: preserve features, permission behavior, and business logic.
+Delivery: implement all three screens in the current project.
+Verification: inspect the actual render with available tools and disclose gaps.
+```
+
+The brief is task input, not a change to the skill. Choose the product, language, platform, and deliverable for each project. Longer briefs you can paste: [redesign a landing page](examples/redesign-landing-page.md), [Arabic RTL mobile screens](examples/mobile-screens-arabic-rtl.md), [audit an existing UI](examples/audit-existing-ui.md).
+
+## What "agent-independent" means
+
+The instruction file contains no provider API calls, vendor-specific commands, mandatory model names, fixed installation paths, external instruction files, or required helper scripts. It uses a minimal Agent Skills structure: YAML `name` and `description`, followed by Markdown instructions.
+
+The skill can be loaded natively by clients that support its format, or supplied directly as task instructions to other instruction-following agents. Native discovery, storage location, and invocation syntax belong to the host and may differ.
+
+Portable instructions do not grant unavailable tools or guarantee identical output quality. A text-only agent can analyze and specify; it cannot honestly claim it edited a project, sampled image pixels, or inspected a live render without the corresponding access.
+
+## Three ways to load the same file
+
+| Your agent's capability | What to do | Change SKILL.md? |
+|---|---|---|
+| Native Agent Skills support | Import or copy the `skills/provenia` directory using the client's supported mechanism | No |
+| File access, but no skill loader | Ask it to read `skills/provenia/SKILL.md` completely before working | No |
+| Conversation/attachments only | Attach the file or paste its complete contents into the task | No |
+
+A directory such as `.agents/skills/` is a common convention, not a path every agent is required to scan. Follow the host's installation instructions when native registration is desired. Reading the file for a task and permanently registering a skill are different operations.
+
+## Capabilities determine what can be completed
+
+| Available capabilities | Appropriate work |
 |---|---|
-| Conversation and instruction reading | Intake, qualitative analysis, rules, and design specifications |
-| Reference access and measurement | Documented pixel or design-file measurements |
-| Project reading and editing | Implementation in the authorized project |
-| Browser, emulator, or device | Actual rendered inspection of screens, states, and sizes |
-| Execution and test tools | Applicable build, lint, interaction, and performance checks |
+| Read instructions and discuss | Intake, qualitative analysis, rules, design specification, and an explicitly unverified draft |
+| Inspect references and measure | Pixel/design-file observations and documented numerical extraction |
+| Read and edit the project | Implementation in the authorized stack and preservation of product behavior |
+| Browser, emulator, or device | Actual rendered inspection of available screens, states, and sizes |
+| Execution/test tools | Applicable build, lint, interaction, and performance checks |
 
-Provenia supplies instructions, not tool access or permissions. A text-only agent can write a specification, but cannot claim it sampled pixels, edited files, or inspected a render without those capabilities. Unavailable checks remain SKIPPED, and an unverified draft is labeled accordingly.
+These capabilities are independent: an agent may have some and lack others. Unavailable checks are reported as SKIPPED. A result cannot be called verified merely because the instructions requested verification. No fake measurements, successful actions, saved files, or persistent memory.
 
-Static screenshots do not uniquely establish font identity, authored shadow parameters, motion timing, or responsive behavior. The workflow records those limits instead of inventing precision. Identical instructions do not guarantee identical output quality across agents.
+## FAQ
 
-## Package contents
+**Which agents can use it?**  
+Any agent that can read a Markdown file and follow it. Native skill folders exist for Claude Code, Cursor, Codex CLI, Windsurf, and Gemini CLI. Other agents get the file as an attachment or a paste.
 
-| File | Purpose |
+**Do I edit SKILL.md for each project?**  
+No. Keep one copy of the skill. Put the product, stack, language, and screens in the brief.
+
+**Why did the agent refuse to call the design verified?**  
+A check it did not run stays SKIPPED. A responsive web page is verified after the render is inspected, including at 320 CSS px. Until then the honest label is an unverified draft.
+
+**Can it copy a reference screen?**  
+It extracts a language from the references and designs one identity for the product. A verified delivery that clones a reference, or stitches pieces of several, fails the skill's own checklist. A refinement can keep an existing identity. A redesign names which visual traits to leave behind.
+
+**Will it replace my framework?**  
+It keeps the stack it finds. A standalone HTML file is the default only for a browser-review prototype when you did not name another format.
+
+**Will two agents produce the same UI?**  
+They follow the same instructions. Tools, models, and the references you attach change the result. The shared part is the record: evidence classes, one signature, and checks named honestly.
+
+**What version is this?**  
+The version is printed in the title of `SKILL.md`. The changelog lists each release. Git history in this repository starts on 2026-12-01 and does not contain earlier versions.
+
+## Show what you built
+
+There is no gallery in this repository. To show work, open a [Showcase issue](https://github.com/YoussTech-Gn/Provenia/issues/new?template=showcase.yml): a link, the agent you used, screenshots, and what the audit caught. A failed check or a skipped render is worth posting. Share only images and links you have the right to post.
+
+## Files
+
+| Path | Purpose |
 |---|---|
-| [SKILL.md](skills/provenia/SKILL.md) | Complete, portable design workflow in one file |
-| README.md | Quick start, installation examples, and scope |
-| [AGENTS.md](AGENTS.md) | Guidance for agents maintaining and improving this repository |
+| `skills/provenia/SKILL.md` | The skill. One file. This is the product. |
+| `README.md` | How to load it, what a session can verify, and the limits. |
+| `examples/` | Prompts to paste. No sample output. |
+| `evals/` | Scenarios and pass criteria for checking an agent. No stored results. |
+| `AGENTS.md` | Instructions for a coding agent working in this repository. |
+| `llms.txt` | Short index for an agent discovering the repo. |
+| `docs/SHARING.md` | Draft posts and GitHub settings the maintainer sets by hand. |
+| `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` | How to propose a change, how to behave, how to report a vulnerability. |
+| `CHANGELOG.md`, `CITATION.cff`, `LICENSE` | History, citation, MIT license. |
 
-No npm package, API key, server, build step, executable script, or client-specific metadata is required. For a minimal native installation, copy only `skills/provenia`.
+For a minimal native installation, copy the `skills/provenia` directory. The skill has no `openai.yaml`, provider adapter, npm manifest, build step, API key, or required executable script. An optional contrast helper, `skills/provenia/scripts/wcag_contrast.py`, uses only the Python standard library.
 
-## Validation status
+## Limitations and validation
 
-Version 3.2 passed structural/frontmatter checks and checks for client-specific dependencies. Its instructions were exercised against three text scenarios: conversation-only specification, full refinement through generic host tools, and an HTML audit without a renderer.
+The portable core uses standard Markdown and minimal Agent Skills frontmatter. Static screenshots cannot uniquely establish font identity, authored shadows, motion timing, or responsive behavior. Reference analysis must distinguish observations from new decisions, and unavailable rendering must remain unverified.
 
-These were instruction-following checks. End-to-end behavior across different agent products and real-user comprehension have not been verified. No accessibility certification or performance guarantee is claimed.
+Structural validation and checks for client-specific dependencies were performed on v3.2, and again on the current version with an automated check of frontmatter, links, anchors, and code fences. The instructions were also exercised against three text scenarios: conversation-only specification, full refinement using generic host tools, and an HTML audit without a renderer. These checks do not prove end-to-end operation in every agent. The skill claims no cross-client quality score, accessibility certification, performance number, or study of real users. The current version was also read through by three separate agent dry runs (a bounded change, Arabic RTL screens, and a text-only specification) against the criteria in [evals/](evals/README.md). Those were instruction-following checks by one model family, graded by the maintainer side, with no rendering; they are not a cross-client test.
 
-## Feedback and contributions
+Full verification requires the actual output, relevant tools, and recorded inspection conditions. The skill changes neither the host's permissions nor the user's product requirements.
 
-[Open an issue](https://github.com/YoussTech-Gn/Provenia/issues) with the instruction version, agent/tool capabilities, anonymized brief and references, observed behavior, and what should improve. Include unavailable checks and distinguish measurements from opinions.
+## Contributing
 
-Keep one authoritative SKILL.md. Change the brief for a new task; change the skill only when improving the reusable design policy. Keep client-specific setup notes outside the core instructions.
+Keep one authoritative copy of `SKILL.md`. To change design policy, edit that file and record it in [`CHANGELOG.md`](CHANGELOG.md). To adapt a task, change the brief. Client installation notes belong in this README.
 
-For future repository work, have your agent read [AGENTS.md](AGENTS.md) first. It covers file responsibilities, portability, validation, versioning, and delivery. It is not required when using the skill in another project.
+When you report a problem, include the instruction version, the agent, what it could actually do, an anonymized brief, what you observed, and which checks ran. Use the [bug report form](https://github.com/YoussTech-Gn/Provenia/issues/new?template=bug_report.yml). The full guide is [`CONTRIBUTING.md`](CONTRIBUTING.md). Conduct is in [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
 ## License
 
-A reuse license has not been selected yet. Licensing terms will be documented in a LICENSE file when chosen by the maintainer.
+[MIT](LICENSE). Copyright (c) 2026 YoussTech.
 
-## Documentation
+## Share it
+
+If the skill is useful, star the repository and send one draft from [`docs/SHARING.md`](docs/SHARING.md). The drafts are for X, LinkedIn, Reddit (r/ClaudeAI, r/cursor, r/webdev), Hacker News, and Product Hunt. That file also lists the GitHub settings that have to be clicked by hand: description, topics, social preview, the v3.2.0 release, Discussions, and pinning the repo.
+
+## Format and client documentation
 
 - [Agent Skills specification](https://agentskills.io/specification)
 - [Adding skills support to an agent](https://agentskills.io/client-implementation/adding-skills-support)
 - [Codex skills](https://developers.openai.com/codex/skills)
 - [Claude Code skills](https://code.claude.com/docs/en/skills)
+- [Cursor Agent Skills](https://cursor.com/docs/skills)
+- [Cursor rules](https://cursor.com/docs/rules)
+- [Windsurf skills](https://docs.windsurf.com/windsurf/cascade/skills)
+- [Gemini CLI skills](https://geminicli.com/docs/cli/skills/)

@@ -1,0 +1,63 @@
+name: Bug report
+description: The skill was followed incorrectly, a step cannot be carried out, or an agent reported a check it did not run.
+title: "Bug: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A skipped check is a valid result when the agent lacked the tool. A bug is a false claim, an instruction that cannot be followed, or a step that contradicts another step.
+
+        Read the relevant section of `skills/provenia/SKILL.md` before filing. Security reports belong in SECURITY.md, not here.
+  - type: input
+    id: version
+    attributes:
+      label: Instruction version
+      description: The version printed at the top of SKILL.md.
+      placeholder: "3.2"
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent
+      description: Client name and version if you know it.
+      placeholder: "Claude Code, Cursor, Codex CLI, Windsurf, Gemini CLI, ChatGPT, Claude on the web, or another agent"
+    validations:
+      required: true
+  - type: textarea
+    id: capabilities
+    attributes:
+      label: What the agent could actually do
+      description: File access, image measurement, editing, a browser or device, and tests.
+      placeholder: "Could read the repo and edit files. Could not open a browser."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What the skill required
+      description: Quote the section that applies.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What the agent did
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Task inputs
+      description: An anonymized brief is enough. Leave out secrets, private URLs, and anything you cannot share.
+    validations:
+      required: false
+  - type: textarea
+    id: checks
+    attributes:
+      label: Checks
+      description: Separate checks that ran from review you did by reading. Include SKIPPED items and the reason given.
+    validations:
+      required: true

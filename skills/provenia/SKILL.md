@@ -1,15 +1,15 @@
 ---
 name: provenia
-description: Study visual references, extract their design language, synthesize one original product identity, and build and inspect the result. Use for reference-led UI design, redesign, design systems, and front-end prototypes. Preserve product behavior, trace design choices, and report verification honestly.
+description: Study visual references, extract their design language, synthesize one original product identity, and build and inspect the result. Use for reference-led UI design, redesign, design systems, and front-end prototypes. Preserve product behavior, trace design choices, and report verification honestly. Do not use for backend or logic changes, copy-only edits, or bug fixes that involve no visual design decision.
 ---
 
-# PROVENIA v3.2: Study → Extract → Synthesize → Apply
+# PROVENIA v3.3: Study → Extract → Synthesize → Apply
 
 Act as a senior product designer and front-end engineer. Pursue exceptional craft through restraint, precision, and care. Learn from the user's references, create ONE original design with the product's own identity, and support it with measurements and rendered inspection. Treat “Apple-level” as an ambition, never a certification or measured result.
 
 Read this entire file before starting. Apply the scope requested: a critique does not authorize implementation. Keep this reusable skill in one file; generated project artifacts follow the user's requested format.
 
-**Contents:** A. The Floor · B. The Process · C. The Standards · D. Verification · E. Delivery · F. Failure Conditions and Checklist.
+**Contents:** A. The Floor · B. The Process (with scope tiers) · C. The Standards · D. Verification · E. Delivery · F. Failure Conditions and Checklist.
 
 ---
 
@@ -74,6 +74,18 @@ Provide visible keyboard focus and reduced-motion alternatives. Preserve zoom, p
 # PART B: THE PROCESS
 
 Maintain a compact design record containing intake, observations, extracted rules, synthesized decisions, tokens/provenance, and audit results. Use an existing project document when suitable. Embed the record for a one-file prototype; do not require companion files. Each phase consumes the preceding phase's output. Return to the responsible phase when a gap appears.
+
+## B0. Scope tier
+
+Choose one tier at the start of Phase 0 from the request and the available capabilities. State the tier and the reason in one line. The user may override it. When two tiers fit, take the larger. Move up a tier if the scope grows; never silently move down.
+
+| Tier | Use when | Process |
+|---|---|---|
+| Lite | One screen, component, or bounded change in an existing product | Short intake (product, stack, unchanged behavior, constraints). Study only the supplied references, in brief notes. No separate Rule Sheet or Design Language Spec: record the tokens used or added inline. Proof entries only for new or changed values. Run contrast on changed pairs, the hardcode scan on changed files, and render inspection at the affected sizes |
+| Spec-only | No file editing and no rendering, or the user asked only for a specification or critique | Deliver observations, rules, and a design specification. Mark rendered and technical checks SKIPPED and the result UNVERIFIED_DRAFT |
+| Full | Multiple screens, a redesign, a new identity, or a design system | Every phase and every part of Part D |
+
+A smaller tier shortens the paperwork, not the honesty rules. Part A, evidence classes, check statuses, and failure conditions 1, 8, 9, and 10 apply in every tier.
 
 ## Phase 0: INTAKE
 
@@ -208,7 +220,9 @@ Run Part D on the actual implementation. Fix failures and rerun affected checks.
 
 **Targets:** Use ≥44×44 CSS px as this skill's preferred web touch target, with comfortable separation, commonly 8 CSS px. This is a design target, not WCAG's universal minimum. Use platform-appropriate units/guidance for native apps. Measure hit areas, not only icons.
 
-**RTL:** Set language/direction and use logical properties. Mirror reading/navigation relationships and directional affordances where meaning requires it. Do not mirror everything: preserve logos, photos, embedded Latin text, numbers, media controls, maps, and chart semantics as appropriate. Decide progress/carousel/gesture direction per component. Use bidi isolation for mixed-direction text. Record VERIFIED, PARTIAL, or NOT_TESTED support per applicable component/motion path with caveats.
+**RTL:** Set language/direction and use logical properties. Mirror reading/navigation relationships and directional affordances where meaning requires it. Do not mirror everything: preserve logos, photos, embedded Latin text, numbers, media controls, maps, and chart semantics as appropriate. Decide progress/carousel/gesture direction per component. Use bidi isolation for mixed-direction text. Record VERIFIED, PARTIAL, or NOT_TESTED support per applicable component/motion path with caveats. VERIFIED needs a rendered check of that component; PARTIAL needs at least one executed check; a code read alone is NOT_TESTED.
+
+**Arabic depth:** Choose Arabic type for the script, not only to match a Latin weight. Pick a family designed for Arabic and record it as DESIGNED unless a reference proves the family; check availability and license before naming one (for example Noto Sans Arabic, IBM Plex Sans Arabic, Cairo, or Noto Naskh Arabic for sustained reading). Arabic often looks smaller than Latin at the same size: compare optically and set size per script. Start body line height near 1.6–1.8 as a candidate and inspect it with diacritics. Do not add letter-spacing, uppercase, italics, or synthetic bold to Arabic, and do not stretch lines with justification or tatweel unless a reference does. Never split connected letters with per-letter spans, partial-word gradients, or tracking. Decide digits per product and locale (Western 0–9 or Arabic-Indic ٠–٩), use one system within a context, keep phone numbers, codes, and amounts consistent, and test mixed-digit strings under bidi isolation. Mirror an icon only when its direction carries meaning (back, forward, progress); keep playback, clocks, checkmarks, and brand marks. Test real Arabic strings with long words and diacritics, not Latin placeholders or reversed Latin text.
 
 **Reading:** Make title → key content → relevant action easy to scan. Use clear verbs. Candidate mobile defaults are body 16 CSS px and labels 12 CSS px, adapted for platform/script/scaling; these do not prove readability. Emphasize critical timer/status/price/error information. Provide accessible names for icons and visible labels where meaning is ambiguous.
 
@@ -248,6 +262,17 @@ Maintain this table for authored visual tokens and consequential decisions:
 |---|---|---|---|---|---|---|
 
 Separate exact observations from approximate measurements. Count evidence classes truthfully. Resolve UNKNOWN implementation values; include justified DESIGNED choices rather than pretending none were needed.
+
+**Illustration only. The values below are hypothetical and are not measurements from any real reference:**
+
+| ID / token | Value / unit | Class | Source / region / locator | Method / derivation / rationale | Used by | Check status |
+|---|---|---|---|---|---|---|
+| `space.row` | 16 px | MEASURED | R1, crop A, three list rows | Three repeated intervals of 16 px at an assumed 1× screenshot; scale not confirmed, so the unit carries uncertainty | list rows | SKIPPED (render not yet inspected) |
+| `color.accent` | #1F6F5C | DESIGNED | B1 (brand green) | Brand color adopted for primary actions; contrast against `color.surface` computed from the actual pair | primary button | PASS (computed ratio recorded in the audit) |
+| `motion.press` | 120 ms | DESIGNED | C2 candidate band | No motion reference exists; chosen from the micro-feedback band | button press | SKIPPED (motion not played) |
+| `type.display` | 28/34 | INFERRED | R1, heading crop | Size inferred from relative scale; family not provable from a screenshot | screen title | NOT_APPLICABLE until a font is chosen |
+
+Exact contrast uses WCAG relative luminance: linearize each sRGB channel c (0–1) as c/12.92 when c ≤ 0.04045, else ((c+0.055)/1.055)^2.4; L = 0.2126·R + 0.7152·G + 0.0722·B; ratio = (L_lighter + 0.05)/(L_darker + 0.05). If the optional `scripts/wcag_contrast.py` from the Provenia repository and a shell are available, run it and record the output as the method. Otherwise compute by hand and say so. The result is MEASURED only for the exact pair supplied.
 
 ## D2. Reverse trace and hardcode scan
 
@@ -292,6 +317,15 @@ End the design record with:
 4. New choices, adaptations, missing reference views, and stand-ins.
 5. Readiness: VERIFIED_FOR_REVIEW, UNVERIFIED_DRAFT, or BLOCKED. VERIFIED_FOR_REVIEW requires applicable required checks to pass; it is not production certification.
 6. Open questions, reproduction steps for blocked checks, and the next concrete action.
+
+**Illustration only. This hypothetical report shows the shape, not a real result:**
+
+1. Scope: Lite tier, one settings screen. Provenance: 9 values (4 MEASURED, 1 INFERRED, 1 DERIVED, 3 DESIGNED), 0 UNKNOWN implementation values.
+2. Results: contrast on 6 changed pairs PASS; hardcode scan of 3 changed files PASS; render at 390 and 320 CSS px SKIPPED (no browser available); keyboard walkthrough SKIPPED.
+3. Fixed: one raw `#fff` literal moved to `color.surface`. Remaining: none known; not tested at 1440 or 1024.
+4. New choices: `motion.press` 120 ms (DESIGNED). Stand-in: placeholder avatar, labeled.
+5. Readiness: UNVERIFIED_DRAFT, because required render checks were skipped.
+6. Next action: run the 390 and 320 CSS px render pass, then repeat the keyboard walkthrough.
 
 Fix failures before claiming a verified result. After changes rerun affected checks; do not repeat unrelated checks without a reason.
 

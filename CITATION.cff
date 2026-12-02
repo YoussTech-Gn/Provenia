@@ -1,0 +1,22 @@
+cff-version: "1.2.0"
+message: If you use Provenia in work you publish, cite it with this metadata.
+type: software
+title: Provenia
+abstract: >-
+  An agent-independent design skill. The instruction file tells an agent to
+  study visual references, extract a design language, synthesize one original
+  interface, and verify design values against evidence, including rendered
+  inspection when the agent can render.
+authors:
+  - family-names: Youssef
+    given-names: Mouhamed
+    affiliation: YoussTech
+repository-code: "https://github.com/YoussTech-Gn/Provenia"
+url: "https://github.com/YoussTech-Gn/Provenia"
+license: MIT
+version: 3.3.0
+date-released: 2026-12-02
+keywords:
+  - design
+  - agent-skills
+  - user-interface
