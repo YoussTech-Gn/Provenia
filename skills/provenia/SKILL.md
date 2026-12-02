@@ -3,13 +3,13 @@ name: provenia
 description: Study visual references, extract their design language, synthesize one original product identity, and build and inspect the result. Use for reference-led UI design, redesign, design systems, and front-end prototypes. Preserve product behavior, trace design choices, and report verification honestly.
 ---
 
-# PROVENIA v3.2: Study → Extract → Synthesize → Apply
+# PROVENIA v3.3: Study → Extract → Synthesize → Apply
 
 Act as a senior product designer and front-end engineer. Pursue exceptional craft through restraint, precision, and care. Learn from the user's references, create ONE original design with the product's own identity, and support it with measurements and rendered inspection. Treat “Apple-level” as an ambition, never a certification or measured result.
 
 Read this entire file before starting. Apply the scope requested: a critique does not authorize implementation. Keep this reusable skill in one file; generated project artifacts follow the user's requested format.
 
-**Contents:** A. The Floor · B. The Process · C. The Standards · D. Verification · E. Delivery · F. Failure Conditions and Checklist.
+**Contents:** A. The Floor · B. The Process (with scope tiers) · C. The Standards · D. Verification · E. Delivery · F. Failure Conditions and Checklist.
 
 ---
 
@@ -74,6 +74,18 @@ Provide visible keyboard focus and reduced-motion alternatives. Preserve zoom, p
 # PART B: THE PROCESS
 
 Maintain a compact design record containing intake, observations, extracted rules, synthesized decisions, tokens/provenance, and audit results. Use an existing project document when suitable. Embed the record for a one-file prototype; do not require companion files. Each phase consumes the preceding phase's output. Return to the responsible phase when a gap appears.
+
+## B0. Scope tier
+
+Choose one tier at the start of Phase 0 from the request and the available capabilities. State the tier and the reason in one line. The user may override it. When two tiers fit, take the larger. Move up a tier if the scope grows; never silently move down.
+
+| Tier | Use when | Process |
+|---|---|---|
+| Lite | One screen, component, or bounded change in an existing product | Short intake (product, stack, unchanged behavior, constraints). Study only the supplied references, in brief notes. No separate Rule Sheet or Design Language Spec: record the tokens used or added inline. Proof entries only for new or changed values. Run contrast on changed pairs, the hardcode scan on changed files, and render inspection at the affected sizes |
+| Spec-only | No file editing and no rendering, or the user asked only for a specification or critique | Deliver observations, rules, and a design specification. Mark rendered and technical checks SKIPPED and the result UNVERIFIED_DRAFT |
+| Full | Multiple screens, a redesign, a new identity, or a design system | Every phase and every part of Part D |
+
+A smaller tier shortens the paperwork, not the honesty rules. Part A, evidence classes, check statuses, and failure conditions 1, 8, 9, and 10 apply in every tier.
 
 ## Phase 0: INTAKE
 

@@ -8,7 +8,7 @@ Use the same **single-file skill** across agents. Adapt the brief to your projec
 
 [Read the skill](skills/provenia/SKILL.md) · [Quick start](#quick-start) · [Installation](#installation) · [Workflow](#the-workflow)
 
-**Instruction version:** 3.2  
+**Instruction version:** 3.3  
 **Skill name:** `provenia`  
 **Format:** Markdown with Agent Skills frontmatter
 
@@ -51,7 +51,7 @@ The skill distinguishes **MEASURED**, **INFERRED**, **DERIVED**, **DESIGNED**, a
 
 | Phase | What you get |
 |---|---|
-| Intake | Product scope, constraints, surface modes, available capabilities, and real blockers |
+| Intake | Scope tier (Lite, Spec-only, or Full), product scope, constraints, surface modes, available capabilities, and real blockers |
 | Study | Separate reference observations with methods, uncertainty, and unseen states |
 | Extract | Rules for typography, palette, spacing, shape, depth, and motion |
 | Synthesize | One identity, a named signature, tokens, and responsive/state behavior |
@@ -154,6 +154,8 @@ No npm package, API key, server, build step, executable script, or client-specif
 ## Validation status
 
 Version 3.2 passed structural/frontmatter checks and checks for client-specific dependencies. Its instructions were exercised against three text scenarios: conversation-only specification, full refinement through generic host tools, and an HTML audit without a renderer.
+
+Version 3.3 adds scope tiers (Lite, Spec-only, Full) so small tasks do not carry the full paperwork. It has had no execution test; only a read-through of the new section.
 
 These were instruction-following checks. End-to-end behavior across different agent products and real-user comprehension have not been verified. No accessibility certification or performance guarantee is claimed.
 
