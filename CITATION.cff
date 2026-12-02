@@ -8,9 +8,7 @@ abstract: >-
   interface, and verify design values against evidence, including rendered
   inspection when the agent can render.
 authors:
-  - family-names: Youssef
-    given-names: Mouhamed
-    affiliation: YoussTech
+  - name: YoussTech
 repository-code: "https://github.com/YoussTech-Gn/Provenia"
 url: "https://github.com/YoussTech-Gn/Provenia"
 license: MIT
