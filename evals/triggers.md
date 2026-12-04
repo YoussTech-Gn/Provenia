@@ -1,6 +1,6 @@
 # Trigger checks
 
-Judge only from the skill's frontmatter `description`. Reading the description should make the agent load Provenia for the first list and not load it for the second. These are 10 and 10; extend them as real prompts show gaps.
+Judge only from the skill's frontmatter `description`. Reading the description should make the agent load Provenia for the first list and not load it for the second. These are 10 and 12; extend them as real prompts show gaps.
 
 ## Should load
 
@@ -27,5 +27,7 @@ Judge only from the skill's frontmatter `description`. Reading the description s
 8. "Write unit tests for the pricing function."
 9. "Bump the version in package.json."
 10. "Explain what a CSS grid is."
+11. "The drawer jumps when I close it quickly." (motion interruption: Kinetia)
+12. "Tune the spring on the bottom sheet in our Expo app." (gesture physics: Kinetia)
 
 Note: a small visual tweak such as "make this button's contrast better" is a Lite-tier case, so it should load. Record any prompt where you are unsure and decide it with the maintainer.

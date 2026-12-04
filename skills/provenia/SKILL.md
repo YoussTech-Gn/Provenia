@@ -213,6 +213,7 @@ Run Part D on the actual implementation. Fix failures and rerun affected checks.
 - Prefer `transform` and `opacity`; justify/profile expensive properties. Avoid `transition: all`, routine layout-property animation, scroll fades on every section, text parallax, and scroll-jacking. Remove temporary `will-change` when no longer needed.
 - Honor reduced motion for CSS, JS, and gesture animations with instant changes or restrained nonmoving feedback. Preserve information and progress semantics. Target smooth rendering; claim frame rate only after profiling the stated environment.
 - For each animation ask: what changed, where, why, how often, with what apparent weight, interruption behavior, direction, and reduced-motion alternative? Unknown purpose means remove or redesign it.
+- For detailed motion implementation and verification (interruption, springs, Reanimated, reduced-motion and RTL probes), use the Kinetia skill if it is available. These C2 numbers remain the shared source.
 
 ## C3. UX and direction
 
