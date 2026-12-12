@@ -14,7 +14,7 @@ Commands are listed with the release that ships them. A command that is not pres
 | `ref add` | Register a reference with its SHA-256, pixel size and rights note | 4.0.0 (available) |
 | `contrast` | Contrast of colour pairs; records MEASURED results for exact pairs | 4.0.0 (available) |
 | `measure-image` | Colour, area share and rhythm from a reference image, with uncertainty; a non-flat region is downgraded to INFERRED | 4.0.0 (available) |
-| `lint` | Static token, RTL, anti-slop, accessibility, motion and React Native / NativeWind rules; text, JSON or SARIF; baseline support; drift score | 4.0.0 |
+| `lint` | Static token, RTL, anti-slop, accessibility, motion and React Native / NativeWind rules; text, JSON or SARIF; baseline support; drift score | 4.0.0 (available) |
 | `gate` | Decides `VERIFIED_FOR_REVIEW`, `UNVERIFIED_DRAFT` or `BLOCKED` per surface from the ledger and run artifacts; `--reverify` re-runs deterministic producers | 4.0.0 |
 | `report` | Writes `.provenia/report.md` with the proof table and check results | 4.0.0 |
 | `render --target web` | Browser render audit at several widths and RTL checks | 4.0.0 (available) |
