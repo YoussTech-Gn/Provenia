@@ -836,9 +836,9 @@ Commands are listed with the release that ships them. A command that is not pres
 | Command | Purpose | Ships in |
 |---|---|---|
 | `scripts/wcag_contrast.py FG BG` | WCAG contrast ratio of one pair (Python standard library; kept for v3 users, superseded by `contrast`) | 3.3 (available) |
-| `doctor` | Node, browser and device tools; project stack (`stack.kind`, styling system, versions, Expo config, React Native swap inference) | 4.0.0 |
-| `init` | Create `.provenia/` (config, refs, proof ledger, record) from the detected stack | 4.0.0 |
-| `ref add` | Register a reference with its SHA-256, pixel size and rights note | 4.0.0 |
+| `doctor` | Node, browser and device tools; project stack (`stack.kind`, styling system, versions, Expo config, React Native swap inference) | 4.0.0 (available) |
+| `init` | Create `.provenia/` (config, refs, proof ledger, record) from the detected stack | 4.0.0 (available) |
+| `ref add` | Register a reference with its SHA-256, pixel size and rights note | 4.0.0 (available) |
 | `contrast` | Contrast of colour pairs; records MEASURED results for exact pairs | 4.0.0 (available) |
 | `measure-image` | Colour, area share and rhythm from a reference image, with uncertainty; a non-flat region is downgraded to INFERRED | 4.0.0 (available) |
 | `lint` | Static token, RTL, anti-slop, accessibility, motion and React Native / NativeWind rules; text, JSON or SARIF; baseline support; drift score | 4.0.0 |
