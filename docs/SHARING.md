@@ -1,5 +1,7 @@
 # Sharing Provenia
 
+> **Out of date for 4.0.0.** Every draft below describes version 3.3 ("one Markdown file", "no scripts"). Version 4 ships a skill folder with commands that measure, lint, render and gate. Rewrite the drafts from the 4.0.0 README before posting any of them.
+
 Drafts you can paste. Each one says what the repository contains today: one instruction file, version 3.3, MIT license, copyright YoussTech. Add a star count, a user count, a quote, or a logo only after that thing is real and you are willing to point at it.
 
 Posting is manual. This file does not submit anything.
