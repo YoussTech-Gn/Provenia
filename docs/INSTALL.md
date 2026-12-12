@@ -1,6 +1,28 @@
 # Installing Provenia
 
-Each block copies the unchanged `skills/provenia` folder (`SKILL.md`, `references/`, `scripts/`, `assets/`) into the project you want designed. Copy the whole folder, not only `SKILL.md`. The starter prompt at the end of this page works in any tool, including ones not listed. Other clients may use an importer, a settings page or plain file reading; use their documented mechanism.
+## The fast way
+
+**Let the assistant do it (any system).** Send this to an assistant that can read files and run commands:
+
+> Install the Provenia skill. Copy the folder `skills/provenia` from github.com/YoussTech-Gn/Provenia into this project's `.agents/skills/` and `.claude/skills/` folders.
+
+This works on Mac, Windows and Linux because the assistant runs the right commands for your system.
+
+**Mac or Linux terminal.** `curl`, `tar` and `sh` come with the system. In your project folder:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/install.sh | sh
+```
+
+This copies the skill to `.agents/skills/provenia` (read by Codex, Cursor, Windsurf and Gemini CLI) and to `.claude/skills/provenia` (Claude Code). To install for your whole machine instead, add `-s -- --global` after `sh`. Read [`install.sh`](../install.sh) first if you like: it downloads one archive from GitHub, copies one folder, and changes nothing else. It was tested on Linux; on macOS it relies on the system `tar`, which is a different program, and the script has a fallback for that but has not been run on a Mac.
+
+**Windows.** Use the message above, or run the Mac and Linux command inside WSL or Git Bash. There is no PowerShell installer yet.
+
+**ChatGPT or Claude on the web.** Paste [`portable/PROVENIA.md`](../portable/PROVENIA.md) into the chat. Nothing to install; command-line checks stay skipped there.
+
+## Install by hand, per assistant
+
+Each option copies the unchanged `skills/provenia` folder (`SKILL.md`, `references/`, `scripts/`, `assets/`) into the project you want designed. Copy the whole folder, not only `SKILL.md`. The starter prompt at the end of this page works in any tool, including ones not listed. Other clients may use an importer, a settings page or plain file reading; use their documented mechanism.
 
 | Agent | Project path | Invoke |
 |---|---|---|

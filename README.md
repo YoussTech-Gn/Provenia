@@ -23,9 +23,20 @@ It works for websites (including Next.js) and for mobile apps built with React N
 
 ## Start in three steps
 
-1. **Copy the skill** into your project. For Claude Code, Cursor, Codex, Windsurf or Gemini CLI, the exact folder and command are in [docs/INSTALL.md](docs/INSTALL.md). For ChatGPT or Claude on the web, paste the single file [portable/PROVENIA.md](portable/PROVENIA.md) into the chat.
-2. **Add your brief:** what the product does, who uses it, and your reference images.
-3. **Ask your assistant to use Provenia** for the design task. A ready-to-paste message is at the end of [docs/INSTALL.md](docs/INSTALL.md), and longer examples are in [examples/](examples/README.md).
+**1. Install it.** Pick the line that matches you:
+
+| You use | Do this |
+|---|---|
+| **Any assistant that can read files and run commands** (works on Mac, Windows and Linux) | Send it this message: *"Install the Provenia skill. Copy the folder `skills/provenia` from github.com/YoussTech-Gn/Provenia into this project's `.agents/skills/` and `.claude/skills/` folders."* |
+| **A Mac or Linux terminal** (`curl`, `tar` and `sh` are already installed) | Run `curl -fsSL https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/install.sh \| sh` in your project folder. |
+| **Windows** | Use the message above, or run the Mac/Linux line inside WSL or Git Bash. |
+| **ChatGPT or Claude on the web** | Paste the single file [portable/PROVENIA.md](portable/PROVENIA.md) into the chat. Nothing to install. |
+
+Either way the skill lands where Claude Code, Cursor, Codex, Windsurf and Gemini CLI look for it. More options: [docs/INSTALL.md](docs/INSTALL.md).
+
+**2. Add your brief:** what the product does, who uses it, and your reference images.
+
+**3. Ask your assistant to use Provenia** for the design task. A ready-to-paste message is in [docs/INSTALL.md](docs/INSTALL.md), and longer examples are in [examples/](examples/README.md).
 
 You do not edit the skill for each project. Only the brief changes.
 
@@ -58,6 +69,7 @@ If Node.js is missing, the assistant does those steps by hand and says so.
 |---|---|
 | [skills/provenia/](skills/provenia/) | The skill itself. This is the product. |
 | [portable/PROVENIA.md](portable/PROVENIA.md) | The same skill as one file, for chat apps. Generated; do not edit. |
+| [install.sh](install.sh) | The one-line installer. |
 | [docs/INSTALL.md](docs/INSTALL.md) | Installation for each assistant, and the starter message. |
 | [docs/MIGRATION_3_TO_4.md](docs/MIGRATION_3_TO_4.md) | What changed from version 3. |
 | [examples/](examples/README.md) | Briefs you can paste. |
