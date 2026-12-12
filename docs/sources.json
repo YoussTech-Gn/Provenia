@@ -2,6 +2,27 @@
   "readAt": "2026-12-11",
   "sources": [
     {
+      "id": "oklab",
+      "name": "OKLab, Bjorn Ottosson",
+      "url": "https://bottosson.github.io/posts/oklab/",
+      "readAt": "2026-12-12",
+      "usedFor": "Mathematical definition of OKLab (2020, precision update 2021); original implementation, no source code copied"
+    },
+    {
+      "id": "png-specification",
+      "name": "W3C PNG specification",
+      "url": "https://www.w3.org/TR/2025/REC-png-3-20250624/",
+      "readAt": "2026-12-12",
+      "usedFor": "PNG chunk structure, filters and sample formats; original 8-bit non-interlaced codec and fixtures"
+    },
+    {
+      "id": "wcag-contrast",
+      "name": "W3C WCAG contrast definition",
+      "url": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/",
+      "readAt": "2026-12-12",
+      "usedFor": "Relative luminance, contrast ratio and thresholds; original implementation"
+    },
+    {
       "id": "impeccable",
       "name": "Impeccable",
       "url": "https://github.com/pbakaus/impeccable",
