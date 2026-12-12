@@ -6,11 +6,11 @@ By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Keep one skill file
 
-The workflow lives in `skills/provenia/SKILL.md`. Host notes live in [`README.md`](README.md).
+The workflow lives in `skills/provenia/SKILL.md`. Host notes live in [`docs/INSTALL.md`](docs/INSTALL.md).
 
 - A task you are designing (one product, one stack, one set of screens) changes the brief. It does not change the skill.
 - A rule that every user of the file should follow is a change to `skills/provenia/SKILL.md`.
-- Client install paths, commands, and directory names stay in the README. The skill file stays free of a required vendor, model, API, or install path.
+- Client install paths, commands, and directory names stay in `docs/INSTALL.md`. The skill file stays free of a required vendor, model, API, or install path.
 - Leave the YAML frontmatter `name` and `description` valid. Agents use them to decide when to load the file.
 
 When design policy changes, update the version label in the skill and add a matching entry to [`CHANGELOG.md`](CHANGELOG.md). A docs-only change can land under `[Unreleased]` without a new instruction version.
@@ -32,7 +32,7 @@ Security reports go through [`SECURITY.md`](SECURITY.md), privately.
 1. Branch from `Master`.
 2. Describe the behavior change in plain language.
 3. If you edit the skill, quote the section you changed and say what an agent will do differently.
-4. Update the README when a host path or command changes.
+4. Update `docs/INSTALL.md` when a host path or command changes.
 5. Keep examples as prompts. Do not add fabricated screenshots, metrics, quotes, or audit results.
 
 ## Docs and claims
