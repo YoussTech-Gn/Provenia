@@ -11,6 +11,17 @@ Git history starts on 2026-12-01 with two commits: `dd9ddec` (usage guide) and `
 
 ## [Unreleased]
 
+### Added
+
+- `provenia.mjs` router and shared modules (envelope, args, hash, schema validator, glob, adapter registry), JSON schemas for envelope, config, proof, gate and doctor, and the default `config.json` template.
+- `gate`: rules G1–G20 with per-surface states, waivers, freshness by input hash, `--reverify`; prints `PROVENIA GATE: …` and exits 0 / 10 / 11.
+- `report`: writes `.provenia/report.md` (readiness, provenance, proof table, checks, waivers, RTL, limits, next actions).
+- Synthetic gate fixture projects (`tests/fixtures/projects/make-projects.mjs`) and `node:test` suites.
+
+### Changed
+
+- Decision P-03: the web browser render moves into 4.0.0; `rn-web`, URL extraction, the clone guard and the Android adapter stay in 4.1.
+
 ## [4.0.0-alpha.1] - 2026-12-12
 
 First pre-release of Provenia 4 ("Provenia 2.0"). Structure and references only; the Node.js scripts arrive in 4.0.0-alpha.2. No rule changed meaning; see `docs/MIGRATION_3_TO_4.md`.

@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "tool": "provenia render",
+  "version": "4.0.0-alpha.1",
+  "generatedAt": "2026-12-12T00:00:00Z",
+  "target": null,
+  "surface": "android",
+  "limits": [
+    "Synthetic fixture envelope."
+  ],
+  "run": {
+    "id": "20261212-000000-aaaaaa",
+    "argv": [
+      "render"
+    ],
+    "backend": null,
+    "node": "22.0.0",
+    "inputs": [
+      {
+        "path": "app/index.tsx",
+        "sha256": "ce22080d63e2d6bed1170260538e6fa49885bb96a0bbe35c4323441df2b27b73"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "mobile-target-size",
+      "status": "PASS",
+      "blocking": false,
+      "certainty": "certain",
+      "evidence": {}
+    },
+    {
+      "id": "mobile-safe-area",
+      "status": "PASS",
+      "blocking": false,
+      "certainty": "certain",
+      "evidence": {}
+    },
+    {
+      "id": "mobile-overflow-x",
+      "status": "PASS",
+      "blocking": false,
+      "certainty": "certain",
+      "evidence": {}
+    },
+    {
+      "id": "mobile-a11y-name",
+      "status": "PASS",
+      "blocking": false,
+      "certainty": "certain",
+      "evidence": {}
+    },
+    {
+      "id": "mobile-font-scale-overflow",
+      "status": "PASS",
+      "blocking": false,
+      "certainty": "certain",
+      "evidence": {}
+    },
+    {
+      "id": "mobile-contrast-light",
+      "status": "PASS",
+      "blocking": false,
+      "certainty": "certain",
+      "evidence": {}
+    }
+  ],
+  "measurements": [],
+  "controller": "adb",
+  "device": {
+    "kind": "emulator",
+    "serial": "emulator-5554",
+    "model": "synthetic",
+    "apiLevel": 35,
+    "fingerprint": "synthetic/fixture",
+    "capabilities": {
+      "screenshot": true,
+      "tree": true
+    }
+  },
+  "app": {
+    "package": "com.example.fixture",
+    "sourceHash": "sha256:old"
+  },
+  "configs": [
+    {
+      "id": "B",
+      "screens": [
+        {
+          "name": "home",
+          "idle": true
+        }
+      ]
+    }
+  ],
+  "restore": {
+    "ok": true
+  }
+}

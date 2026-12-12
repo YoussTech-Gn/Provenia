@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "provenia/config.schema.json",
+  "title": "Provenia project config (.provenia/config.json)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "tier",
+    "locales",
+    "rtl",
+    "surfaces"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "tier": {
+      "enum": [
+        "lite",
+        "spec-only",
+        "full"
+      ]
+    },
+    "locales": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$"
+      },
+      "minItems": 1
+    },
+    "rtl": {
+      "type": "boolean"
+    },
+    "independentDesign": {
+      "type": "boolean"
+    },
+    "surfaces": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "web",
+          "rn-web",
+          "android",
+          "ios"
+        ]
+      }
+    },
+    "widths": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 200
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "properties": {
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "lint": {
+      "type": "object",
+      "properties": {
+        "allowLiterals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "drift": {
+          "type": "object",
+          "properties": {
+            "healthy": {
+              "type": "number"
+            },
+            "systemic": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "arabic": {
+      "type": "object",
+      "properties": {
+        "bodyLineHeight": {
+          "type": "number",
+          "minimum": 1
+        },
+        "displayLineHeight": {
+          "type": "number",
+          "minimum": 1
+        },
+        "digits": {
+          "enum": [
+            "western",
+            "arabic-indic"
+          ]
+        }
+      }
+    },
+    "externalProducers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "existingMasters": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mobile": {
+      "type": "object",
+      "properties": {
+        "styling": {
+          "enum": [
+            "nativewind",
+            "stylesheet",
+            "other"
+          ]
+        },
+        "platforms": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "android",
+              "ios"
+            ]
+          }
+        },
+        "package": {
+          "type": "string"
+        },
+        "sourceGlobs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fontScales": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 1
+          }
+        },
+        "dark": {
+          "type": "boolean"
+        },
+        "screens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$"
+              },
+              "deeplink": {
+                "type": "string"
+              },
+              "arabicState": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "rnWebUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "usesHitSlop": {
+          "type": "boolean"
+        },
+        "rtlDeeplink": {
+          "type": "string"
+        },
+        "supportedLocales": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "scopeDecisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "platform",
+              "decidedBy",
+              "reason",
+              "date"
+            ],
+            "properties": {
+              "platform": {
+                "enum": [
+                  "android",
+                  "ios"
+                ]
+              },
+              "decidedBy": {
+                "enum": [
+                  "user",
+                  "agent"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 20
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

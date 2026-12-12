@@ -21,6 +21,7 @@ Maintainer decisions for Provenia 4.0. `X-` rows were made by the maintainer (Yo
 |---|---|---|---|
 | P-01 | 2026-12-12 | YoussTech | Release 4.0.0 contains Phases 0–2 only (the proof core: ledger, gate, lint, `measure-image`, `contrast`, `doctor`, web and React Native static checks). The browser render audit, URL extraction and the Android device adapter (Phase 3) and the eval runs (Phase 4) move to 4.1. Until 4.1, native surfaces can only reach `UNVERIFIED_DRAFT`, which is the honest result. |
 | P-02 | 2026-12-12 | YoussTech | Work happens on GitHub: branch `provenia-2`, one pull request per phase, reviewed by the maintainer before merge. This replaces the "local commits only" rule of the design brief. Nothing is tagged, released or published without the maintainer's go-ahead. |
+| P-03 | 2026-12-12 | YoussTech | The web browser render (`render --target web` over CDP or Playwright, with the RTL render checks) moves into 4.0.0, so web deliverables can reach `VERIFIED_FOR_REVIEW`. `render --target rn-web`, `extract-url`, the clone guard and the Android device adapter stay in 4.1. |
 
 ## Open (default applies until answered)
 

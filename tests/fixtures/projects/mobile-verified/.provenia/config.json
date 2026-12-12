@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "tier": "lite",
+  "locales": [
+    "en"
+  ],
+  "rtl": false,
+  "surfaces": [
+    "web",
+    "android"
+  ],
+  "tokens": {
+    "files": [
+      "src/tokens.css"
+    ]
+  },
+  "mobile": {
+    "styling": "nativewind",
+    "platforms": [
+      "android"
+    ],
+    "detectedPlatforms": [
+      "android"
+    ],
+    "package": "com.example.fixture",
+    "sourceGlobs": [
+      "app/**"
+    ],
+    "screens": [
+      {
+        "name": "home",
+        "deeplink": "fixture://home"
+      }
+    ]
+  }
+}

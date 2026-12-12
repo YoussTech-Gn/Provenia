@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "provenia/proof.schema.json",
+  "title": "Provenia proof ledger",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "tier",
+    "sources",
+    "entries",
+    "rtlComponents",
+    "waivers",
+    "blockers"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "tier": {
+      "enum": [
+        "lite",
+        "spec-only",
+        "full"
+      ]
+    },
+    "surfaces": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "required"
+        ],
+        "properties": {
+          "required": {
+            "type": "boolean"
+          },
+          "scopeDecision": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Za-z0-9-]*$"
+          },
+          "kind": {
+            "enum": [
+              "reference",
+              "brief",
+              "implementation",
+              "master",
+              "standard",
+              "device"
+            ]
+          },
+          "deviceFingerprint": {
+            "type": "string"
+          },
+          "deviceKind": {
+            "enum": [
+              "physical",
+              "emulator",
+              "simulator"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    },
+    "rtlComponents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "component",
+          "status"
+        ],
+        "properties": {
+          "component": {
+            "type": "string",
+            "minLength": 1
+          },
+          "surface": {
+            "enum": [
+              "web",
+              "rn-web",
+              "android",
+              "ios",
+              "none"
+            ]
+          },
+          "status": {
+            "enum": [
+              "VERIFIED",
+              "PARTIAL",
+              "NOT_TESTED"
+            ]
+          },
+          "checkRef": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "waivers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "check",
+          "reason",
+          "approvedBy"
+        ],
+        "properties": {
+          "check": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "target": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 20
+          },
+          "approvedBy": {
+            "enum": [
+              "user",
+              "agent"
+            ]
+          }
+        }
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": [
+        "id",
+        "value",
+        "class"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9.-]*$"
+        },
+        "value": {},
+        "unit": {
+          "type": "string"
+        },
+        "class": {
+          "enum": [
+            "MEASURED",
+            "INFERRED",
+            "DERIVED",
+            "DESIGNED",
+            "UNKNOWN"
+          ]
+        },
+        "surface": {
+          "enum": [
+            "web",
+            "rn-web",
+            "android",
+            "ios"
+          ]
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "measurementRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parents": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rule": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rationale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "usedBy": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

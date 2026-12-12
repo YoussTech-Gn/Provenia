@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "tool": "provenia contrast",
+  "version": "4.0.0-alpha.1",
+  "generatedAt": "2026-12-12T00:00:00Z",
+  "target": null,
+  "surface": "none",
+  "limits": [
+    "Synthetic fixture envelope."
+  ],
+  "run": {
+    "id": "20261212-000000-aaaaaa",
+    "argv": [
+      "contrast"
+    ],
+    "backend": null,
+    "node": "22.0.0",
+    "inputs": [
+      {
+        "path": "src/tokens.css",
+        "sha256": "2216c4af8bde37cf5c2d1482589657914ac104eac47da3556c2b2420adb7e6d0"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "contrast",
+      "status": "PASS",
+      "blocking": false,
+      "certainty": "certain",
+      "evidence": {}
+    }
+  ],
+  "measurements": []
+}

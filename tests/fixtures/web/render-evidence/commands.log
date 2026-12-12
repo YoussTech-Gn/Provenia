@@ -1,0 +1,8 @@
+node skills/provenia/scripts/provenia.mjs render tests/fixtures/web/overflow-320 --out tests/fixtures/web/render-evidence/none --json --backend none --rtl on
+exit 3
+node skills/provenia/scripts/provenia.mjs render tests/fixtures/web/overflow-320 --out tests/fixtures/web/render-evidence/overflow --json --deterministic
+exit 1
+node skills/provenia/scripts/provenia.mjs render tests/fixtures/web/render-rtl-bad --out tests/fixtures/web/render-evidence/rtl-bad --json --deterministic --rtl on
+exit 1
+node skills/provenia/scripts/provenia.mjs render tests/fixtures/web/render-rtl-good --out tests/fixtures/web/render-evidence/rtl-good --json --deterministic --rtl on
+exit 0

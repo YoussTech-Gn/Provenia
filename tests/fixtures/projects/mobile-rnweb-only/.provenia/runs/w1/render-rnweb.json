@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "tool": "provenia render",
+  "version": "4.0.0-alpha.1",
+  "generatedAt": "2026-12-12T00:00:00Z",
+  "target": null,
+  "surface": "rn-web",
+  "limits": [
+    "Synthetic fixture envelope."
+  ],
+  "run": {
+    "id": "20261212-000000-aaaaaa",
+    "argv": [
+      "render"
+    ],
+    "backend": null,
+    "node": "22.0.0",
+    "inputs": []
+  },
+  "checks": [
+    {
+      "id": "render-overflow-x",
+      "status": "PASS",
+      "blocking": false,
+      "certainty": "certain",
+      "evidence": {}
+    }
+  ],
+  "measurements": []
+}

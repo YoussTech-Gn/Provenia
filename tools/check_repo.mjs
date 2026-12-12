@@ -3,7 +3,7 @@
 // contract phrases, migration table, support data. No dependencies. Exit 0 = ok, 1 = violations.
 // Usage: node tools/check_repo.mjs
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
-import { join, dirname, relative, resolve } from "node:path";
+import { join, dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { render as renderRules } from "./gen_rule_docs.mjs";
 import { render as renderPortable, countWords } from "./build_portable.mjs";
@@ -99,7 +99,7 @@ const v33 = ["A0", "A1", "A2", "A3", "A4", "B0", "Phase 0", "Phase 1", "Phase 2"
 for (const h of v33) if (!new RegExp(`^\\| ${h.replace(/ /g, " ")}( |\\|)`, "m").test(migration)) fail(11, `docs/MIGRATION_3_TO_4.md has no row for v3.3 heading ${h}`);
 // 12 no placeholders
 for (const f of files.filter((f) => /\.(md|mjs|js|json|txt|cff|py)$/.test(f))) {
-  const rel = relative(root, f);
+  const rel = relative(root, f).split(sep).join("/");
   if (/^(tests|evals)\/fixtures\//.test(rel) || rel === "tools/check_repo.mjs") continue;
   if (/\b(TODO|TBD|FIXME)\b|lorem ipsum/i.test(read(f))) fail(12, `${rel} contains TODO, TBD, FIXME or lorem ipsum`);
 }

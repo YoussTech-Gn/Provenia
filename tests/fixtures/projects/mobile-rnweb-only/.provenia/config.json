@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "tier": "lite",
+  "locales": [
+    "en"
+  ],
+  "rtl": false,
+  "surfaces": [
+    "web",
+    "android"
+  ],
+  "tokens": {
+    "files": [
+      "src/tokens.css"
+    ]
+  },
+  "mobile": {
+    "styling": "nativewind",
+    "platforms": [
+      "android"
+    ],
+    "detectedPlatforms": [
+      "android",
+      "ios"
+    ],
+    "package": "com.example.fixture",
+    "sourceGlobs": [
+      "app/**"
+    ],
+    "screens": [
+      {
+        "name": "home",
+        "deeplink": "fixture://home"
+      }
+    ],
+    "scopeDecisions": [
+      {
+        "platform": "ios",
+        "decidedBy": "user",
+        "reason": "No Mac or simulator is available until next quarter.",
+        "date": "2026-12-12"
+      }
+    ]
+  }
+}

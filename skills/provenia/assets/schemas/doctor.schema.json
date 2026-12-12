@@ -1,0 +1,301 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "provenia/doctor.schema.json",
+  "title": "Provenia doctor envelope",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "tool",
+    "version",
+    "node",
+    "os",
+    "web",
+    "stack",
+    "mobileTools"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "tool": {
+      "const": "provenia doctor"
+    },
+    "version": {
+      "type": "string"
+    },
+    "node": {
+      "type": "string"
+    },
+    "os": {
+      "type": "string"
+    },
+    "web": {
+      "type": "object",
+      "required": [
+        "backend"
+      ],
+      "properties": {
+        "backend": {
+          "enum": [
+            "playwright",
+            "cdp",
+            "none"
+          ]
+        },
+        "chromePath": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "playwright": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "install": {
+          "type": "string"
+        }
+      }
+    },
+    "stack": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "next",
+            "web-static",
+            "expo",
+            "react-native",
+            "mixed",
+            "native-other",
+            "unknown"
+          ]
+        },
+        "packages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "source"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "declared": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "installed": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "source": {
+                "enum": [
+                  "node_modules",
+                  "lockfile",
+                  "declared",
+                  "absent"
+                ]
+              },
+              "latestKnown": {}
+            }
+          }
+        },
+        "styling": {
+          "type": "object",
+          "properties": {
+            "system": {
+              "type": "string"
+            },
+            "major": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "engine": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tokenFiles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "secondSystems": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "expo": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "rn": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "swapInRtl": {
+              "enum": [
+                "on",
+                "off",
+                "unknown"
+              ]
+            },
+            "swapEvidence": {
+              "type": "string"
+            },
+            "rtlSupportDeclared": {}
+          }
+        },
+        "next": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "compat": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "detail",
+              "certainty"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              },
+              "certainty": {
+                "enum": [
+                  "certain",
+                  "lead"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "mobileTools": {
+      "type": "object",
+      "required": [
+        "adb"
+      ],
+      "properties": {
+        "adb": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "androidCli": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "agentDevice": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "emulator": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "simctl": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "devices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "serial",
+              "state"
+            ],
+            "properties": {
+              "serial": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "emulator",
+                  "physical"
+                ]
+              },
+              "model": {
+                "type": "string"
+              },
+              "apiLevel": {
+                "type": "integer"
+              },
+              "size": {
+                "type": "string"
+              },
+              "density": {
+                "type": "integer"
+              },
+              "fix": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "writable": {
+      "type": "boolean"
+    },
+    "limits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

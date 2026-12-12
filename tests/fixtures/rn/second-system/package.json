@@ -1,0 +1,11 @@
+{
+  "name": "second-system",
+  "private": true,
+  "dependencies": {
+    "expo": "54.0.0",
+    "nativewind": "4.2.7",
+    "react-native": "0.89.0",
+    "react-native-css-interop": "0.2.7",
+    "styled-components": "6.1.0"
+  }
+}

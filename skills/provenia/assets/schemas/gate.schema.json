@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "provenia/gate.schema.json",
+  "title": "Provenia gate result (.provenia/gate.json)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "tool",
+    "version",
+    "generatedAt",
+    "state",
+    "rules",
+    "counts",
+    "fixes",
+    "surfaces",
+    "line"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "tool": {
+      "const": "provenia gate"
+    },
+    "version": {
+      "type": "string"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "state": {
+      "enum": [
+        "VERIFIED_FOR_REVIEW",
+        "UNVERIFIED_DRAFT",
+        "BLOCKED"
+      ]
+    },
+    "line": {
+      "type": "string",
+      "pattern": "^PROVENIA GATE: "
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "outcome"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^G\\d+$"
+          },
+          "outcome": {
+            "enum": [
+              "pass",
+              "fail",
+              "warn",
+              "not-applicable"
+            ]
+          },
+          "cap": {
+            "enum": [
+              "VERIFIED_FOR_REVIEW",
+              "UNVERIFIED_DRAFT",
+              "BLOCKED"
+            ]
+          },
+          "surface": {
+            "type": "string"
+          },
+          "findings": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "pass",
+        "fail",
+        "skipped",
+        "waived"
+      ],
+      "properties": {
+        "pass": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fail": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "waived": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "fixes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "surfaces": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "enum": [
+              "VERIFIED_FOR_REVIEW",
+              "UNVERIFIED_DRAFT",
+              "BLOCKED",
+              "OUT_OF_SCOPE"
+            ]
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "missingEvidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stateHash": {
+      "type": "string"
+    }
+  }
+}
