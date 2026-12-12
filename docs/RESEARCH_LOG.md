@@ -92,10 +92,10 @@ Recorded for follow-up only. None of these is a fact entry and no rule depends o
 
 | Item | Reported result | Status |
 |---|---|---|
-| nativewind#1433, react-native-css#453 and PRs #459/#461/#472 still open | all open, none in `react-native-css@4.0.0-rc.1` | NOT_RUN by lead (repository not reachable from the lead's session) |
-| react-native#59404 and #60458-#60460 | all open, not in 0.89.0 | NOT_RUN by lead; the agent cited `github.com/react/react-native`, which must be checked against the real repository path |
-| `SafeAreaView` deprecated (since 0.81), not removed in 0.89.0 | docs and `index.js` | NOT_RUN by lead |
+| nativewind#1433, react-native-css#453 and PRs #459/#461/#472 still open | all open, none in `react-native-css@4.0.0-rc.1` | NOT_RUN by lead (the page copy the lead could read is dated 2026-09-27) |
+| react-native#59404 and #60458-#60460 | all open, not in 0.89.0 | #59404 confirmed open by the lead at `react/react-native` (path is real); #60458-#60460 NOT_RUN |
+| `SafeAreaView` deprecated (since 0.81), not removed in 0.89.0 | docs and `index.js` | `index.js` deprecation read by the lead (fact RN-03); the 0.81 date NOT_RUN |
 | `boxShadow` New Architecture only | RN `view-style-props` docs | NOT_RUN by lead |
-| Hermes `Intl.NumberFormat` numbering system ignored on Apple, honoured on Android | Hermes PR and Java source | NOT_RUN by lead; the agent cited `github.com/meta/hermes`, to be checked; no on-device test |
+| Hermes `Intl.NumberFormat` numbering system ignored on Apple, honoured on Android | Hermes PR and Java source | Android `NumberFormat.java` at `942bdab` exists and handles `numberingSystem`/`nu` (read by the lead); the iOS claim and PR #2397 NOT_RUN; no on-device test |
 | `writingDirection` on `Text` documented as iOS only | RN `text-style-props` docs | NOT_RUN by lead |
 | No NativeWind doc names Expo SDK 58/59 or RN 0.89+ | installation page, `rc-compatibility.md` | Consistent with NW-06; not re-read |
