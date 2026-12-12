@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "tier": "lite",
+  "locales": [
+    "en"
+  ],
+  "rtl": false,
+  "surfaces": [
+    "web"
+  ],
+  "tokens": {
+    "files": [
+      "src/tokens.css"
+    ]
+  }
+}
