@@ -1,44 +1,70 @@
-# Contributing
+# Contributing to Provenia
 
-Provenia is one instruction file, [`skills/provenia/SKILL.md`](skills/provenia/SKILL.md), plus the docs around it. Thanks for taking care with both.
+You can contribute by fixing a tool, improving the instructions, reporting a problem or sharing what happened when you used the skill. A useful contribution explains the problem and makes the result easier to check.
 
-By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
+Participation follows the [Code of Conduct](CODE_OF_CONDUCT.md). Report security concerns privately using [Security](SECURITY.md).
 
-## Keep one skill file
+## Report a problem or suggest an improvement
 
-The workflow lives in `skills/provenia/SKILL.md`. Host notes live in [`docs/INSTALL.md`](docs/INSTALL.md).
+Choose the form that fits:
 
-- A task you are designing (one product, one stack, one set of screens) changes the brief. It does not change the skill.
-- A rule that every user of the file should follow is a change to `skills/provenia/SKILL.md`.
-- Client install paths, commands, and directory names stay in `docs/INSTALL.md`. The skill file stays free of a required vendor, model, API, or install path.
-- Leave the YAML frontmatter `name` and `description` valid. Agents use them to decide when to load the file.
+- [Bug report](https://github.com/YoussTech-Gn/Provenia/issues/new?template=bug_report.yml): something did not work as expected.
+- [Feature request](https://github.com/YoussTech-Gn/Provenia/issues/new?template=feature_request.yml): a capability or instruction could be improved.
+- [Show what you built](https://github.com/YoussTech-Gn/Provenia/issues/new?template=showcase.yml): share a real result and what you learned.
 
-When design policy changes, update the version label in the skill and add a matching entry to [`CHANGELOG.md`](CHANGELOG.md). A docs-only change can land under `[Unreleased]` without a new instruction version.
+For a bug, include the Provenia version from the `SKILL.md` title, the assistant you used, what you asked it to do, and what happened. Add steps to reproduce the problem and any relevant check output. For tool failures, include your operating system and Node.js version.
 
-## Reports
+Remove secrets, personal information and private project details. Distinguish what you observed from what you think caused it. A short, reproducible example is more useful than a large conversation dump.
 
-Include the instruction version (printed in the SKILL.md title), the agent, what that agent could actually do, an anonymized brief, what you observed, and which checks ran. Separate a check that ran from a judgment you made by reading the instructions.
+## Find the right place to change
 
-Use the forms:
+The reusable skill lives in `skills/provenia/`. Its entry file loads detailed references as needed; scripts and data support the checks.
 
-- [Bug report](https://github.com/YoussTech-Gn/Provenia/issues/new?template=bug_report.yml)
-- [Feature request](https://github.com/YoussTech-Gn/Provenia/issues/new?template=feature_request.yml)
-- [Show what you built](https://github.com/YoussTech-Gn/Provenia/issues/new?template=showcase.yml)
+| What you want to change | Where it belongs |
+|---|---|
+| The entry workflow or routing | `skills/provenia/SKILL.md` |
+| Detailed design or verification guidance | `skills/provenia/references/` |
+| Command behavior | `skills/provenia/scripts/` |
+| Rule definitions, schemas, templates or support data | `skills/provenia/assets/` |
+| The introduction or installation instructions | `README.md` or `docs/INSTALL.md` |
+| A reusable example brief | `examples/` |
 
-Security reports go through [`SECURITY.md`](SECURITY.md), privately.
+Requests for one product belong in that product's brief. Change the shared skill when the improvement should apply across projects. Keep it independent of any required assistant vendor, model or API.
 
-## Pull requests
+Preserve the distinction between measured facts, design decisions and unresolved values. Keep examples as prompts. Screenshots, measurements and check results must come from an actual run; include how they were produced. Do not add invented testimonials, usage figures or benchmark claims.
 
-1. Branch from `Master`.
-2. Describe the behavior change in plain language.
-3. If you edit the skill, quote the section you changed and say what an agent will do differently.
-4. Update `docs/INSTALL.md` when a host path or command changes.
-5. Keep examples as prompts. Do not add fabricated screenshots, metrics, quotes, or audit results.
+## Prepare a pull request
 
-## Docs and claims
+1. Create a branch from `Master` and keep the change focused on one problem.
+2. Make the change in the source file that owns it. For scripts, use Node.js 22+ built-ins and the existing shared modules; add no runtime dependencies.
+3. For a behavior change, add or update a relevant test or fixture. For instructions, explain what an assistant should do differently and review a representative task.
+4. Run the checks below, then describe the change, its reason and the results in the pull request. Report any failed or unavailable checks with their reasons.
 
-Write what the skill requires and what git history shows. Leave out star counts, user counts, testimonials, benchmarks, and logos unless you are linking a live badge that reads them from GitHub.
+Installation paths and assistant-specific commands belong in `docs/INSTALL.md`. Keep the skill's frontmatter valid and preserve the shared motion values under `C2. Motion`. The [repository instructions](AGENTS.md) explain these contracts in detail.
 
-## License
+## Check your change
 
-Contributions are under the [MIT license](LICENSE), copyright YoussTech, the same as the rest of the repository.
+From the repository root, run:
+
+```sh
+git diff --check
+node tools/check_repo.mjs
+node --test "tests/**/*.test.mjs"
+```
+
+If you changed a source used by a generated document, rebuild the affected output before checking:
+
+```sh
+node tools/gen_rule_docs.mjs
+node tools/build_portable.mjs
+```
+
+Do not hand-edit `portable/PROVENIA.md` or `skills/provenia/references/rule-catalog.md`. Keep changes to generated files tied to their source changes.
+
+Review documentation links and examples too. A code read or a hypothetical walkthrough is not a browser or device test. State which checks actually ran; an unavailable check stays skipped.
+
+## Versions and license
+
+Documentation-only changes do not need an instruction version bump. For design-policy changes, coordinate the release version with the maintainer and keep the skill title, frontmatter version, changelog, citation metadata and generated portable header aligned.
+
+Contributions use the project's [MIT license](LICENSE). Keep existing attribution and credits when changing material derived from other projects.
