@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "Good",
+    "slug": "good",
+    "newArchEnabled": true,
+    "userInterfaceStyle": "automatic",
+    "plugins": [["expo-localization", { "supportsRTL": true, "forcesRTL": false }]]
+  }
+}
