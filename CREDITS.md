@@ -40,6 +40,15 @@ Commits, licences and read dates are in [docs/sources.json](docs/sources.json) a
 - swiftui-hig-skill, ozdemirburak and contributors (MIT): findings that cite a rule or say judgment;
   code-checkable / judgment / not-applicable coverage classes; SARIF gating.
 
+## Mathematical and format definitions
+
+- OKLab, Bjorn Ottosson: perceptual color coordinates and distance; mathematical definition only,
+  implemented independently.
+- W3C PNG specification: file structure, filters, sample formats and integrity checks; original codec
+  and generated fixtures.
+- W3C WCAG contrast definition: relative luminance, contrast ratios and accessibility thresholds;
+  original JavaScript implementation cross-checked against the existing Python helper.
+
 ## Family
 
 - Kinetia and Lumeni (YoussTech, MIT): shared status words and JSON envelope.

@@ -1,0 +1,7 @@
+{
+  "schema_version": "1.0",
+  "tier": "lite",
+  "locales": ["ar"],
+  "rtl": true,
+  "surfaces": ["android", "ios"]
+}

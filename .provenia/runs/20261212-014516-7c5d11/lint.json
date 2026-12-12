@@ -1,0 +1,262 @@
+{
+  "checks": [
+    {
+      "blocking": true,
+      "certainty": "certain",
+      "evidence": {
+        "blocking": 7,
+        "files": 2,
+        "findings": 8
+      },
+      "id": "lint",
+      "status": "FAIL"
+    }
+  ],
+  "findings": [
+    {
+      "blocking": true,
+      "certainty": "certain",
+      "column": 8,
+      "downgraded": false,
+      "factId": null,
+      "factIds": [],
+      "file": "index.html",
+      "fingerprint": "rtl-tailwind-physical\nindex.html\n73f62657fa5e9e30bd3223ee11c3a70e51a912cedbcbcc12b203286f0e350eaa\n0",
+      "line": 8,
+      "message": "ml-4 → ms-4",
+      "occurrence": 0,
+      "platform": "web",
+      "ruleId": "rtl-tailwind-physical",
+      "severity": "error",
+      "snippet": "ml-4"
+    },
+    {
+      "blocking": true,
+      "certainty": "certain",
+      "column": 1,
+      "downgraded": false,
+      "factId": null,
+      "factIds": [],
+      "file": "index.html",
+      "fingerprint": "rtl-missing-dir\nindex.html\nab5b62081b1d305e78d0daadb2cd23470b3faeb65af7370627798b7219ea2061\n0",
+      "line": 2,
+      "message": "<html lang=\"ar\"> needs dir=\"rtl\"",
+      "occurrence": 0,
+      "platform": "web",
+      "ruleId": "rtl-missing-dir",
+      "severity": "error",
+      "snippet": "ar"
+    },
+    {
+      "blocking": true,
+      "certainty": "certain",
+      "column": 26,
+      "downgraded": false,
+      "factId": null,
+      "factIds": [],
+      "file": "index.html",
+      "fingerprint": "rtl-arabic-article-latin\nindex.html\n392c918a837cbed023cbb2f31a09fdc2c06870f61932decb5690128e74ea98f1\n0",
+      "line": 8,
+      "message": "Arabic article directly before a Latin word",
+      "occurrence": 0,
+      "platform": "web",
+      "ruleId": "rtl-arabic-article-latin",
+      "severity": "error",
+      "snippet": "الـ Apple بسعر 12 و ١٢"
+    },
+    {
+      "blocking": true,
+      "certainty": "certain",
+      "column": 26,
+      "downgraded": false,
+      "factId": null,
+      "factIds": [],
+      "file": "index.html",
+      "fingerprint": "rtl-mixed-digits\nindex.html\n392c918a837cbed023cbb2f31a09fdc2c06870f61932decb5690128e74ea98f1\n0",
+      "line": 8,
+      "message": "Western and Arabic-Indic digits in one text node",
+      "occurrence": 0,
+      "platform": "web",
+      "ruleId": "rtl-mixed-digits",
+      "severity": "error",
+      "snippet": "الـ Apple بسعر 12 و ١٢"
+    },
+    {
+      "blocking": false,
+      "certainty": "lead",
+      "column": 26,
+      "downgraded": false,
+      "factId": null,
+      "factIds": [],
+      "file": "index.html",
+      "fingerprint": "rtl-tatweel\nindex.html\n392c918a837cbed023cbb2f31a09fdc2c06870f61932decb5690128e74ea98f1\n0",
+      "line": 8,
+      "message": "tatweel stretches Arabic text",
+      "occurrence": 0,
+      "platform": "web",
+      "ruleId": "rtl-tatweel",
+      "severity": "warn",
+      "snippet": "الـ Apple بسعر 12 و ١٢"
+    },
+    {
+      "axis": "spacing",
+      "blocking": true,
+      "certainty": "certain",
+      "column": 3,
+      "downgraded": false,
+      "factId": null,
+      "factIds": [],
+      "file": "styles.css",
+      "fingerprint": "token-hardcoded-length\nstyles.css\n67931646dc901dc0563fd0d1390ba24bfc8bf4cbb0a51a5b967b8a8a4b025eb4\n0",
+      "line": 2,
+      "message": "margin-left: 16px",
+      "occurrence": 0,
+      "platform": "web",
+      "ruleId": "token-hardcoded-length",
+      "severity": "error",
+      "snippet": "16px"
+    },
+    {
+      "blocking": true,
+      "certainty": "certain",
+      "column": 3,
+      "downgraded": false,
+      "factId": null,
+      "factIds": [],
+      "file": "styles.css",
+      "fingerprint": "rtl-physical-margin-padding\nstyles.css\nc3b5d277a3823b06fe4b8fdce0a52a509d18f84e259492c6f7f5551bb4058c61\n0",
+      "line": 2,
+      "message": "margin-left → margin-inline-start",
+      "occurrence": 0,
+      "platform": "web",
+      "ruleId": "rtl-physical-margin-padding",
+      "severity": "error",
+      "snippet": "margin-left: 16px"
+    },
+    {
+      "blocking": true,
+      "certainty": "certain",
+      "column": 3,
+      "downgraded": false,
+      "factId": null,
+      "factIds": [],
+      "file": "styles.css",
+      "fingerprint": "rtl-text-align-physical\nstyles.css\n360f84035942243c6a36537ae2f8673485e6c04455a0a85a0db19690f2541480\n0",
+      "line": 3,
+      "message": "text-align: left → text-align: start",
+      "occurrence": 0,
+      "platform": "web",
+      "ruleId": "rtl-text-align-physical",
+      "severity": "error",
+      "snippet": "left"
+    }
+  ],
+  "generatedAt": "2026-12-12T01:45:16Z",
+  "inventory": {
+    "classes": [
+      {
+        "arbitrary": false,
+        "base": "card",
+        "file": "index.html",
+        "line": 8,
+        "logical": false,
+        "name": "card",
+        "palette": null,
+        "physical": false,
+        "variants": []
+      },
+      {
+        "arbitrary": false,
+        "base": "ml-4",
+        "file": "index.html",
+        "line": 8,
+        "logical": false,
+        "name": "ml-4",
+        "palette": null,
+        "physical": true,
+        "variants": []
+      }
+    ],
+    "references": [],
+    "tokens": []
+  },
+  "limits": [],
+  "measurements": [],
+  "run": {
+    "argv": [
+      "lint",
+      "tests/fixtures/web/bad-rtl",
+      "--rtl",
+      "on",
+      "--format",
+      "json"
+    ],
+    "backend": null,
+    "id": "20261212-014516-7c5d11",
+    "inputs": [
+      {
+        "path": "index.html",
+        "sha256": "d6f1160a8de00953c95f2efabdc84b90ee5f6c1d1f588df2e92d0ecf6f8f5cb9"
+      },
+      {
+        "path": "styles.css",
+        "sha256": "9f56750a2f74b25bd044e667778d9be0633073a2a79663f5126e1767e1264c1b"
+      }
+    ],
+    "node": "22.23.5",
+    "stack": {
+      "expo": null,
+      "kind": "web-static",
+      "rn": {
+        "swapEvidence": "I18nManager.js not in the project",
+        "swapInRtl": "unknown",
+        "version": null
+      },
+      "styling": {
+        "configMismatch": null,
+        "engine": null,
+        "major": null,
+        "secondSystems": [],
+        "system": "other",
+        "tokenFiles": []
+      }
+    }
+  },
+  "schema_version": "1.0",
+  "summary": {
+    "blocking": 7,
+    "drift": {
+      "colour": {
+        "band": "healthy",
+        "escapes": 0,
+        "per100": 0
+      },
+      "radius": {
+        "band": "healthy",
+        "escapes": 0,
+        "per100": 0
+      },
+      "shadow": {
+        "band": "healthy",
+        "escapes": 0,
+        "per100": 0
+      },
+      "spacing": {
+        "band": "systemic",
+        "escapes": 1,
+        "per100": 20
+      },
+      "type": {
+        "band": "healthy",
+        "escapes": 0,
+        "per100": 0
+      }
+    },
+    "files": 2,
+    "findings": 8
+  },
+  "surface": "none",
+  "target": "tests/fixtures/web/bad-rtl",
+  "tool": "provenia lint",
+  "version": "4.0.0-alpha.1"
+}

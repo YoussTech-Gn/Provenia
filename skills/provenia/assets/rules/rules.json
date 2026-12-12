@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "note": "Rule catalog for provenia lint. status planned = documented, implementation ships in 4.0.0.",
+  "note": "Rule catalog for provenia lint. status implemented = the lint command enforces the rule.",
   "rules": [
     {
       "id": "token-hardcoded-color",
@@ -20,7 +20,7 @@
       "summary": "A colour literal outside the token sources.",
       "fix": "Use or add a colour token.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "token-hardcoded-length",
@@ -40,7 +40,7 @@
       "summary": "A spacing, size, radius or shadow literal outside the token sources.",
       "fix": "Use or add a token from the scale.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "token-hardcoded-duration",
@@ -60,7 +60,7 @@
       "summary": "A motion duration literal outside the token sources.",
       "fix": "Use a motion duration token.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "token-hardcoded-easing",
@@ -80,7 +80,7 @@
       "summary": "An easing curve literal outside the token sources.",
       "fix": "Use a motion easing token.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "token-tailwind-arbitrary",
@@ -100,7 +100,7 @@
       "summary": "A Tailwind arbitrary value such as bg-[#1F6F5C] or p-[13px].",
       "fix": "Add the value to the theme and use its class.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "token-inline-style",
@@ -120,7 +120,7 @@
       "summary": "A visual value set in an inline style instead of a token.",
       "fix": "Move the value to a token and reference it.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "token-unknown-var",
@@ -137,7 +137,7 @@
       "summary": "A CSS variable or theme key that no token source defines.",
       "fix": "Define the token or fix the name.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "token-parity",
@@ -157,7 +157,7 @@
       "summary": "The same token name has different values in two token sources.",
       "fix": "Make one source authoritative and derive the other.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "token-nearest",
@@ -174,7 +174,7 @@
       "summary": "Information attached to colour findings: the nearest existing token by OKLab difference of 5 or less.",
       "fix": "Replace the literal with that token if it fits.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "rtl-physical-margin-padding",
@@ -193,7 +193,7 @@
       "summary": "Physical margin or padding (left/right) where a logical property exists.",
       "fix": "Use margin-inline-start/end or padding-inline-start/end.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "rtl-physical-border",
@@ -212,7 +212,7 @@
       "summary": "Physical border side where a logical property exists.",
       "fix": "Use border-inline-start/end.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "rtl-physical-radius",
@@ -231,7 +231,7 @@
       "summary": "Physical corner radius where a logical property exists.",
       "fix": "Use border-start-start-radius and its siblings.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "rtl-text-align-physical",
@@ -250,7 +250,7 @@
       "summary": "text-align: left or right.",
       "fix": "Use text-align: start or end.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "rtl-float-physical",
@@ -269,7 +269,7 @@
       "summary": "float: left or right.",
       "fix": "Use float: inline-start or inline-end.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "rtl-physical-inset",
@@ -285,7 +285,7 @@
       "summary": "left/right positioning where inset-inline-start/end would mirror.",
       "fix": "Use inset-inline-start/end when the position carries direction.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "rtl-tailwind-physical",
@@ -304,7 +304,7 @@
       "summary": "Physical Tailwind utilities (ml-, mr-, pl-, pr-, left-, right-, text-left, text-right, rounded-l-, rounded-r-, border-l-, border-r-, float-left, float-right).",
       "fix": "Use ms-, me-, ps-, pe-, start-, end-, text-start, text-end, rounded-s-, rounded-e-, border-s-, border-e-, float-start, float-end.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "rtl-translate-unmirrored",
@@ -321,7 +321,7 @@
       "summary": "A horizontal translate whose direction is not flipped for RTL.",
       "fix": "Flip the sign under RTL when the movement carries direction.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "rtl-missing-dir",
@@ -340,7 +340,7 @@
       "summary": "<html lang> is ar, fa, he or ur without dir=\"rtl\".",
       "fix": "Set dir=\"rtl\" on the root element.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "rtl-arabic-letter-spacing",
@@ -357,7 +357,7 @@
       "summary": "Letter-spacing applied to Arabic text.",
       "fix": "Remove letter-spacing from Arabic text.",
       "credit": "arabic-design",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "rtl-arabic-article-latin",
@@ -377,7 +377,7 @@
       "summary": "An Arabic definite article (ال, بال, لل, وال) directly before a Latin word.",
       "fix": "Drop the article or rephrase.",
       "credit": "arabic-design",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "rtl-mixed-digits",
@@ -397,7 +397,7 @@
       "summary": "Western and Arabic-Indic digits in one text node.",
       "fix": "Use one digit system per context and format with Intl.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "rtl-tatweel",
@@ -414,7 +414,7 @@
       "summary": "Tatweel (ـ) used to stretch Arabic words.",
       "fix": "Remove tatweel unless a reference shows it.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "rtl-bidi-unisolated",
@@ -431,7 +431,7 @@
       "summary": "Arabic text with a Latin or digit run next to punctuation, not isolated.",
       "fix": "Wrap the run in <bdi>, dir=\"auto\", unicode-bidi: isolate, or Unicode isolates on native.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "rtl-latin-punct",
@@ -448,7 +448,7 @@
       "summary": "A Latin ?, , or ; next to Arabic letters.",
       "fix": "Use ؟ ، ؛ in Arabic sentences.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "slop-gradient-text",
@@ -465,7 +465,7 @@
       "summary": "Gradient-filled text.",
       "fix": "Use solid text colour unless a reference or brand requires it.",
       "credit": "impeccable",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "slop-hard-offset-shadow",
@@ -482,7 +482,7 @@
       "summary": "A hard, unblurred offset shadow.",
       "fix": "Remove or justify with a reference.",
       "credit": "impeccable",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "slop-glow-halo",
@@ -499,7 +499,7 @@
       "summary": "A coloured glow or halo around elements.",
       "fix": "Remove or justify with a reference.",
       "credit": "impeccable",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "slop-colored-side-bar",
@@ -516,7 +516,7 @@
       "summary": "A coloured side bar on cards or callouts.",
       "fix": "Remove or justify with a reference.",
       "credit": "impeccable",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "slop-tracked-uppercase-kicker",
@@ -533,7 +533,7 @@
       "summary": "A small tracked uppercase label above a heading.",
       "fix": "Remove or justify with a reference.",
       "credit": "anthropic-frontend-design",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "slop-glued-arrow",
@@ -550,7 +550,7 @@
       "summary": "An arrow glyph glued to a link or button label.",
       "fix": "Remove the arrow or make it a real icon with purpose.",
       "credit": "anthropic-frontend-design",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "slop-middle-dot-metadata",
@@ -567,7 +567,7 @@
       "summary": "Metadata joined with middle dots.",
       "fix": "Use structure (labels, columns) instead of dot separators.",
       "credit": "anthropic-frontend-design",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "slop-emoji-icons",
@@ -584,7 +584,7 @@
       "summary": "Emoji used as interface icons (also mobile tell M-02).",
       "fix": "Use one icon set.",
       "credit": "impeccable",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "slop-purple-blue-gradient",
@@ -601,7 +601,7 @@
       "summary": "A purple-to-blue decorative gradient (also mobile tell M-03).",
       "fix": "Use colour from the token roles.",
       "credit": "anthropic-frontend-design",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "slop-placeholder-proof",
@@ -621,7 +621,7 @@
       "summary": "Placeholder proof content (Lorem, John Doe, Acme, fake testimonials) not marked as sample.",
       "fix": "Use real content or mark it with data-sample.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "copy-filler",
@@ -638,7 +638,7 @@
       "summary": "Filler marketing words in English, French or Arabic (assets/data/copy-filler.json).",
       "fix": "Say what the product does in plain words.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "a11y-outline-removed",
@@ -657,7 +657,7 @@
       "summary": "outline removed with no :focus-visible replacement for the same selector.",
       "fix": "Provide a visible focus style.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "a11y-viewport-zoom-blocked",
@@ -676,7 +676,7 @@
       "summary": "Viewport meta blocks zoom (maximum-scale=1 or user-scalable=no).",
       "fix": "Allow zoom.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "a11y-paste-blocked",
@@ -695,7 +695,7 @@
       "summary": "Paste prevented on an input.",
       "fix": "Allow paste, especially for passwords and codes.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "a11y-img-alt-missing",
@@ -715,7 +715,7 @@
       "summary": "An image without alt (web) or alt/accessibilityLabel (React Native).",
       "fix": "Add a text alternative, or mark decorative images as such.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "a11y-icon-button-name",
@@ -731,7 +731,7 @@
       "summary": "An icon-only button with no accessible name.",
       "fix": "Add aria-label or visible text.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "motion-transition-all",
@@ -750,7 +750,7 @@
       "summary": "transition: all.",
       "fix": "Transition only the properties that change.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "motion-scale-zero",
@@ -770,7 +770,7 @@
       "summary": "scale(0) as the starting keyframe of an entrance.",
       "fix": "Start from a small scale near 1, opacity, or no movement.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "motion-reduced-missing",
@@ -787,7 +787,7 @@
       "summary": "Animations exist but no reduced-motion handling exists anywhere.",
       "fix": "Add a reduced-motion alternative.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "motion-hover-unguarded",
@@ -803,7 +803,7 @@
       "summary": "Hover transforms outside @media (hover: hover) and (pointer: fine).",
       "fix": "Guard hover enhancements with that media query.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "rtl-rn-physical",
@@ -819,7 +819,7 @@
       "summary": "Physical left/right style keys in StyleSheet or inline styles. Certainty follows the installed React Native swap behaviour: lead when swap is on or unknown, error when off.",
       "fix": "Use marginStart, paddingEnd, start, end, borderStartWidth, borderStartStartRadius.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "rtl-rn-text-align-physical",
@@ -835,7 +835,7 @@
       "summary": "textAlign: left or right on text that can be Arabic.",
       "fix": "Omit textAlign so auto follows the text direction; confirm on a device.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "rtl-rn-directional-icon",
@@ -851,7 +851,7 @@
       "summary": "Directional icon names (chevron, arrow) in a file with no RTL handling.",
       "fix": "Mirror direction-bearing icons with scaleX: -1 when I18nManager.isRTL.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "rtl-rn-force-in-prod",
@@ -867,7 +867,7 @@
       "summary": "I18nManager.forceRTL called outside a __DEV__ block.",
       "fix": "Keep forceRTL for development only.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "rtl-rn-supports-false",
@@ -886,7 +886,7 @@
       "summary": "supportsRTL: false in expo-localization options, or android:supportsRtl=\"false\", while the product has an RTL locale.",
       "fix": "Enable RTL support.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "rtl-rn-fontweight-custom-family",
@@ -902,7 +902,7 @@
       "summary": "fontWeight combined with a custom fontFamily on Arabic text.",
       "fix": "Load one family name per weight and set the weight through fontFamily.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "rtl-rn-font-gate",
@@ -918,7 +918,7 @@
       "summary": "useFonts with no splash or loading gate before the first render.",
       "fix": "Hold the first render until fonts load.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "nw-physical-class",
@@ -934,7 +934,7 @@
       "summary": "Physical NativeWind classes (ml-, mr-, pl-, pr-, left-, right-, rounded-l-, rounded-r-, border-l-, border-r-). Certainty follows the React Native swap behaviour, as rtl-rn-physical.",
       "fix": "Use ms-, me-, ps-, pe-, start-, end-, rounded-s-, rounded-e-, border-s-, border-e-.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "nw-text-start-unsupported",
@@ -953,7 +953,7 @@
       "summary": "text-start or text-end on native, where NativeWind drops them; or text-left/text-right on Arabic-capable text.",
       "fix": "Remove the alignment class, or position the container with self-start or items-start.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "nw-rtl-variant-native",
@@ -969,7 +969,7 @@
       "summary": "rtl: or ltr: variant classes on native, which are unreliable.",
       "fix": "Prefer logical classes; use a variant only for decoration with a device mirror check.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "nw-start-end-inset-newarch",
@@ -985,7 +985,7 @@
       "summary": "start-*/end-* inset classes when the New Architecture is off or unknown.",
       "fix": "Enable the New Architecture or use a different positioning approach.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "nw-border-inline-physical-v4",
@@ -1001,7 +1001,7 @@
       "summary": "border-s-*/border-e-* on NativeWind 4, where the shorthand maps to physical sides.",
       "fix": "Check on a device in RTL, or set start/end border styles directly.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "nw-native-rejected-utility",
@@ -1017,7 +1017,7 @@
       "summary": "A utility that NativeWind 5 rejects on native.",
       "fix": "Replace it with a supported utility.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "nw-color-no-dark-pair",
@@ -1033,7 +1033,7 @@
       "summary": "Palette utilities such as bg-white or text-black with no dark: partner while dark tokens exist (mobile tell M-13).",
       "fix": "Use semantic colour tokens with light and dark values.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "nw-config-mismatch",
@@ -1049,7 +1049,7 @@
       "summary": "NativeWind configuration spelling does not match the installed major version.",
       "fix": "Use nativewind/babel and withNativeWind for v4, withNativewind and @import \"nativewind/theme\" for v5.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "mobile-touchable-legacy",
@@ -1065,7 +1065,7 @@
       "summary": "TouchableOpacity, TouchableHighlight, TouchableWithoutFeedback or TouchableNativeFeedback.",
       "fix": "Use Pressable.",
       "credit": "expo-skills",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "mobile-safearea-rn-import",
@@ -1081,7 +1081,7 @@
       "summary": "SafeAreaView imported from react-native.",
       "fix": "Use react-native-safe-area-context.",
       "credit": "expo-skills",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "mobile-safearea-magic-padding",
@@ -1097,7 +1097,7 @@
       "summary": "Literal top or bottom padding (20, 24, 40, 44, 47, 50, 59) on a screen root with no safe-area handling (mobile tell M-12).",
       "fix": "Use safe-area insets, a navigation header or automatic content insets.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "mobile-absolute-no-inset",
@@ -1113,7 +1113,7 @@
       "summary": "Absolutely positioned element pinned to a screen edge with no inset handling.",
       "fix": "Offset it by the safe-area inset.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "mobile-font-scaling-disabled",
@@ -1132,7 +1132,7 @@
       "summary": "allowFontScaling={false}, or a maxFontSizeMultiplier below 1.3 (lead).",
       "fix": "Let text follow the system font scale; fix the layout instead.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "mobile-fixed-height-text",
@@ -1148,7 +1148,7 @@
       "summary": "A fixed height on a container that holds Text.",
       "fix": "Let the container grow with its text.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "mobile-touch-target-static",
@@ -1164,7 +1164,7 @@
       "summary": "A Pressable or Button sized under 44 pt (iOS) or 48 dp (Android) with no compensating hitSlop.",
       "fix": "Enlarge the control or its hit area.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "mobile-pressable-no-name",
@@ -1180,7 +1180,7 @@
       "summary": "An icon-only Pressable with no accessibilityLabel or aria-label.",
       "fix": "Add an accessible name.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "mobile-keyboard-unmanaged",
@@ -1196,7 +1196,7 @@
       "summary": "TextInput in a file with no keyboard handling (mobile tell M-15).",
       "fix": "Manage keyboard insets so inputs and the primary action stay visible.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "mobile-alert-routine",
@@ -1212,7 +1212,7 @@
       "summary": "Alert.alert calls (mobile tell M-16).",
       "fix": "Keep alerts for rare irreversible confirmations; use inline feedback otherwise.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "mobile-legacy-shadow",
@@ -1228,7 +1228,7 @@
       "summary": "Legacy shadow props or elevation.",
       "fix": "Use boxShadow where the installed React Native supports it.",
       "credit": "expo-skills",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "mobile-second-styling-system",
@@ -1244,7 +1244,7 @@
       "summary": "A second styling system next to the primary one.",
       "fix": "Extend the existing system; remove the second.",
       "credit": "expo-skills",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "mobile-config-ui-style",
@@ -1260,7 +1260,7 @@
       "summary": "Dark tokens exist but expo.userInterfaceStyle is missing or light.",
       "fix": "Set userInterfaceStyle to automatic.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "mobile-tell-custom-header",
@@ -1276,7 +1276,7 @@
       "summary": "Header hidden and title drawn as text (mobile tell M-04).",
       "fix": "Use the navigator's header.",
       "credit": "expo-skills",
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "mobile-tell-wireframe-borders",
@@ -1292,7 +1292,7 @@
       "summary": "Eight or more light-grey borders in one file (mobile tell M-06).",
       "fix": "Separate with spacing and grouping.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "mobile-tell-uniform-padding",
@@ -1308,7 +1308,7 @@
       "summary": "One spacing value is 70 % or more of all spacing literals (mobile tell M-07).",
       "fix": "Use a spacing scale with distinct roles.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "mobile-tell-uniform-press-scale",
@@ -1324,7 +1324,7 @@
       "summary": "Identical press-scale feedback on every pressable (mobile tell M-08).",
       "fix": "Match feedback to the control.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     },
     {
       "id": "mobile-tell-entrance-everywhere",
@@ -1340,7 +1340,7 @@
       "summary": "Entrance animations on every list (mobile tell M-09).",
       "fix": "Animate only meaningful changes.",
       "credit": null,
-      "status": "planned"
+      "status": "implemented"
     }
   ]
 }

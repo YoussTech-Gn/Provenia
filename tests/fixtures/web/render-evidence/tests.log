@@ -1,0 +1,36 @@
+✔ vocabularies match SKILL.md section 1 exactly (3.504ms)
+✔ every schema stays inside the validator's keyword subset (9.0453ms)
+✔ a new envelope validates; checks and measurements follow the vocabularies (4.8507ms)
+✔ exit code reflects blocking failures only (0.6367ms)
+✔ targets are sanitized (0.656ms)
+✔ stable output is byte-identical for equal data in any key order (0.8704ms)
+✔ writeEnvelope writes under .provenia/runs/<runId>/ by default (4.6676ms)
+✔ config template and a minimal proof ledger validate (4.3185ms)
+✔ args are long-form only and strict (1.2397ms)
+✔ adapters satisfy the contract and route by stack kind (0.6614ms)
+✔ router: usage exit 2, unknown command exit 2, unshipped command says so (485.4478ms)
+✔ backend selection honors priority and explicit choices without launching (2.9703ms)
+✔ CHROME_PATH takes precedence over platform locations (0.7339ms)
+✔ CDP correlates responses, forwards events, times out and rejects on close (58.3097ms)
+✔ width resolution preserves mandatory widths, unit conversion, boundary pairs and cap (3.8052ms)
+✔ stylesheet probe recurses through groups and reports inaccessible sheets (3.9261ms)
+✔ static server serves modules, folders and HEAD while rejecting traversal (239.3161ms)
+✔ static server chooses the next port when the first is busy (23.561ms)
+✔ static server rejects a symlink escaping its root (18.1715ms)
+✔ backend none always writes a valid web envelope, every check skipped, exit 3 (165.6204ms)
+✔ render rejects deferred targets and malformed flags as usage errors (985.8843ms)
+✔ deterministic bootstrap fixes app-visible random and Date while preserving constructors (2.0396ms)
+✔ layout probe runs without a browser: measured overflow, clipping and contrast (10.1228ms)
+✔ Arabic probe distinguishes good direction and typography from measured violations (6.5663ms)
+✔ mirror comparison uses stable DOM paths and the specified geometric tolerance (0.5218ms)
+✔ real browser: overflow at 320 only, PNG hashes and valid envelope (13258.6177ms)
+✔ real browser: good RTL passes all RTL checks, bad RTL fails leak and typography (29136.7718ms)
+✔ real browser: boot determinism, console, targets, focus, images, contrast and motion (27316.0921ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71566.7477
