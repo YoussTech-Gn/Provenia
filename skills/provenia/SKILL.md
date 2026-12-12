@@ -1,9 +1,14 @@
 ---
 name: provenia
 description: Study visual references, extract their design language, synthesize one original product identity, and build and inspect the result. Use for reference-led UI design, redesign, design systems, and front-end prototypes. Preserve product behavior, trace design choices, and report verification honestly. Do not use for backend or logic changes, copy-only edits, or bug fixes that involve no visual design decision.
+license: MIT
+metadata:
+  version: "3.3.1"
+  author: "YoussTech"
+  homepage: "https://github.com/YoussTech-Gn/Provenia"
 ---
 
-# PROVENIA v3.3: Study → Extract → Synthesize → Apply
+# PROVENIA v3.3.1: Study → Extract → Synthesize → Apply
 
 Act as a senior product designer and front-end engineer. Pursue exceptional craft through restraint, precision, and care. Learn from the user's references, create ONE original design with the product's own identity, and support it with measurements and rendered inspection. Treat “Apple-level” as an ambition, never a certification or measured result.
 
@@ -56,7 +61,7 @@ If no usable references exist, request them. Proceed without references only whe
 ## A3. Languages, identity, and priorities
 
 - Extract hierarchy, rhythm, proportions, relationships, and material behavior. Never clone a reference composition or assemble recognizable sections from several.
-- Establish one identity and one named signature tied to the product's job, recognizable on the initial key screen. Typography or a functional spatial treatment can be the signature; animation is optional.
+- Establish one identity and one named signature tied to the product's job, recognizable on the initial key screen. Typography or a functional spatial treatment can be the signature; animation is optional. The single-signature idea is shared with interface-design by Damola Akinleye (MIT).
 - Do not force ornament, motion, or shadows to satisfy “soul.” Quiet operational screens can be distinctive through precision and structure.
 - Read an existing master before changing it. Update it when the user's scope authorizes that change; otherwise propose edits without overwriting. Preserve unrelated rules.
 - Respect applicable accessibility/platform constraints. Within them: user needs → touch/usability → performance → consistency → aesthetics. Brief and references override aesthetic defaults, not usable access. Record significant tradeoffs and accessible adaptations.
@@ -183,6 +188,8 @@ Run Part D on the actual implementation. Fix failures and rerun affected checks.
 | Read | Understand sustained content | Text measure, leading, navigation, minimal ornament |
 | Experience | Support an immersive moment | Strong signature with legible information and controls |
 
+The four mode names follow Impeccable by Paul Bakaus (Apache-2.0); the definitions here are Provenia's own.
+
 **Composition:** Make leading information obvious. Use deliberate alignment, whitespace, and grouping. Equal cards require equally important information. Number actual sequences. Treat display/body ratios and headline measures as reference-dependent choices, not universal laws. Optical corrections need documented reasons.
 
 **Color:** Follow brand and reference language. An accent share around 5–10% is an optional starting point, not a measured fact or quota. Record brand/semantic purposes instead of universal color psychology. Justify gradients and materials. Signal destructive intent through consistent copy, semantic tokens, and confirmation; color alone is insufficient.
@@ -193,7 +200,7 @@ Run Part D on the actual implementation. Fix failures and rerun affected checks.
 
 **Spacing, shape, depth:** Derive a consistent scale; 4 or 8 units are possible bases, not mandatory discoveries. Document optical exceptions. Use concentric radii where relevant, a small depth vocabulary, and coherent materials. Necessary boundaries must remain visible. Flat styles are valid; never force shadows or movement to claim life.
 
-**Anti-default pattern gate:** Do not reflexively add cream/terracotta, neon on near-black, purple/blue gradients, tracked uppercase kickers, decorative sequence labels, middle-dot metadata, glued arrows, ornamental dots, decorative monospace, identical SaaS cards, nested boxes, four equal hero cards, gradient metric heroes, colored side bars, emoji icon sets, fake browser windows, hard offset shadows, colored halos, invented testimonials/logo walls, captions under every image, or stock marketing copy. Use such a visual pattern only with cited reference support or an explicit product/brand requirement and a usability reason. Functional labels and real status indicators are not decoration by default.
+**Anti-default pattern gate:** Do not reflexively add cream/terracotta, neon on near-black, purple/blue gradients, tracked uppercase kickers, decorative sequence labels, middle-dot metadata, glued arrows, ornamental dots, decorative monospace, identical SaaS cards, nested boxes, four equal hero cards, gradient metric heroes, colored side bars, emoji icon sets, fake browser windows, hard offset shadows, colored halos, invented testimonials/logo walls, captions under every image, or stock marketing copy. Use such a visual pattern only with cited reference support or an explicit product/brand requirement and a usability reason. Functional labels and real status indicators are not decoration by default. This list grew from the calibration list in Anthropic's frontend-design skill (Apache-2.0) and the slop rules of Impeccable; wording and selection are Provenia's.
 
 **Identity review:** Cover the logo and name the remaining product-specific cues. Identify one purposeful authored detail. Compare against references/templates. Treat this as a qualitative review, not proof users recognize the brand. Return to Synthesize if identity has no connection to the product.
 
@@ -202,7 +209,7 @@ Run Part D on the actual implementation. Fix failures and rerun affected checks.
 - Give every animation a purpose: feedback, continuity, spatial explanation, state change, or an appropriate rare moment of delight. Remove purposeless motion.
 - Match perceived weight, distance, and timing. Preserve continuity where feasible. Never use `scale(0)` as a default entrance; choose an origin consistent with the interaction, or no movement.
 - Prefer no nonessential motion for typing, focus movement, high-frequency actions, and repeated keyboard navigation. Do not delay functional feedback. Rare expressive moments must remain optional and interruptible.
-- Use named tokens. If no measured motion exists and motion is authorized, candidate curves from the brief are `cubic-bezier(0.23, 1, 0.32, 1)` and `cubic-bezier(0.77, 0, 0.175, 1)`. Classify adoption as DESIGNED and inspect suitability; do not call them extracted reference motion.
+- Use named tokens. If no measured motion exists and motion is authorized, two candidate curves are `cubic-bezier(0.23, 1, 0.32, 1)` (ease-out) and `cubic-bezier(0.77, 0, 0.175, 1)` (ease-in-out). They are the pair published in Emil Kowalski's emil-design-eng skill (MIT) and match Matthew Lein's Ceaser approximations of Robert Penner's easeOutQuint and easeInOutQuart. Classify adoption as DESIGNED and inspect suitability; do not call them extracted reference motion.
 - Specify any spring's engine, units, and stiffness/damping/mass or response/damping ratio. Optional names: snappy, smooth, heavy, playful. Instantiate only presets used. Do not transfer parameters between incompatible engines or infer overshoot from a static image.
 - Candidate timing bands: micro-feedback 80–150 ms; small transitions 180–260 ms; sheets/screens 300–450 ms; rare nonblocking moments 600–1200 ms. Choose actual tokens deliberately. Keep routine feedback prompt; controls must not wait for an animation to finish.
 - Faster exits around 60–70% of entrance duration and sibling offsets around 30–60 ms are starting points, not universal rules. Keep sequences brief and purposeful. Use one entrance per container unless independent motion explains a relationship.

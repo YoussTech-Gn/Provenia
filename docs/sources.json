@@ -1,0 +1,185 @@
+{
+  "readAt": "2026-12-11",
+  "sources": [
+    {
+      "id": "impeccable",
+      "name": "Impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "commit": "bc91dce",
+      "license": "Apache-2.0",
+      "copyright": "Paul Bakaus",
+      "usedFor": "surface-mode names; detector outside the model; baseline-only findings; scoped ignores with reasons"
+    },
+    {
+      "id": "taste-skill",
+      "name": "Taste Skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "commit": "952435f",
+      "license": "MIT",
+      "copyright": "(c) 2026 Leonxlnx",
+      "usedFor": "finish gate with one status line; capped reasoned waivers; zero-dependency CDP; partly measured is never a pass"
+    },
+    {
+      "id": "oil-ui",
+      "name": "oil-ui",
+      "url": "https://github.com/oil-oil/oil-ui",
+      "commit": "791ed5c",
+      "license": "MIT",
+      "copyright": "(c) 2026 oil-oil",
+      "usedFor": "region percentiles on reference images; repeated-box rhythm; reference comparison; text-masked screenshots"
+    },
+    {
+      "id": "anthropic-frontend-design",
+      "name": "Anthropic frontend-design",
+      "url": "https://github.com/anthropics/skills",
+      "commit": "c82f95b",
+      "license": "Apache-2.0",
+      "copyright": "Anthropic",
+      "usedFor": "calibration list of default AI design choices"
+    },
+    {
+      "id": "interface-design",
+      "name": "interface-design",
+      "url": "https://github.com/Dammyjay93/interface-design",
+      "commit": "2f9be32",
+      "license": "MIT",
+      "copyright": "(c) 2026 Damola Akinleye",
+      "usedFor": "one product signature; design memory across sessions"
+    },
+    {
+      "id": "emil-design-eng",
+      "name": "Emil Kowalski, emil-design-eng",
+      "url": "https://github.com/emilkowalski/skills",
+      "commit": "8191efe",
+      "license": "MIT",
+      "copyright": "(c) 2026 Emil Kowalski",
+      "usedFor": "ease-out / ease-in-out candidate curve pair"
+    },
+    {
+      "id": "extract-design-system",
+      "name": "extract-design-system",
+      "url": "https://github.com/arvindrk/extract-design-system",
+      "commit": "1873741",
+      "license": "MIT",
+      "copyright": "(c) 2026 Arvind",
+      "usedFor": "computed-style extraction of a live site into tokens"
+    },
+    {
+      "id": "screenshot-to-design-system",
+      "name": "screenshot-to-design-system",
+      "url": "https://github.com/WCF900905/screenshot-to-design-system",
+      "commit": "030e300",
+      "license": "MIT",
+      "copyright": "(c) 2026 wuchengfei",
+      "usedFor": "per-control sampling; never sample backgrounds"
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "name": "UI UX Pro Max",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "95b29e8",
+      "license": "MIT",
+      "copyright": "(c) 2024 Next Level Builder",
+      "usedFor": "RTL support level as tested data; font licence records"
+    },
+    {
+      "id": "viewport-audit",
+      "name": "viewport-audit",
+      "url": "https://github.com/jakubkrehel/skills",
+      "commit": "db4bc36",
+      "license": "MIT",
+      "copyright": "Jakub Krehel",
+      "usedFor": "widths from project breakpoints; certain vs lead findings"
+    },
+    {
+      "id": "arabic-design",
+      "name": "arabic-design",
+      "url": "https://github.com/jamalmohafil/claude-skills",
+      "commit": "8e6fa73",
+      "license": "MIT",
+      "copyright": "(c) 2026 Jamal Mohafil",
+      "usedFor": "Arabic letter-spacing check; direction ltr leak; Arabic article before a Latin word"
+    },
+    {
+      "id": "arabic-rtl-skills",
+      "name": "arabic-rtl skills",
+      "url": "https://github.com/almubarmij/arabic-ai-skills",
+      "commit": "08d3b9d",
+      "license": "MIT",
+      "copyright": "(c) 2026 alMubarmij",
+      "usedFor": "RTL sentinel check"
+    },
+    {
+      "id": "web-interface-guidelines",
+      "name": "Web Interface Guidelines",
+      "url": "https://github.com/vercel-labs/web-interface-guidelines",
+      "commit": "434b7f9",
+      "license": "MIT",
+      "copyright": "(c) 2025 Vercel Labs",
+      "usedFor": "terse file:line findings"
+    },
+    {
+      "id": "expo-skills",
+      "name": "Expo skills",
+      "url": "https://github.com/expo/skills",
+      "commit": "6ec5639",
+      "license": "MIT",
+      "copyright": "(c) 2025-present 650 Industries (Expo)",
+      "usedFor": "adopt-before-build; three drift bands; named native AI-app tells; native idioms"
+    },
+    {
+      "id": "react-native-skills",
+      "name": "react-native-skills",
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "commit": "18e8440",
+      "license": "MIT (declared in SKILL.md and README; no LICENSE file)",
+      "copyright": "Vercel Labs",
+      "usedFor": "small React Native idioms"
+    },
+    {
+      "id": "agent-device",
+      "name": "agent-device",
+      "url": "https://github.com/callstack/agent-device",
+      "commit": "1a22820 (LICENSE checked 2026-12-12); npm 0.22.1 read 2026-12-11",
+      "license": "MIT",
+      "copyright": "(c) 2026 Callstack",
+      "usedFor": "accessibility-tree snapshots; optional device controller"
+    },
+    {
+      "id": "android-skills",
+      "name": "Android skills and Android CLI",
+      "url": "https://github.com/android/skills",
+      "commit": "3b5552a",
+      "license": "Apache-2.0",
+      "copyright": "Google",
+      "usedFor": "UI-tree JSON as primary evidence, screenshot secondary; adb input conventions"
+    },
+    {
+      "id": "swiftui-hig-skill",
+      "name": "swiftui-hig-skill",
+      "url": "https://github.com/ozdemirburak/swiftui-hig-skill",
+      "commit": "69d0a38",
+      "license": "MIT",
+      "copyright": "The swiftui-hig-skill contributors",
+      "usedFor": "rule-cited findings; code-checkable / judgment / not-applicable coverage classes; SARIF gating"
+    },
+    {
+      "id": "kinetia",
+      "name": "Kinetia",
+      "url": "https://github.com/YoussTech-Gn/Kinetia",
+      "commit": "725ec52",
+      "license": "MIT",
+      "copyright": "YoussTech",
+      "usedFor": "family: motion contract consumer"
+    },
+    {
+      "id": "lumeni",
+      "name": "Lumeni",
+      "url": "https://github.com/YoussTech-Gn/lumeni",
+      "commit": "f09cc8f",
+      "license": "MIT",
+      "copyright": "YoussTech",
+      "usedFor": "family: shared status words and JSON envelope"
+    }
+  ]
+}
