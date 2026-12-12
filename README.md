@@ -23,13 +23,16 @@ It works for websites (including Next.js) and for mobile apps built with React N
 
 ## Start in three steps
 
-**1. Install it.** Open a terminal in your project folder and run one line:
+**1. Install it.** Pick the line that matches you:
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/install.sh | sh
-```
+| You use | Do this |
+|---|---|
+| **Any assistant that can read files and run commands** (works on Mac, Windows and Linux) | Send it this message: *"Install the Provenia skill. Copy the folder `skills/provenia` from github.com/YoussTech-Gn/Provenia into this project's `.agents/skills/` and `.claude/skills/` folders."* |
+| **A Mac or Linux terminal** (`curl`, `tar` and `sh` are already installed) | Run `curl -fsSL https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/install.sh \| sh` in your project folder. |
+| **Windows** | Use the message above, or run the Mac/Linux line inside WSL or Git Bash. |
+| **ChatGPT or Claude on the web** | Paste the single file [portable/PROVENIA.md](portable/PROVENIA.md) into the chat. Nothing to install. |
 
-It works for Claude Code, Cursor, Codex, Windsurf and Gemini CLI at once. Prefer not to use a terminal? Tell your assistant: *"Install the Provenia skill from github.com/YoussTech-Gn/Provenia."* Using ChatGPT or Claude on the web? Paste the single file [portable/PROVENIA.md](portable/PROVENIA.md) into the chat. More options, including Windows: [docs/INSTALL.md](docs/INSTALL.md).
+Either way the skill lands where Claude Code, Cursor, Codex, Windsurf and Gemini CLI look for it. More options: [docs/INSTALL.md](docs/INSTALL.md).
 
 **2. Add your brief:** what the product does, who uses it, and your reference images.
 
