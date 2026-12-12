@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "tier": "spec-only",
+  "sources": [
+    {
+      "id": "R1",
+      "kind": "reference"
+    },
+    {
+      "id": "B1",
+      "kind": "brief"
+    }
+  ],
+  "entries": [
+    {
+      "id": "color.accent",
+      "value": "#1F6F5C",
+      "unit": "hex",
+      "class": "MEASURED",
+      "source": "R1",
+      "measurementRef": "runs/m1/measure-R1.json#m-0001",
+      "parents": [],
+      "rule": null,
+      "rationale": null,
+      "usedBy": [
+        "src/tokens.css:2"
+      ],
+      "checks": []
+    },
+    {
+      "id": "space.md",
+      "value": 16,
+      "unit": "px",
+      "class": "DESIGNED",
+      "source": "B1",
+      "rationale": "Base spacing step chosen from the brief's density request",
+      "usedBy": [
+        "src/tokens.css:2"
+      ]
+    }
+  ],
+  "rtlComponents": [],
+  "waivers": [],
+  "blockers": []
+}

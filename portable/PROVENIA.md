@@ -842,10 +842,12 @@ Commands are listed with the release that ships them. A command that is not pres
 | `contrast` | Contrast of colour pairs; records MEASURED results for exact pairs | 4.0.0 |
 | `measure-image` | Colour, area share and rhythm from a reference image, with uncertainty; a non-flat region is downgraded to INFERRED | 4.0.0 |
 | `lint` | Static token, RTL, anti-slop, accessibility, motion and React Native / NativeWind rules; text, JSON or SARIF; baseline support; drift score | 4.0.0 |
-| `gate` | Decides `VERIFIED_FOR_REVIEW`, `UNVERIFIED_DRAFT` or `BLOCKED` per surface from the ledger and run artifacts; `--reverify` re-runs deterministic producers | 4.0.0 |
-| `report` | Writes `.provenia/report.md` with the proof table and check results | 4.0.0 |
-| `render --target web\|rn-web` | Browser render audit at several widths, RTL checks, clone guard | 4.1 |
+| `gate` | Decides `VERIFIED_FOR_REVIEW`, `UNVERIFIED_DRAFT` or `BLOCKED` per surface from the ledger and run artifacts; `--reverify` re-runs deterministic producers | 4.0.0 (available) |
+| `report` | Writes `.provenia/report.md` with the proof table and check results | 4.0.0 (available) |
+| `render --target web` | Browser render audit at several widths, with RTL checks | 4.0.0 |
+| `render --target rn-web` | The same audit for Expo Web; never native evidence | 4.1 |
 | `extract-url` | Computed styles of a live or built reference | 4.1 |
+| `render --compare-ref` | Clone guard against a reference | 4.1 |
 | `render --target android` | Native device evidence through `adb` with settings restored | 4.1 |
 
 ## Exit codes

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "tool": "provenia measure-image",
+  "version": "4.0.0-alpha.1",
+  "generatedAt": "2026-12-12T00:00:00Z",
+  "target": null,
+  "surface": "none",
+  "limits": [
+    "Synthetic fixture envelope."
+  ],
+  "run": {
+    "id": "20261212-000000-aaaaaa",
+    "argv": [
+      "measure-image"
+    ],
+    "backend": null,
+    "node": "22.0.0",
+    "inputs": [
+      {
+        "path": "refs/R1.txt",
+        "sha256": "d9d929f59c36b8023bf2e7040b35579d8ea52e16e3931b15d4736727868abcf6"
+      }
+    ]
+  },
+  "checks": [],
+  "measurements": [
+    {
+      "id": "m-0001",
+      "kind": "color",
+      "value": "#1F6F5C",
+      "unit": "hex",
+      "class": "MEASURED",
+      "method": "synthetic"
+    }
+  ]
+}

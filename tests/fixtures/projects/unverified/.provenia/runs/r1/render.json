@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "tool": "provenia render",
+  "version": "4.0.0-alpha.1",
+  "generatedAt": "2026-12-12T00:00:00Z",
+  "target": null,
+  "surface": "web",
+  "limits": [
+    "Synthetic fixture envelope."
+  ],
+  "run": {
+    "id": "20261212-000000-aaaaaa",
+    "argv": [
+      "render"
+    ],
+    "backend": null,
+    "node": "22.0.0",
+    "inputs": [
+      {
+        "path": "src/tokens.css",
+        "sha256": "2216c4af8bde37cf5c2d1482589657914ac104eac47da3556c2b2420adb7e6d0"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "render-overflow-x",
+      "status": "SKIPPED",
+      "blocking": false,
+      "certainty": "certain",
+      "reason": "no-browser",
+      "evidence": {}
+    },
+    {
+      "id": "render-target-wcag",
+      "status": "SKIPPED",
+      "blocking": false,
+      "certainty": "certain",
+      "reason": "no-browser",
+      "evidence": {}
+    },
+    {
+      "id": "render-contrast-text",
+      "status": "SKIPPED",
+      "blocking": false,
+      "certainty": "certain",
+      "reason": "no-browser",
+      "evidence": {}
+    },
+    {
+      "id": "render-focus-visible",
+      "status": "SKIPPED",
+      "blocking": false,
+      "certainty": "certain",
+      "reason": "no-browser",
+      "evidence": {}
+    }
+  ],
+  "measurements": []
+}
