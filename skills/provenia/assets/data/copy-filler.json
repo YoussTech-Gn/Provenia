@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "note": "DESIGNED lists for the copy-filler rule. Match whole words, case-insensitive. Arabic matching normalizes alef forms and ignores diacritics and tatweel. A literal use is waived with data-filler-ok and a reason.",
+  "en": [
+    "seamless",
+    "seamlessly",
+    "unlock",
+    "unleash",
+    "elevate",
+    "empower",
+    "supercharge",
+    "effortless",
+    "cutting-edge",
+    "game-changer",
+    "next-level",
+    "world-class",
+    "revolutionize",
+    "urgent"
+  ],
+  "fr": [
+    "révolutionnaire",
+    "sans effort",
+    "de pointe",
+    "inégalé",
+    "libérez",
+    "boostez",
+    "incontournable",
+    "urgent"
+  ],
+  "ar": [
+    "ثوري",
+    "سلس",
+    "بسلاسة",
+    "بلا مجهود",
+    "أطلق العنان",
+    "ارتقِ",
+    "غير مسبوق",
+    "عاجل"
+  ]
+}
