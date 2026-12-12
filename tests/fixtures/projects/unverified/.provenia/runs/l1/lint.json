@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "tool": "provenia lint",
-  "version": "4.0.0-alpha.1",
+  "version": "4.0.0",
   "generatedAt": "2026-12-12T00:00:00Z",
   "target": null,
   "surface": "none",

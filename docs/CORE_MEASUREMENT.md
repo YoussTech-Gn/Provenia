@@ -75,12 +75,9 @@ timestamps and run IDs are outside that determinism guarantee. The documented
 - Non-PNG browser decoding is SKIPPED in this build: the baseline has no browser
   image adapter. A non-PNG input writes `format-needs-browser` and exits 3,
   including when `--backend none` is selected. This is not a browser decode test.
-- Interlaced and 16-bit PNG support is outside the explicit core-task scope.
+- Interlaced and 16-bit PNG support is not supported.
 - Browser rendering, mobile/device checks, hooks, evals and clone comparison are
-  NOT_RUN here because they belong to other tasks or the deferred release scope.
-- The maintainer fixed the Windows checker path exclusion in baseline `f2fc4bc`.
-  This branch was rebased onto that update; both operating systems use the
-  unmodified baseline checker, with no additional platform-specific fixes here.
+  not part of these commands (browser rendering lives in `render`; device checks ship in 4.1).
 
 ## Reproduction
 
@@ -95,4 +92,3 @@ The fixture generator writes the original PNGs and
 `tests/fixtures/measurement-expected.json`, and prints the generated values.
 The tests also compare contrast with the existing Python helper, independently
 encode every PNG color-type/filter combination, and compare consecutive CLI runs.
-Raw command output is stored under `docs/validation/core-measure/`.

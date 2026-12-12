@@ -13,16 +13,16 @@ This change adds the project-discovery and reference-registration commands. It u
 - `init` writes the config template, empty reference manifest and proof ledger, human design record, and a `runs/` ignore rule. It detects surfaces, source globs, styling, platform scope, app ID, hitSlop use and existing master documents. It does not change a master document.
 - `ref add <path-or-url> --id R1 --rights "..." --css-width <width>` hashes the input bytes, sizes PNG through the shared decoder and JPEG through its SOF marker, and saves the registration date. Other formats have unknown pixel size. URL content is fetched as bytes and never executed. `ref list` prints the manifest; `ref check` re-fetches/re-reads it and fails for changed or unavailable inputs.
 
-## Task-specific decisions and remaining limits
+## Decisions and remaining limits
 
-- The task's “never overwrites an existing file” requirement overrides the older specification's `--force-config` exception. An existing skeleton file causes usage exit before initialization writes anything, even with that flag.
-- The shared config schema accepts only a string for `mobile.package`. When no identifier is detected, init omits that field and reports the limitation rather than writing a schema-invalid null. No shared signature or schema was changed.
+- `init` never overwrites an existing file, so there is no `--force-config` exception. An existing skeleton file causes usage exit before initialization writes anything, even with that flag.
+- The shared config schema accepts only a string for `mobile.package`. When no identifier is detected, init omits that field and reports the limitation rather than writing a schema-invalid null.
 - The requested RN probe template is absent from the base. Device probing checks read-only tool availability and settings access. Runtime swap, testID-to-resource-ID mapping and safe-area insets stay unknown because proving them requires an instrumented app. Multiple attached devices require `--serial` for the optional probe.
 - Real-device app verification: NOT_RUN; no selected instrumented phone/emulator fixture was provided. No app or emulator is started and no device setting is changed.
 - Live npm dist-tag lookup: NOT_RUN; the network path is covered with a fake runner so tests do not depend on a registry response.
 - End-to-end agent evals, native rendering, RN-web rendering, URL extraction and clone comparison: NOT_RUN; outside this command task. No capability or availability documentation is changed.
 
-## Reproducing the evidence
+## Reproducing the fixtures
 
 The fixtures are original synthetic data, including inert package metadata and minimal I18n source-contract stubs. They are not vendored packages. Rebuild them and their expected results with:
 
@@ -32,10 +32,3 @@ node tests/fixtures/rn/make-fixtures.mjs
 
 Each `doctor.expected.json` is the complete result from `collectDoctor` with a fixed clock and explicit no-browser/no-device providers. Only Node, OS and root path are normalized. The detected stack is compared unchanged. Separate CLI tests exercise the router and real host discovery, using a temporary output path.
 
-Capture the actual generator, complete test suite and repository checks with:
-
-```sh
-node tests/fixtures/rn/record-evidence.mjs
-```
-
-The exact commands, exit codes, stdout and stderr are stored under `tests/fixtures/rn/evidence/`. The runner executes `node --test "tests/**/*.test.mjs"`, `node tools/check_repo.mjs` and `node tools/build_portable.mjs --check` without generating the protected portable file.

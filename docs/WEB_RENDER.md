@@ -12,9 +12,9 @@ The five mandatory widths remain present with custom widths and automatic styles
 
 The static server listens only on `127.0.0.1`, tries ports 5400–5499, and skips occupied or OS-reserved ports. It checks both lexical paths and resolved symlinks against its root. It serves modules with a JavaScript MIME type. Browser profiles are created in a fresh temporary directory and removed during cleanup; the CDP browser is terminated by its process handle. Interrupt and termination handlers also close the browser and static server.
 
-## Protocol exception approved by the maintainer
+## Two CDP methods beyond the minimal set
 
-In this task's chat, the maintainer explicitly approved adding `Runtime.enable` and `Page.addScriptToEvaluateOnNewDocument` to the brief's CDP method list. `Runtime.enable` enables console-error and uncaught-exception events before navigation. The new-document script installs deterministic Date and Math.random values before application initialization. Applying these changes after load would miss startup errors and leave application boot code nondeterministic. No other extra CDP methods are used.
+Besides the minimal method list, the render command uses `Runtime.enable` and `Page.addScriptToEvaluateOnNewDocument`. `Runtime.enable` enables console-error and uncaught-exception events before navigation. The new-document script installs deterministic Date and Math.random values before application initialization. Applying these changes after load would miss startup errors and leave application boot code nondeterministic. No other extra CDP methods are used.
 
 `--deterministic` fixes Date to `2026-01-15T10:00:00Z` and Math.random to `0.5`. It does not promise deterministic network responses, performance clocks or browser animation timelines. Layout samples emulate reduced motion, disable animations and transitions, wait for font readiness and wait two animation frames. The reduced-motion lead removes the freeze stylesheet and compares running animation transforms one second apart.
 
@@ -30,16 +30,15 @@ Only the initial state of each requested route/state is audited. Cross-origin fr
 
 ## Fixtures and reproduction
 
-The base had no shared `bad-rtl` or `good-rtl` fixtures. This task therefore adds isolated `render-rtl-bad` and `render-rtl-good` fixtures to avoid collisions with the lint agent. Arabic fixture digits are Western 0–9. `overflow-320` intentionally crosses the viewport boundary only at 320 CSS px.
+The render fixtures `render-rtl-bad` and `render-rtl-good` are separate from the lint fixtures `bad-rtl` and `good-rtl`. Arabic fixture digits are Western 0–9. `overflow-320` intentionally crosses the viewport boundary only at 320 CSS px.
 
 ```sh
 node --test "tests/**/*.test.mjs"
 node tools/check_repo.mjs
-node tools/verify_web_render.mjs
 ```
 
-The verification helper writes the exact commands, exit codes, raw envelopes, stdout, stderr and PNGs under `tests/fixtures/web/render-evidence/`. The source of every rendered number is the command output, not a manually authored expected envelope. Unit tests use explicit geometry and color inputs with expectations derived from those inputs or the specified thresholds.
+Unit tests use explicit geometry and color inputs with expectations derived from those inputs or the specified thresholds.
 
-Browser-independent tests always cover backend selection, CDP transport, the server, missing-browser envelopes, widths and fake-DOM probes. Rendered tests skip explicitly if resolution returns `none`. The installed Edge/CDP backend is used for this task's rendered verification. An actual Playwright-installed-browser run is NOT_RUN because no usable Playwright browser was available; the selection behavior is covered with injected resolvers.
+Browser-independent tests always cover backend selection, CDP transport, the server, missing-browser envelopes, widths and fake-DOM probes. Rendered tests skip explicitly if resolution returns `none`. The installed Edge/CDP backend is used for rendered verification. An actual Playwright-installed-browser run is NOT_RUN because no usable Playwright browser was available; the selection behavior is covered with injected resolvers.
 
-RN-web, native render targets, extract-url, clone comparison, hooks and evals remain deferred. No shared signatures, availability documentation, release metadata or generated portable file are changed by this task.
+RN-web, native render targets, extract-url, clone comparison, hooks and evals ship in 4.1.

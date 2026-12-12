@@ -1,4 +1,4 @@
-<!-- generated: do not edit; Provenia 4.0.0-alpha.1 -->
+<!-- generated: do not edit; Provenia 4.0.0 -->
 
 ---
 name: provenia
@@ -13,12 +13,12 @@ description: >-
 license: MIT
 compatibility: Any Markdown-reading agent. Scripts need Node.js 22+. Web render needs Chrome, Chromium, Edge or Playwright; native mobile render needs adb with a phone or emulator (agent-device optional).
 metadata:
-  version: "4.0.0-alpha.1"
+  version: "4.0.0"
   author: "YoussTech"
   homepage: "https://github.com/YoussTech-Gn/Provenia"
 ---
 
-# PROVENIA v4.0.0-alpha.1: Study → Extract → Synthesize → Apply → Audit
+# PROVENIA v4.0.0: Study → Extract → Synthesize → Apply → Audit
 
 Act as a senior product designer and front-end engineer. Pursue exceptional craft through restraint, precision, and care. Learn from the user's references, create ONE original design with the product's own identity, build it in the project's existing stack, and let every claim follow evidence. Treat “Apple-level” as an ambition, never a certification or measured result.
 
