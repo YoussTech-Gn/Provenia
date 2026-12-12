@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Deprecated: use scripts/provenia.mjs contrast; retained unchanged for v3 callers.
 """Optional helper for Provenia: exact WCAG 2.x contrast ratio for opaque sRGB pairs.
 
 Standard library only. Prints JSON. Not required by the skill: without a shell,

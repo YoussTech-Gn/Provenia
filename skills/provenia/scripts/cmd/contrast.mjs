@@ -1,0 +1,50 @@
+import { parseArgs, UsageError } from "../lib/args.mjs";
+import { createEnvelope, addCheck, addMeasurement, exitCodeFor } from "../lib/envelope.mjs";
+import { composite, contrastRatio, parseColor, toHex } from "../lib/color.mjs";
+import { emit, readInput, usageOperation } from "../lib/measurement-io.mjs";
+
+export function measureContrast(foreground, background, { over = [], large = false } = {}) {
+  const fg = parseColor(foreground), layers = [background, ...over].map(parseColor);
+  let bg = layers.at(-1);
+  for (let i = layers.length - 2; i >= 0; i--) bg = composite(layers[i], bg);
+  if (bg[3] !== 1) throw new Error("backdrop required: provide an opaque background or --over base");
+  const visible = composite(fg, bg), ratio = contrastRatio(visible, bg);
+  return { foreground, background, over, resolved_foreground: toHex(visible), resolved_background: toHex(bg),
+    ratio: Math.round(ratio * 100) / 100, ratio_exact: ratio, large_text: large,
+    aa_text: ratio >= (large ? 3 : 4.5), aaa_text: ratio >= (large ? 4.5 : 7), aa_non_text: ratio >= 3,
+    note: "Computed for this exact pair and backdrop chain. Large-text status is the caller's claim." };
+}
+
+export async function main(argv) {
+  const { flags, positionals } = parseArgs(argv, {
+    pairs: { type: "string" }, "pairs-file": { type: "string" }, over: { type: "string", multiple: true }, large: { type: "boolean", default: false },
+  });
+  if (flags.pairs && flags["pairs-file"]) throw new UsageError("use --pairs or --pairs-file, not both");
+  const file = flags.pairs ?? flags["pairs-file"];
+  let pairs;
+  if (file) {
+    if (positionals.length) throw new UsageError("a pairs file cannot be combined with positional colors");
+    const parsed = usageOperation(() => JSON.parse(readInput(file).toString("utf8")));
+    pairs = Array.isArray(parsed) ? parsed : parsed?.pairs;
+    if (!Array.isArray(pairs) || !pairs.length) throw new UsageError("pairs file must be a nonempty array or {pairs: [...]} of color pairs");
+  } else {
+    if (positionals.length !== 2) throw new UsageError("contrast needs foreground and background, or --pairs <file.json>");
+    pairs = [positionals];
+  }
+  const results = pairs.map((pair) => {
+    const fg = Array.isArray(pair) ? pair[0] : pair?.foreground ?? pair?.fg;
+    const bg = Array.isArray(pair) ? pair[1] : pair?.background ?? pair?.bg;
+    if (Array.isArray(pair) && pair.length !== 2) throw new UsageError("each pair array must contain exactly two colors");
+    const large = pair?.large_text ?? pair?.large ?? flags.large, over = pair?.over ?? flags.over ?? [];
+    if (typeof large !== "boolean" || !Array.isArray(over) || over.some((v) => typeof v !== "string")) throw new UsageError("pair large must be boolean and over must be an array of colors");
+    return usageOperation(() => measureContrast(fg, bg, { large, over }));
+  });
+  const env = createEnvelope({ tool: "contrast", argv, surface: "none", inputs: file ? [file] : [], extra: { results } });
+  results.forEach((result, i) => {
+    addMeasurement(env, { kind: "contrast", value: result.ratio, unit: "ratio", class: "MEASURED", ...result,
+      method: "WCAG 2.x relative luminance after source-over sRGB compositing; thresholds use unrounded ratio" });
+    addCheck(env, { id: `contrast-pair-${i + 1}`, status: result.aa_text ? "PASS" : "FAIL", blocking: true, evidence: result });
+  });
+  emit(env, flags, "contrast.json");
+  return exitCodeFor(env);
+}

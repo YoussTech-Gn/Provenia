@@ -67,3 +67,9 @@ Items marked VERIFY in the design brief. Each gets a dated result line here when
 | RN `testID` appears as `resource-id` in the Android UI tree | NOT_RUN (Phase 3, moved to 4.1) |
 | Callstack `agent-device` repository LICENSE file | Checked 2026-12-12 at `1a22820`: MIT, Copyright (c) 2026 Callstack |
 | Claude Code `Stop` hook and Cursor `stop` hook contracts against official docs | NOT_RUN (Phase 3, moved to 4.1) |
+
+## Core measurement sources (read 2026-12-12)
+
+- OKLab: https://bottosson.github.io/posts/oklab/ (web article, no Git commit). Used the mathematical definition and precision update; no implementation code copied.
+- PNG: https://www.w3.org/TR/2025/REC-png-3-20250624/ (dated W3C Recommendation). Used format/filter requirements; implemented only the task's 8-bit non-interlaced scope with original encoder and fixtures.
+- WCAG: https://www.w3.org/TR/2024/REC-WCAG22-20241212/ (dated W3C Recommendation). Used relative luminance, contrast and thresholds; cross-checked exact pairs with the repository's existing Python helper.
