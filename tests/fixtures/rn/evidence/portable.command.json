@@ -1,0 +1,9 @@
+{
+  "command": "node",
+  "args": [
+    "tools/build_portable.mjs",
+    "--check"
+  ],
+  "exitCode": 0,
+  "signal": null
+}
