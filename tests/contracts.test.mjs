@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 // Phase 2-0 contracts: envelope, vocabularies, schemas, router, adapter registry.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -11,7 +12,7 @@ import { runId, stableStringify } from "../skills/provenia/scripts/lib/hash.mjs"
 import { parseArgs, parseNamedNumbers } from "../skills/provenia/scripts/lib/args.mjs";
 import { ADAPTERS, validateAdapter, adaptersForStack } from "../skills/provenia/scripts/lib/adapters/index.mjs";
 
-const skill = new URL("../skills/provenia/", import.meta.url).pathname;
+const skill = fileURLToPath(new URL("../skills/provenia/", import.meta.url));
 const cli = join(skill, "scripts/provenia.mjs");
 
 test("vocabularies match SKILL.md section 1 exactly", () => {

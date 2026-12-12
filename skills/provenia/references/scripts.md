@@ -17,7 +17,8 @@ Commands are listed with the release that ships them. A command that is not pres
 | `lint` | Static token, RTL, anti-slop, accessibility, motion and React Native / NativeWind rules; text, JSON or SARIF; baseline support; drift score | 4.0.0 |
 | `gate` | Decides `VERIFIED_FOR_REVIEW`, `UNVERIFIED_DRAFT` or `BLOCKED` per surface from the ledger and run artifacts; `--reverify` re-runs deterministic producers | 4.0.0 |
 | `report` | Writes `.provenia/report.md` with the proof table and check results | 4.0.0 |
-| `render --target web\|rn-web` | Browser render audit at several widths, RTL checks, clone guard | 4.1 |
+| `render --target web` | Browser render audit at several widths and RTL checks | 4.0.0 |
+| `render --target rn-web` | Browser render of a React Native web build, clone guard | 4.1 |
 | `extract-url` | Computed styles of a live or built reference | 4.1 |
 | `render --target android` | Native device evidence through `adb` with settings restored | 4.1 |
 
