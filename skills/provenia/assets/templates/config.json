@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "tier": "lite",
+  "locales": [
+    "en"
+  ],
+  "rtl": false,
+  "surfaces": [
+    "web"
+  ],
+  "widths": [
+    1440,
+    1024,
+    768,
+    390,
+    320
+  ],
+  "tokens": {
+    "files": [
+      "**/*tokens*.{css,json,ts,js}"
+    ]
+  },
+  "lint": {
+    "allowLiterals": [
+      "0",
+      "0px",
+      "auto",
+      "none",
+      "100%",
+      "1fr",
+      "inherit",
+      "initial",
+      "unset",
+      "currentColor",
+      "transparent"
+    ],
+    "drift": {
+      "healthy": 0.5,
+      "systemic": 2.0
+    }
+  },
+  "arabic": {
+    "bodyLineHeight": 1.5,
+    "displayLineHeight": 1.25,
+    "digits": "western"
+  },
+  "externalProducers": [],
+  "existingMasters": []
+}

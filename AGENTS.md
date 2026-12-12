@@ -96,7 +96,7 @@ Use checks appropriate to the change and tools actually available:
 5. For examples involving actual implementation, run the relevant available checks. Code reading is not rendered inspection, and one agent's text response is not a cross-client integration test.
 6. Report skipped checks and reasons. Do not add an application test harness just to validate a small documentation edit.
 
-Run `node tools/build_portable.mjs`, `node tools/gen_rule_docs.mjs` after changing their sources, then `node tools/check_repo.mjs`, which must print `ok`. Do not invent other commands or add dependencies simply to satisfy a generic checklist.
+Run `node tools/build_portable.mjs`, `node tools/gen_rule_docs.mjs` after changing their sources, then `node tools/check_repo.mjs`, which must print `ok`, and `node --test "tests/**/*.test.mjs"`, which must report 0 failures. Do not invent other commands or add dependencies simply to satisfy a generic checklist.
 
 ### Delivery and future releases
 

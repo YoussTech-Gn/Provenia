@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "provenia/envelope.schema.json",
+  "title": "Provenia run envelope",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "tool",
+    "version",
+    "generatedAt",
+    "target",
+    "surface",
+    "limits",
+    "run",
+    "checks",
+    "measurements"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "tool": {
+      "type": "string",
+      "pattern": "^provenia [a-z-]+$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "target": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "surface": {
+      "enum": [
+        "web",
+        "rn-web",
+        "android",
+        "ios",
+        "none"
+      ]
+    },
+    "limits": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "run": {
+      "type": "object",
+      "required": [
+        "id",
+        "argv",
+        "node",
+        "inputs"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^\\d{8}-\\d{6}-[0-9a-f]{6}$"
+        },
+        "argv": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "backend": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "node": {
+          "type": "string"
+        },
+        "stack": {
+          "type": "object"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/check"
+      }
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/measurement"
+      }
+    },
+    "device": {
+      "type": "object"
+    },
+    "app": {
+      "type": "object"
+    },
+    "configs": {
+      "type": "array"
+    },
+    "restore": {
+      "type": "object"
+    },
+    "controller": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "object"
+    },
+    "inventory": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "check": {
+      "type": "object",
+      "required": [
+        "id",
+        "status",
+        "blocking",
+        "certainty"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "SKIPPED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "blocking": {
+          "type": "boolean"
+        },
+        "certainty": {
+          "enum": [
+            "certain",
+            "lead"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string"
+        },
+        "surface": {
+          "enum": [
+            "web",
+            "rn-web",
+            "android",
+            "ios",
+            "none"
+          ]
+        },
+        "evidence": {}
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "value",
+        "class"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^m-[a-z0-9-]+$"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "value": {},
+        "unit": {
+          "type": "string"
+        },
+        "class": {
+          "enum": [
+            "MEASURED",
+            "INFERRED",
+            "DERIVED",
+            "DESIGNED",
+            "UNKNOWN"
+          ]
+        },
+        "surface": {
+          "enum": [
+            "web",
+            "rn-web",
+            "android",
+            "ios",
+            "none"
+          ]
+        },
+        "source": {},
+        "method": {
+          "type": "string"
+        },
+        "uncertainty": {},
+        "reason": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
