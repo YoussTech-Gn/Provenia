@@ -1,0 +1,5 @@
+nativewind-v4-good: wrote doctor.expected.json from collectDoctor
+nativewind-v5-bad: wrote doctor.expected.json from collectDoctor
+swap-off-deprecated: wrote doctor.expected.json from collectDoctor
+absent: wrote doctor.expected.json from collectDoctor
+next: wrote doctor.expected.json from collectDoctor

@@ -1,0 +1,244 @@
+{
+  "checks": [],
+  "generatedAt": "2026-12-12T00:00:00Z",
+  "limits": [
+    "Stack detection reads files; JavaScript/TypeScript configuration is not executed.",
+    "swapInRtl is a source-code inference; native runtime behavior was not measured.",
+    "No browser, emulator or app was launched; no tools were installed."
+  ],
+  "measurements": [],
+  "mobileTools": {
+    "adb": null,
+    "agentDevice": null,
+    "androidCli": null,
+    "devices": [],
+    "emulator": null,
+    "simctl": null
+  },
+  "node": "<node>",
+  "os": "<os>",
+  "run": {
+    "argv": [
+      "doctor"
+    ],
+    "backend": "none",
+    "id": "20261212-000000-3e9359",
+    "inputs": [],
+    "node": "<node>"
+  },
+  "schema_version": "1.0",
+  "stack": {
+    "compat": [
+      {
+        "certainty": "certain",
+        "detail": "NativeWind 5 configuration does not match its expected Babel, Metro or CSS spelling.",
+        "id": "nativewind-config-mismatch"
+      },
+      {
+        "certainty": "lead",
+        "detail": "NW-06 does not verify this NativeWind 5.0.0-rc.2 / Expo 58.0.0 / React Native 0.89.0 pair.",
+        "id": "unverified-pair"
+      }
+    ],
+    "expo": {
+      "localization": {
+        "forcesRTL": false,
+        "supportedLocales": {
+          "android": [
+            "en",
+            "ar"
+          ],
+          "ios": [
+            "en",
+            "ar"
+          ]
+        },
+        "supportsRTL": true
+      },
+      "newArch": true,
+      "package": "com.example.fixture",
+      "parsed": "json",
+      "platforms": [
+        "android",
+        "ios",
+        "web"
+      ],
+      "plugins": [
+        [
+          "expo-localization",
+          {
+            "forcesRTL": false,
+            "supportedLocales": {
+              "android": [
+                "en",
+                "ar"
+              ],
+              "ios": [
+                "en",
+                "ar"
+              ]
+            },
+            "supportsRTL": true
+          }
+        ]
+      ],
+      "sdk": 58,
+      "userInterfaceStyle": "automatic"
+    },
+    "kind": "expo",
+    "next": null,
+    "packages": [
+      {
+        "declared": null,
+        "installed": null,
+        "name": "next",
+        "source": "absent"
+      },
+      {
+        "declared": "19.0.0",
+        "installed": "19.0.0",
+        "name": "react",
+        "source": "node_modules"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "react-dom",
+        "source": "absent"
+      },
+      {
+        "declared": "58.0.0",
+        "installed": "58.0.0",
+        "name": "expo",
+        "source": "node_modules"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "expo-router",
+        "source": "absent"
+      },
+      {
+        "declared": "58.0.5",
+        "installed": "58.0.5",
+        "name": "expo-localization",
+        "source": "node_modules"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "expo-font",
+        "source": "absent"
+      },
+      {
+        "declared": "0.89.0",
+        "installed": "0.89.0",
+        "name": "react-native",
+        "source": "node_modules"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "react-native-web",
+        "source": "absent"
+      },
+      {
+        "declared": "5.0.0-rc.2",
+        "installed": "5.0.0-rc.2",
+        "name": "nativewind",
+        "source": "node_modules"
+      },
+      {
+        "declared": "4.0.0-rc.1",
+        "installed": "4.0.0-rc.1",
+        "name": "react-native-css",
+        "source": "node_modules"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "react-native-css-interop",
+        "source": "absent"
+      },
+      {
+        "declared": "4.1.12",
+        "installed": "4.1.12",
+        "name": "tailwindcss",
+        "source": "node_modules"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "react-native-reanimated",
+        "source": "absent"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "react-native-safe-area-context",
+        "source": "absent"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "react-native-unistyles",
+        "source": "absent"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "tamagui",
+        "source": "absent"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "@shopify/restyle",
+        "source": "absent"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "twrnc",
+        "source": "absent"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "styled-components",
+        "source": "absent"
+      }
+    ],
+    "rn": {
+      "rtlSupportDeclared": {
+        "android": true,
+        "ios": null
+      },
+      "swapEvidence": "node_modules/react-native/Libraries/ReactNative/I18nManager.js (static inference)",
+      "swapInRtl": "on",
+      "version": "0.89.0"
+    },
+    "styling": {
+      "engine": "react-native-css",
+      "major": 5,
+      "secondSystems": [],
+      "system": "nativewind",
+      "tokenFiles": [
+        "global.css",
+        "tailwind.config.js"
+      ]
+    }
+  },
+  "surface": "none",
+  "target": "<root>",
+  "tool": "provenia doctor",
+  "version": "4.0.0-alpha.1",
+  "web": {
+    "backend": "none",
+    "chromePath": null,
+    "install": "npm install --save-dev playwright && npx playwright install chromium",
+    "playwright": null,
+    "reason": "No existing browser backend resolved."
+  },
+  "writable": true
+}

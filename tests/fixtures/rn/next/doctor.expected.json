@@ -1,0 +1,184 @@
+{
+  "checks": [],
+  "generatedAt": "2026-12-12T00:00:00Z",
+  "limits": [
+    "Stack detection reads files; JavaScript/TypeScript configuration is not executed.",
+    "swapInRtl is a source-code inference; native runtime behavior was not measured.",
+    "No browser, emulator or app was launched; no tools were installed."
+  ],
+  "measurements": [],
+  "mobileTools": {
+    "adb": null,
+    "agentDevice": null,
+    "androidCli": null,
+    "devices": [],
+    "emulator": null,
+    "simctl": null
+  },
+  "node": "<node>",
+  "os": "<os>",
+  "run": {
+    "argv": [
+      "doctor"
+    ],
+    "backend": "none",
+    "id": "20261212-000000-3e9359",
+    "inputs": [],
+    "node": "<node>"
+  },
+  "schema_version": "1.0",
+  "stack": {
+    "compat": [],
+    "expo": null,
+    "kind": "next",
+    "next": {
+      "router": "app",
+      "tailwind": "4.1.12",
+      "version": "16.0.0"
+    },
+    "packages": [
+      {
+        "declared": "16.0.0",
+        "installed": "16.0.0",
+        "name": "next",
+        "source": "node_modules"
+      },
+      {
+        "declared": "19.0.0",
+        "installed": "19.0.0",
+        "name": "react",
+        "source": "node_modules"
+      },
+      {
+        "declared": "19.0.0",
+        "installed": "19.0.0",
+        "name": "react-dom",
+        "source": "node_modules"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "expo",
+        "source": "absent"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "expo-router",
+        "source": "absent"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "expo-localization",
+        "source": "absent"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "expo-font",
+        "source": "absent"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "react-native",
+        "source": "absent"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "react-native-web",
+        "source": "absent"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "nativewind",
+        "source": "absent"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "react-native-css",
+        "source": "absent"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "react-native-css-interop",
+        "source": "absent"
+      },
+      {
+        "declared": "4.1.12",
+        "installed": "4.1.12",
+        "name": "tailwindcss",
+        "source": "node_modules"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "react-native-reanimated",
+        "source": "absent"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "react-native-safe-area-context",
+        "source": "absent"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "react-native-unistyles",
+        "source": "absent"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "tamagui",
+        "source": "absent"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "@shopify/restyle",
+        "source": "absent"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "twrnc",
+        "source": "absent"
+      },
+      {
+        "declared": null,
+        "installed": null,
+        "name": "styled-components",
+        "source": "absent"
+      }
+    ],
+    "rn": null,
+    "styling": {
+      "engine": null,
+      "major": null,
+      "secondSystems": [],
+      "system": "tailwind-web",
+      "tokenFiles": [
+        "global.css"
+      ]
+    }
+  },
+  "surface": "none",
+  "target": "<root>",
+  "tool": "provenia doctor",
+  "version": "4.0.0-alpha.1",
+  "web": {
+    "backend": "none",
+    "chromePath": null,
+    "install": "npm install --save-dev playwright && npx playwright install chromium",
+    "playwright": null,
+    "reason": "No existing browser backend resolved."
+  },
+  "writable": true
+}
