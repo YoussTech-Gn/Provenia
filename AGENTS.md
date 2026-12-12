@@ -35,6 +35,7 @@ When editing the skill, treat the workflow as the artifact being maintained; exe
 | `tools/` | `check_repo.mjs` (all repository checks), `build_portable.mjs`, `gen_rule_docs.mjs` |
 | `docs/MIGRATION_3_TO_4.md` | Where every v3.3 heading lives now |
 | `README.md` | Plain-language introduction for people: what Provenia does, how to start, honest limits |
+| `install.sh` | One-line installer: copies `skills/provenia` into `.agents/skills` and `.claude/skills` |
 | `docs/INSTALL.md` | Install paths and commands per assistant, and the starter prompt |
 | `AGENTS.md` | Instructions for agents using and maintaining this repository |
 | `llms.txt` | Short index of entry points for an agent that fetches one file |

@@ -1,6 +1,20 @@
 # Installing Provenia
 
-Each block copies the unchanged `skills/provenia` folder (`SKILL.md`, `references/`, `scripts/`, `assets/`) into the project you want designed. Copy the whole folder, not only `SKILL.md`. The starter prompt at the end of this page works in any tool, including ones not listed. Other clients may use an importer, a settings page or plain file reading; use their documented mechanism.
+## The fast way
+
+In your project folder:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/install.sh | sh
+```
+
+This copies the skill to `.agents/skills/provenia` (read by Codex, Cursor, Windsurf and Gemini CLI) and to `.claude/skills/provenia` (Claude Code). To install for your whole machine instead, add `-s -- --global` after `sh`. Read [`install.sh`](../install.sh) first if you like: it downloads one archive from GitHub, copies one folder, and changes nothing else.
+
+**No terminal, or on Windows?** Tell your assistant: "Install the Provenia skill from github.com/YoussTech-Gn/Provenia." Or run the command above inside WSL or Git Bash. Or download the repository from GitHub and copy `skills/provenia` into one of the folders below.
+
+## Install by hand, per assistant
+
+Each option copies the unchanged `skills/provenia` folder (`SKILL.md`, `references/`, `scripts/`, `assets/`) into the project you want designed. Copy the whole folder, not only `SKILL.md`. The starter prompt at the end of this page works in any tool, including ones not listed. Other clients may use an importer, a settings page or plain file reading; use their documented mechanism.
 
 | Agent | Project path | Invoke |
 |---|---|---|
