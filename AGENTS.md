@@ -34,6 +34,8 @@ When editing the skill, treat the workflow as the artifact being maintained; exe
 | `CHANGELOG.md`, `CITATION.cff` | Published version history and citation metadata |
 | `examples/` | Example briefs (prompts only) |
 | `docs/SHARING.md` | Draft posts for the maintainer. Not part of the design workflow |
+| `CREDITS.md`, `docs/sources.json` | Credited ideas; the two must name the same projects. Add a line to both when an idea is adopted |
+| `docs/RESEARCH_LOG.md`, `docs/DECISIONS.md` | Sources read (with commit and date) and maintainer decisions |
 | `LICENSE`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` | Maintainer-owned community and legal files |
 
 Keep design policy in SKILL.md and maintenance guidance here. Avoid duplicating the complete skill in documentation, client-specific rule files, or generated copies.

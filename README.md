@@ -283,6 +283,8 @@ There is no gallery in this repository. To show work, open a [Showcase issue](ht
 | `docs/SHARING.md` | Draft posts and GitHub settings the maintainer sets by hand. |
 | `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` | How to propose a change, how to behave, how to report a vulnerability. |
 | `CHANGELOG.md`, `CITATION.cff`, `LICENSE` | History, citation, MIT license. |
+| `CREDITS.md`, `docs/sources.json` | Projects whose ideas shaped Provenia, with licence and commit. |
+| `docs/RESEARCH_LOG.md`, `docs/DECISIONS.md` | Sources read for version 4 and the maintainer's decisions. |
 
 For a minimal native installation, copy the `skills/provenia` directory. The skill has no `openai.yaml`, provider adapter, npm manifest, build step, API key, or required executable script. An optional contrast helper, `skills/provenia/scripts/wcag_contrast.py`, uses only the Python standard library.
 
@@ -303,6 +305,10 @@ When you report a problem, include the instruction version, the agent, what it c
 ## License
 
 [MIT](LICENSE). Copyright (c) 2026 YoussTech.
+
+Provenia is MIT. Its design draws on the projects credited in [CREDITS.md](CREDITS.md).
+
+Provenia is MIT. Its design draws on the projects credited in [CREDITS.md](CREDITS.md).
 
 ## Share it
 

@@ -1,0 +1,69 @@
+# Research log
+
+Sources read while designing Provenia 4.0, with the commit and date each was read. This log records what was read; `CREDITS.md` records which ideas were adopted. A source listed here is not necessarily credited.
+
+Rules that apply to every source below: ideas may be re-expressed in Provenia's own words and code; no code, prose, rule text, tables, data or fixtures are copied. Sources with no LICENSE file are read for orientation only and are not paraphrased.
+
+## Sources (read 2026-12-11)
+
+| # | Source | Commit | License (as found) | Role |
+|---|---|---|---|---|
+| 1 | pbakaus/impeccable | `bc91dce` | Apache-2.0 (+ NOTICE.md) | detector, hooks, baseline, modes |
+| 2 | Leonxlnx/taste-skill | `952435f` | MIT, (c) 2026 Leonxlnx | finish gate, waivers, zero-dep CDP |
+| 3 | oil-oil/oil-ui | `791ed5c` | MIT, (c) 2026 oil-oil | reference measurement, compare, mask |
+| 4 | anthropics/skills `frontend-design` | `c82f95b` | Apache-2.0 (`LICENSE.txt` in folder) | anti-default calibration list |
+| 5 | nextlevelbuilder/ui-ux-pro-max-skill | `95b29e8` | MIT, (c) 2024 Next Level Builder | RTL data contract, font licences |
+| 6 | arvindrk/extract-design-system | `1873741` | MIT, (c) 2026 Arvind | computed-style extraction, audit |
+| 7 | WCF900905/screenshot-to-design-system | `030e300` | MIT, (c) 2026 wuchengfei | per-control sampling |
+| 8 | Dammyjay93/interface-design | `2f9be32` | MIT, (c) 2026 Damola Akinleye | signature, memory, deslop |
+| 9 | emilkowalski/skills | `8191efe` | MIT, (c) 2026 Emil Kowalski | easing pair |
+| 10 | vercel-labs/agent-skills `web-design-guidelines` + vercel-labs/web-interface-guidelines | `18e8440` / `434b7f9` | MIT, (c) 2025 Vercel Labs | rule list, `file:line` output |
+| 11 | jakubkrehel/skills `viewport-audit` | `db4bc36` | MIT | widths from breakpoints, certain vs lead |
+| 12 | jamalmohafil/claude-skills `arabic-design` | `8e6fa73` | MIT, (c) 2026 Jamal Mohafil | Arabic letter-spacing, `direction: ltr` leak, `الـ` + Latin trap |
+| 13 | almubarmij/arabic-ai-skills `arabic-rtl-*` | `08d3b9d` | MIT, (c) 2026 alMubarmij | RTL sentinel check, mobile RTL failure modes |
+| 14 | YoussTech-Gn/Kinetia | `725ec52` | MIT | contract consumer (parses SKILL.md `## C2. Motion`) |
+| 15 | YoussTech-Gn/lumeni | `f09cc8f` | MIT | shared JSON envelope |
+| 16 | agentskills.io/specification | page read 2026-12-11 | — | frontmatter limits |
+| 17 | expo/skills (`expo-native-ui`, `expo-design-system`, `expo-ui`, `expo-animation`, `eas-simulator`) | `6ec5639` | MIT, (c) 2025-present 650 Industries (Expo); `expo-animation` also MIT (c) 2026 Emil Kowalski | distilled: adopt-before-build, drift bands, mobile AI-app tells, native idioms |
+| 18 | vercel-labs/agent-skills `react-native-skills` | `18e8440` | MIT declared in SKILL.md + README; **no LICENSE file** | RN idioms (continuous corners, `gap`, Pressable, native modals) |
+| 19 | callstack/agent-device (npm `agent-device` 0.22.1) | npm 2026-12-11 | MIT (npm registry; repo LICENSE MIT, checked 2026-12-12) | optional device controller; accessibility-tree-first evidence |
+| 20 | android/skills (`devtools/android-cli`, `jetpack-compose/adaptive`) | `3b5552a` | Apache-2.0 (`LICENSE.txt`) | `android layout` JSON tree as primary evidence, screenshot secondary |
+| 21 | ozdemirburak/swiftui-hig-skill | `69d0a38` | MIT, "The swiftui-hig-skill contributors" (GitHub API says NOASSERTION) | rule-cited findings; code-checkable / judgment / not-applicable coverage classes; reference-only routing for SwiftUI |
+| 22 | nativewind/nativewind tag `nativewind@4.2.7` (`35e054a9`) and `main` (`e2446dc`) | as shown | MIT, (c) 2023 Mark Lawlor | facts only (see facts table) |
+| 23 | nativewind/react-native-css `main` | `9e140fa` | MIT, (c) 2025 Mark Lawlor | facts only (see facts table) |
+| 24 | reactnative.dev `I18nManager`, `layout-props`; react-native PR #59404; RN `v0.89.0` `I18nManager.js` | read 2026-12-11 | MIT (React Native) | facts only (see facts table) |
+| 25 | Read, not adopted: callstackincubator/agent-skills `59e9d17` (MIT), flutter/skills `ff6d472` (BSD-style), twostraws/swiftui-agent-skill `f2920b6` (MIT), umitozturk/swiftui-craft `ae4fe71` (MIT), jpoindexter/ios-skills `2c25c9e` (MIT) | as shown | as shown | named in `references/integrations.md` as skills to defer to; no credit line unless an idea is adopted |
+| 26 | Read for orientation only, nothing used or paraphrased: gdlbo/material-skill `2e5acea`, ykswang/apple-hig-skill `9dbbb98` | as shown | **no LICENSE file** | none |
+
+## Verified NativeWind, React Native and Expo facts (read 2026-12-11)
+
+Each fact applies only to the versions named. `assets/data/nativewind-support.json` (Phase 1) encodes them as data. A rule that depends on a fact is a `lead`, never a blocking failure, for any other installed version.
+
+| ID | Fact | Evidence |
+|---|---|---|
+| NW-01 | **Margins/paddings.** Tailwind `ms-* me-*` / `ps-* pe-*` compile to CSS `margin-inline-*` / `padding-inline-*`. v4.2.7 maps them to RN `marginStart/marginEnd` and `paddingStart/paddingEnd` (rename map lines 58–61; cases 1151–1163, 1227–1235). v5 (`react-native-css` `main`) passes them through as `marginInlineStart/End`, `paddingInlineStart/End` (no rename entry). RN documents all of these props as direction-aware. | `nativewind@4.2.7` `packages/react-native-css-interop/src/css-to-rn/parseDeclaration.ts`; `react-native-css@9e140fa` `src/compiler/declarations.ts` lines 253–279; reactnative.dev/docs/layout-props |
+| NW-02 | **Insets `start-*`/`end-*`.** v4.2.7 forwards the property name `inset-inline-start/end` unchanged (lines 528–537), which RN documents as **New Architecture only**; v5 tests expect `insetInlineStart/End`. | same files; `src/__tests__/native/logical-inset-contract.test.tsx`; RN layout-props "insetInlineStart is only available on the New Architecture" |
+| NW-03 | **Borders.** v4.2.7: shorthand `border-inline-start/end` → **`border-left/right`** (physical; lines 1014–1031). v5: `border-inline-*-width/color` → `border-start-*` / `border-end-*` (RTL-aware; `propertyRename`). Logical radii (`border-start-start-radius` etc.) are handled by both. Per-side border *style* is dropped in v5. Longhand cases of v4 were not read: **VERIFY** with fixture NW-FIX-03. | parseDeclaration.ts; declarations.ts lines 58–101 |
+| NW-04 | **`text-start` / `text-end` do not work.** Both engines' `parseTextAlign` accept only `auto, left, right, center, justify`; any other value (`start`, `end`) adds a warning and is **dropped**. RN's default `textAlign: "auto"` follows the text's own direction. | v4 parseDeclaration.ts ~2551–2562; v5 declarations.ts 2620–2630 |
+| NW-05 | **`rtl:` / `ltr:` variants on native are unreliable.** v4: boolean media features `rtl`/`ltr` read `I18nManager.isRTL` (conditions.ts 401–404), but issue nativewind#1433 (open, labelled "deferred (post-5.0)", "needs reproduction", updated 2026-07-08) reports the prefixed class applies regardless; the only upstream test (`states.tsx:78`) never sets `isRTL`. v5: `@media (dir: rtl)` reads `I18nManager.isRTL` (media-query.ts), but react-native-css#453 (open; Tailwind 4 `:dir()` is down-compiled to `:lang()` and the rule was silently dropped) is unresolved; a commenter on 2026-10-08 says it no longer reproduces on `main`, and PRs #459/#461/#472 are linked; maintainers have not confirmed. | issue pages; conditions.ts; media-query.ts; `src/__tests__/native/direction-media.test.tsx` |
+| NW-06 | **Versions.** `nativewind@latest` = 4.2.7 (peer `tailwindcss` > 3.3.0; engine `react-native-css-interop` 0.2.7). `nativewind@rc`/`preview` = 5.0.0-rc.2 (peers `tailwindcss` > 4.1.11, `react-native-css` 4.0.0-rc.1; engine requires React ≥ 19, RN ≥ 0.81, `@expo/metro-config` ≥ 54). Configuration differs: v4 uses `nativewind/babel` + `withNativeWind`; v5 uses plain `babel-preset-expo` + `withNativewind` (lower-case "w") + `@import "nativewind/theme"`. v4.2.7's docs state Expo SDK 57 support; v5's migration docs name Expo 57 / RN 0.86 as the verified target. **No NativeWind document read states support for Expo SDK 58/59 or RN 0.89**: treat the pair as `unverified-pair` (lead-level warning), not an error. | npm registry; nativewind docs/installation page; `docs/v4-to-v5-migration.md`, `docs/rc-compatibility.md` |
+| NW-07 | v5 documents CSS utilities that are rejected on native (e.g. `w-fit`, `fixed`, `overflow-auto`, `order-*`, `inset-auto`, `border-none`): lint `nw-native-rejected-utility` (warn/certain for v5 versions listed) uses the list in `docs/rc-compatibility.md` at read time. | `nativewind/docs/rc-compatibility.md` |
+| RN-01 | `I18nManager.doLeftAndRightSwapInRTL` defaults to **true**: `left`/`right` styles swap in RTL. `allowRTL`/`forceRTL` take effect on the next app start; `forceRTL` is for development/testing. `isRTL` is true when the device language is RTL **and** `android:supportsRtl="true"` (Android) / the language is a known region (iOS). RN 0.89.0 `I18nManager.js` still exposes `doLeftAndRightSwapInRTL`. | reactnative.dev/docs/i18nmanager; raw `v0.89.0` file |
+| RN-02 | RFC react-native#59404 (open, label "p: Expo"): makes `left`/`right` always physical, `start`/`end` the direction-aware API, `forceRTL` apply at runtime, iOS RTL opt-in via `RCTSupportsRTL`, deprecates `allowRTL`/`swapLeftAndRightInRTL`. Follow-ups #60458 (`start`/`end` styles), #60459 (remove swap), #60460 (runtime `forceRTL`). **Not merged in 0.89.0.** | PR page, fetched 2026-12-11 |
+| EX-01 | `expo-localization` config plugin options: `supportsRTL` (default `true`), `forcesRTL` (default `false`), `supportedLocales` (enables per-app language selection in system settings). Latest `expo-localization` 58.0.5. | docs.expo.dev/versions/latest/sdk/localization |
+| EX-02 | Arabic fonts on Expo: `@expo-google-fonts/noto-sans-arabic` 0.4.3, `ibm-plex-sans-arabic` 0.4.2, `cairo` 0.4.2, `tajawal` 0.4.1 exist on npm (licence field "MIT AND OFL-1.1"). | npm registry |
+
+**Not verified (do not assert; verify before writing a rule that depends on them):** that `flex-row` mirrors under RTL in the installed RN (standard Yoga behaviour; fixture `NW-FIX-09` proves it per project); that RN's `textAlign: 'left'|'right'` is or is not swapped; NativeWind `ms-*` on-device result for v5 (fixture `NW-FIX-01`); that RN `testID` appears as `resource-id` in the Android UI tree; whether `boxShadow` requires the New Architecture on the installed RN.
+
+## Open verification items
+
+Items marked VERIFY in the design brief. Each gets a dated result line here when checked.
+
+| Item | Status |
+|---|---|
+| NativeWind v4 longhand logical border cases (fixture NW-FIX-03) | NOT_RUN |
+| NativeWind v5 `ms-*` on-device result (fixture NW-FIX-01) | NOT_RUN |
+| `flex-row` mirrors under RTL in the installed RN (fixture NW-FIX-09) | NOT_RUN |
+| RN `testID` appears as `resource-id` in the Android UI tree | NOT_RUN (Phase 3, moved to 4.1) |
+| Callstack `agent-device` repository LICENSE file | Checked 2026-12-12 at `1a22820`: MIT, Copyright (c) 2026 Callstack |
+| Claude Code `Stop` hook and Cursor `stop` hook contracts against official docs | NOT_RUN (Phase 3, moved to 4.1) |

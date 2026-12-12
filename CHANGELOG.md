@@ -5,11 +5,27 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and version numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-The skill file is labeled **v3.2**. This changelog publishes that text as **3.2.0**, so a Git tag can be `v3.2.0`.
+The skill file title carries the version; this changelog records each release.
 
 Git history starts on 2026-12-01 with two commits: `dd9ddec` (usage guide) and `6b4e090` (the skill file). No earlier release, and no 3.0 or 3.1 text, is stored in this repository.
 
 ## [Unreleased]
+
+## [3.3.1] - 2026-12-12
+
+### Added
+
+- `CREDITS.md` and `docs/sources.json`: the projects whose ideas shaped Provenia, with licence, commit and what each idea is used for. No code, prose or data was copied.
+- `docs/RESEARCH_LOG.md`: sources read for the 4.0 design, with commits and read dates, and the verified NativeWind, React Native and Expo facts.
+- `docs/DECISIONS.md`: maintainer decisions for the 4.0 work.
+- Skill frontmatter: `license: MIT` and `metadata` (`version`, `author`, `homepage`).
+
+### Changed
+
+- `C2. Motion`: the two candidate curves are now attributed to Emil Kowalski's emil-design-eng skill and to their Ceaser / Penner lineage instead of "the brief". Values, timing bands and sibling offsets are unchanged (Kinetia contract still passes).
+- `C1`: attribution for the surface-mode names (Impeccable) and the anti-default list (Anthropic frontend-design, Impeccable).
+- `A3`: attribution for the single-signature idea (interface-design).
+- This changelog no longer says the skill file is labeled v3.2.
 
 ## [3.3.0] - 2026-12-02
 
