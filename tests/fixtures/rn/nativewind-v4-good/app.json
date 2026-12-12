@@ -1,9 +1,33 @@
 {
   "expo": {
-    "name": "Good",
-    "slug": "good",
+    "android": {
+      "package": "com.example.fixture"
+    },
     "newArchEnabled": true,
-    "userInterfaceStyle": "automatic",
-    "plugins": [["expo-localization", { "supportsRTL": true, "forcesRTL": false }]]
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "plugins": [
+      [
+        "expo-localization",
+        {
+          "forcesRTL": false,
+          "supportedLocales": {
+            "android": [
+              "en",
+              "ar"
+            ],
+            "ios": [
+              "en",
+              "ar"
+            ]
+          },
+          "supportsRTL": true
+        }
+      ]
+    ],
+    "userInterfaceStyle": "automatic"
   }
 }

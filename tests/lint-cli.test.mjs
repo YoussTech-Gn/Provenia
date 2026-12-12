@@ -49,7 +49,7 @@ test("nativewind-v4-bad exits 1 and the clean, stylesheet and second-system fixt
   assert.equal(env.findings.find((f) => f.ruleId === "nw-rtl-variant-native").certainty, "lead");
   const sheet = env.findings.find((f) => f.ruleId === "token-hardcoded-color");
   assert.match(sheet.file, /App\.tsx/);
-  const good = run(["tests/fixtures/rn/nativewind-v4-good", "--format", "json"]);
+  const good = run(["tests/fixtures/rn/lint-nativewind-v4-good", "--format", "json"]);
   assert.equal(good.status, 0);
   assert.equal(JSON.parse(good.stdout).findings.length, 0);
   const sheetBad = run(["tests/fixtures/rn/stylesheet-bad", "--format", "json"]);

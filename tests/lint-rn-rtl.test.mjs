@@ -29,8 +29,8 @@ test("forceRTL inside __DEV__ is not reported", () => {
 });
 
 test("I18nManager stubs report off and unknown", () => {
-  const off = readFileSync(new URL("./fixtures/rn/nativewind-v4-good/stubs/swap-off-deprecated.js", import.meta.url), "utf8");
-  const absent = readFileSync(new URL("./fixtures/rn/nativewind-v4-good/stubs/absent.js", import.meta.url), "utf8");
+  const off = readFileSync(new URL("./fixtures/rn/lint-nativewind-v4-good/stubs/swap-off-deprecated.js", import.meta.url), "utf8");
+  const absent = readFileSync(new URL("./fixtures/rn/lint-nativewind-v4-good/stubs/absent.js", import.meta.url), "utf8");
   assert.equal(inferSwap(off).swapInRtl, "off");
   assert.equal(inferSwap(absent).swapInRtl, "unknown");
 });

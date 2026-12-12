@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Width boundary fixture</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 Arial, sans-serif; color: #000; background: #fff; }
+  main { padding: 16px; }
+  .boundary { width: 100%; }
+  @media (min-width: 320px) and (max-width: 320px) { .boundary { width: 352px; } }
+</style>
+<main><div class="boundary">A measured boundary for the narrowest viewport.</div></main>
+</html>

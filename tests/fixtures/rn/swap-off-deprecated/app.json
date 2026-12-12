@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "android": {
+      "package": "com.example.fixture"
+    },
+    "newArchEnabled": true,
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "plugins": [
+      [
+        "expo-localization",
+        {
+          "forcesRTL": false,
+          "supportedLocales": {
+            "android": [
+              "en",
+              "ar"
+            ],
+            "ios": [
+              "en",
+              "ar"
+            ]
+          },
+          "supportsRTL": true
+        }
+      ]
+    ],
+    "userInterfaceStyle": "automatic"
+  }
+}
