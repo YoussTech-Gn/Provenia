@@ -288,7 +288,7 @@ There is no gallery in this repository. To show work, open a [Showcase issue](ht
 | `CREDITS.md`, `docs/sources.json` | Projects whose ideas shaped Provenia, with licence and commit. |
 | `docs/RESEARCH_LOG.md`, `docs/DECISIONS.md` | Sources read for version 4 and the maintainer's decisions. |
 
-For a minimal native installation, copy the `skills/provenia` directory. The skill has no `openai.yaml`, provider adapter, npm manifest, build step, API key, or required executable script. Version 4 scripts (Node.js 22+, no dependencies) are being added; until a command ships, the skill tells the agent to do that step by hand and report it honestly. An optional contrast helper, `skills/provenia/scripts/wcag_contrast.py`, uses only the Python standard library.
+For a minimal native installation, copy the `skills/provenia` directory. The skill has no `openai.yaml`, provider adapter, npm manifest, build step, API key, or required executable script. The version 4 commands (Node.js 22+, no dependencies) are optional: when Node is missing or a command is not available yet, the skill tells the agent to do that step by hand and report it honestly. The older `skills/provenia/scripts/wcag_contrast.py` (Python standard library) still works and is deprecated in favour of `contrast`.
 
 ## Limitations and validation
 

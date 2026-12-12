@@ -1,9 +1,0 @@
-{
-  "command": "node",
-  "args": [
-    "--test",
-    "tests/**/*.test.mjs"
-  ],
-  "exitCode": 0,
-  "signal": null
-}

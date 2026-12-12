@@ -1,8 +1,0 @@
-{
-  "command": "node",
-  "args": [
-    "tools/check_repo.mjs"
-  ],
-  "exitCode": 0,
-  "signal": null
-}

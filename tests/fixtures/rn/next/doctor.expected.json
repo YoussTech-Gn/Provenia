@@ -172,7 +172,7 @@
   "surface": "none",
   "target": "<root>",
   "tool": "provenia doctor",
-  "version": "4.0.0-alpha.1",
+  "version": "4.0.0",
   "web": {
     "backend": "none",
     "chromePath": null,

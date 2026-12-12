@@ -11,16 +11,27 @@ Git history starts on 2026-12-01 with two commits: `dd9ddec` (usage guide) and `
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [4.0.0] - 2026-12-12
+
+Provenia 4 ("Provenia 2.0"): the skill now ships commands that measure, lint, render and gate, so a delivery claim can be checked instead of trusted. The v3.3 rules, evidence classes and delivery states keep their meaning; see `docs/MIGRATION_3_TO_4.md`.
+
 ### Added
 
-- `provenia.mjs` router and shared modules (envelope, args, hash, schema validator, glob, adapter registry), JSON schemas for envelope, config, proof, gate and doctor, and the default `config.json` template.
-- `gate`: rules G1–G20 with per-surface states, waivers, freshness by input hash, `--reverify`; prints `PROVENIA GATE: …` and exits 0 / 10 / 11.
-- `report`: writes `.provenia/report.md` (readiness, provenance, proof table, checks, waivers, RTL, limits, next actions).
-- Synthetic gate fixture projects (`tests/fixtures/projects/make-projects.mjs`) and `node:test` suites.
+- `provenia.mjs` router (Node.js 22+, no dependencies) and the commands `contrast`, `measure-image`, `doctor`, `init`, `ref add`, `lint` (77 rules), `render --target web`, `gate` and `report`.
+- Shared contracts: one JSON envelope for every command, JSON schemas for envelope, config, proof, gate and doctor, and an adapter registry for web and React Native.
+- `gate`: rules G1–G20 with per-surface states, waivers, freshness by input hash and `--reverify`; prints `PROVENIA GATE: …` and exits 0 / 10 / 11.
+- `report`: writes `.provenia/report.md`.
+- `render --target web`: multi-width audit with screenshots and SHA-256, RTL checks, Chrome, Edge or Chromium through CDP, or Playwright when installed.
+- React Native, Expo and NativeWind pack, Arabic and RTL rules AR-01 to AR-22, and version-keyed facts in `assets/data/nativewind-support.json`.
+- Lean `SKILL.md` with references loaded on demand, and a generated portable single file.
 
 ### Changed
 
-- Decision P-03: the web browser render moves into 4.0.0; `rn-web`, URL extraction, the clone guard and the Android adapter stay in 4.1.
+- The web browser render moves into 4.0.0. `rn-web`, URL extraction, the clone guard, the Android device adapter and hooks ship in 4.1.
+- `scripts/wcag_contrast.py` is deprecated in favour of `contrast`; it still works.
+
 
 ## [4.0.0-alpha.1] - 2026-12-12
 

@@ -17,7 +17,7 @@ function write(root, rel, data) {
   writeFileSync(p, typeof data === "string" ? data : JSON.stringify(data, null, 2) + "\n");
 }
 const envelope = (tool, surface, { inputs = [], checks = [], measurements = [], extra = {}, id = "20261212-000000-aaaaaa" } = {}) => ({
-  schema_version: "1.0", tool: `provenia ${tool}`, version: "4.0.0-alpha.1", generatedAt: AT, target: null, surface,
+  schema_version: "1.0", tool: `provenia ${tool}`, version: "4.0.0", generatedAt: AT, target: null, surface,
   limits: ["Synthetic fixture envelope."], run: { id, argv: [tool], backend: null, node: "22.0.0", inputs }, checks, measurements, ...extra,
 });
 const pass = (id, surface) => ({ id, status: "PASS", blocking: false, certainty: "certain", evidence: {}, ...(surface ? { surface } : {}) });
