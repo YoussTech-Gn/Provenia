@@ -61,7 +61,7 @@ Items marked VERIFY in the design brief. Each gets a dated result line here when
 
 | Item | Status |
 |---|---|
-| NativeWind v4 longhand logical border cases (fixture NW-FIX-03) | NOT_RUN |
+| NativeWind v4 longhand logical border cases (fixture NW-FIX-03) | Read 2026-12-12 in `nativewind@4.2.7` `parseDeclaration.ts` lines 662-671 and 702-711: longhand start/end colour and width map to physical `border-left-*` / `border-right-*`. Source reading only; on-device result NOT_RUN |
 | NativeWind v5 `ms-*` on-device result (fixture NW-FIX-01) | NOT_RUN |
 | `flex-row` mirrors under RTL in the installed RN (fixture NW-FIX-09) | NOT_RUN |
 | RN `testID` appears as `resource-id` in the Android UI tree | NOT_RUN (Phase 3, moved to 4.1) |
@@ -73,3 +73,29 @@ Items marked VERIFY in the design brief. Each gets a dated result line here when
 - OKLab: https://bottosson.github.io/posts/oklab/ (web article, no Git commit). Used the mathematical definition and precision update; no implementation code copied.
 - PNG: https://www.w3.org/TR/2025/REC-png-3-20250624/ (dated W3C Recommendation). Used format/filter requirements; implemented only the task's 8-bit non-interlaced scope with original encoder and fixtures.
 - WCAG: https://www.w3.org/TR/2024/REC-WCAG22-20241212/ (dated W3C Recommendation). Used relative luminance, contrast and thresholds; cross-checked exact pairs with the repository's existing Python helper.
+
+## Registry check (read 2026-12-12, `https://registry.npmjs.org/-/package/<pkg>/dist-tags`)
+
+| Package | `latest` | Other tags of interest |
+|---|---|---|
+| nativewind | 4.2.7 | `rc` and `preview` 5.0.0-rc.2 (still an RC) |
+| react-native-css | 3.0.7 | `rc` 4.0.0-rc.1 |
+| react-native-css-interop | 0.2.7 | |
+| expo | 58.1.3 | `next` 59.0.0, `sdk-57` 57.0.34 |
+| react-native | 0.89.0 | |
+| tailwindcss | 4.3.5 | `v3-lts` 3.4.19 |
+| expo-localization | 58.0.5 | `next` 59.0.0 |
+
+## Second-hand results (reported by the research agent, not re-read by the lead)
+
+Recorded for follow-up only. None of these is a fact entry and no rule depends on it until it is read from the primary source.
+
+| Item | Reported result | Status |
+|---|---|---|
+| nativewind#1433, react-native-css#453 and PRs #459/#461/#472 still open | all open, none in `react-native-css@4.0.0-rc.1` | NOT_RUN by lead (repository not reachable from the lead's session) |
+| react-native#59404 and #60458-#60460 | all open, not in 0.89.0 | NOT_RUN by lead; the agent cited `github.com/react/react-native`, which must be checked against the real repository path |
+| `SafeAreaView` deprecated (since 0.81), not removed in 0.89.0 | docs and `index.js` | NOT_RUN by lead |
+| `boxShadow` New Architecture only | RN `view-style-props` docs | NOT_RUN by lead |
+| Hermes `Intl.NumberFormat` numbering system ignored on Apple, honoured on Android | Hermes PR and Java source | NOT_RUN by lead; the agent cited `github.com/meta/hermes`, to be checked; no on-device test |
+| `writingDirection` on `Text` documented as iOS only | RN `text-style-props` docs | NOT_RUN by lead |
+| No NativeWind doc names Expo SDK 58/59 or RN 0.89+ | installation page, `rc-compatibility.md` | Consistent with NW-06; not re-read |

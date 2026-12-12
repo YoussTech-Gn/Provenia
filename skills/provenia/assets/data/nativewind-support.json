@@ -36,7 +36,7 @@
     },
     {
       "id": "NW-03",
-      "claim": "Borders: NativeWind 4.2.7 maps the border-inline-start/end shorthand to physical border-left/right; NativeWind 5 maps border-inline-*-width/color to RTL-aware border-start/end. Logical radii are handled by both. Per-side border style is dropped in v5. v4 longhand cases not yet read (fixture NW-FIX-03).",
+      "claim": "Borders: NativeWind 4.2.7 maps the border-inline-start/end shorthand to physical border-left/right; NativeWind 5 maps border-inline-*-width/color to RTL-aware border-start/end. Logical radii are handled by both. Per-side border style is dropped in v5. NativeWind 4.2.7 longhand cases (border-inline-start/end-color and -width) also map to physical border-left/right props.",
       "appliesTo": [
         {
           "package": "nativewind",
@@ -47,8 +47,8 @@
           "versions": "main@9e140fa"
         }
       ],
-      "evidence": "nativewind@4.2.7 parseDeclaration.ts lines 1014-1031; react-native-css declarations.ts lines 58-101",
-      "readAt": "2026-12-11"
+      "evidence": "nativewind@4.2.7 parseDeclaration.ts lines 1014-1031; react-native-css declarations.ts lines 58-101; nativewind@4.2.7 parseDeclaration.ts lines 662-671 (colors) and 702-711 (widths)",
+      "readAt": "2026-12-12"
     },
     {
       "id": "NW-04",
