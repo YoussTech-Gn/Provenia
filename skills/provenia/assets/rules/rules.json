@@ -1,0 +1,1346 @@
+{
+  "schema_version": "1.0",
+  "note": "Rule catalog for provenia lint. status planned = documented, implementation ships in 4.0.0.",
+  "rules": [
+    {
+      "id": "token-hardcoded-color",
+      "category": "tokens",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": null,
+      "summary": "A colour literal outside the token sources.",
+      "fix": "Use or add a colour token.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "token-hardcoded-length",
+      "category": "tokens",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": null,
+      "summary": "A spacing, size, radius or shadow literal outside the token sources.",
+      "fix": "Use or add a token from the scale.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "token-hardcoded-duration",
+      "category": "tokens",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": null,
+      "summary": "A motion duration literal outside the token sources.",
+      "fix": "Use a motion duration token.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "token-hardcoded-easing",
+      "category": "tokens",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": null,
+      "summary": "An easing curve literal outside the token sources.",
+      "fix": "Use a motion easing token.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "token-tailwind-arbitrary",
+      "category": "tokens",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": null,
+      "summary": "A Tailwind arbitrary value such as bg-[#1F6F5C] or p-[13px].",
+      "fix": "Add the value to the theme and use its class.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "token-inline-style",
+      "category": "tokens",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": null,
+      "summary": "A visual value set in an inline style instead of a token.",
+      "fix": "Move the value to a token and reference it.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "token-unknown-var",
+      "category": "tokens",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "A CSS variable or theme key that no token source defines.",
+      "fix": "Define the token or fix the name.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "token-parity",
+      "category": "tokens",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": null,
+      "summary": "The same token name has different values in two token sources.",
+      "fix": "Make one source authoritative and derive the other.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "token-nearest",
+      "category": "tokens",
+      "severity": "info",
+      "certainty": "lead",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "Information attached to colour findings: the nearest existing token by OKLab difference of 5 or less.",
+      "fix": "Replace the literal with that token if it fits.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "rtl-physical-margin-padding",
+      "category": "rtl",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "web"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": null,
+      "summary": "Physical margin or padding (left/right) where a logical property exists.",
+      "fix": "Use margin-inline-start/end or padding-inline-start/end.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "rtl-physical-border",
+      "category": "rtl",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "web"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": null,
+      "summary": "Physical border side where a logical property exists.",
+      "fix": "Use border-inline-start/end.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "rtl-physical-radius",
+      "category": "rtl",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "web"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": null,
+      "summary": "Physical corner radius where a logical property exists.",
+      "fix": "Use border-start-start-radius and its siblings.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "rtl-text-align-physical",
+      "category": "rtl",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "web"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": null,
+      "summary": "text-align: left or right.",
+      "fix": "Use text-align: start or end.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "rtl-float-physical",
+      "category": "rtl",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "web"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": null,
+      "summary": "float: left or right.",
+      "fix": "Use float: inline-start or inline-end.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "rtl-physical-inset",
+      "category": "rtl",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "left/right positioning where inset-inline-start/end would mirror.",
+      "fix": "Use inset-inline-start/end when the position carries direction.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "rtl-tailwind-physical",
+      "category": "rtl",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "web"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": null,
+      "summary": "Physical Tailwind utilities (ml-, mr-, pl-, pr-, left-, right-, text-left, text-right, rounded-l-, rounded-r-, border-l-, border-r-, float-left, float-right).",
+      "fix": "Use ms-, me-, ps-, pe-, start-, end-, text-start, text-end, rounded-s-, rounded-e-, border-s-, border-e-, float-start, float-end.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "rtl-translate-unmirrored",
+      "category": "rtl",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "A horizontal translate whose direction is not flipped for RTL.",
+      "fix": "Flip the sign under RTL when the movement carries direction.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "rtl-missing-dir",
+      "category": "rtl",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "web"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": null,
+      "summary": "<html lang> is ar, fa, he or ur without dir=\"rtl\".",
+      "fix": "Set dir=\"rtl\" on the root element.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "rtl-arabic-letter-spacing",
+      "category": "rtl",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "Letter-spacing applied to Arabic text.",
+      "fix": "Remove letter-spacing from Arabic text.",
+      "credit": "arabic-design",
+      "status": "planned"
+    },
+    {
+      "id": "rtl-arabic-article-latin",
+      "category": "rtl",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": null,
+      "summary": "An Arabic definite article (ال, بال, لل, وال) directly before a Latin word.",
+      "fix": "Drop the article or rephrase.",
+      "credit": "arabic-design",
+      "status": "planned"
+    },
+    {
+      "id": "rtl-mixed-digits",
+      "category": "rtl",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": null,
+      "summary": "Western and Arabic-Indic digits in one text node.",
+      "fix": "Use one digit system per context and format with Intl.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "rtl-tatweel",
+      "category": "rtl",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "Tatweel (ـ) used to stretch Arabic words.",
+      "fix": "Remove tatweel unless a reference shows it.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "rtl-bidi-unisolated",
+      "category": "rtl",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "Arabic text with a Latin or digit run next to punctuation, not isolated.",
+      "fix": "Wrap the run in <bdi>, dir=\"auto\", unicode-bidi: isolate, or Unicode isolates on native.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "rtl-latin-punct",
+      "category": "rtl",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "A Latin ?, , or ; next to Arabic letters.",
+      "fix": "Use ؟ ، ؛ in Arabic sentences.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "slop-gradient-text",
+      "category": "slop",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "Gradient-filled text.",
+      "fix": "Use solid text colour unless a reference or brand requires it.",
+      "credit": "impeccable",
+      "status": "planned"
+    },
+    {
+      "id": "slop-hard-offset-shadow",
+      "category": "slop",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "A hard, unblurred offset shadow.",
+      "fix": "Remove or justify with a reference.",
+      "credit": "impeccable",
+      "status": "planned"
+    },
+    {
+      "id": "slop-glow-halo",
+      "category": "slop",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "A coloured glow or halo around elements.",
+      "fix": "Remove or justify with a reference.",
+      "credit": "impeccable",
+      "status": "planned"
+    },
+    {
+      "id": "slop-colored-side-bar",
+      "category": "slop",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "A coloured side bar on cards or callouts.",
+      "fix": "Remove or justify with a reference.",
+      "credit": "impeccable",
+      "status": "planned"
+    },
+    {
+      "id": "slop-tracked-uppercase-kicker",
+      "category": "slop",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "A small tracked uppercase label above a heading.",
+      "fix": "Remove or justify with a reference.",
+      "credit": "anthropic-frontend-design",
+      "status": "planned"
+    },
+    {
+      "id": "slop-glued-arrow",
+      "category": "slop",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "An arrow glyph glued to a link or button label.",
+      "fix": "Remove the arrow or make it a real icon with purpose.",
+      "credit": "anthropic-frontend-design",
+      "status": "planned"
+    },
+    {
+      "id": "slop-middle-dot-metadata",
+      "category": "slop",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "Metadata joined with middle dots.",
+      "fix": "Use structure (labels, columns) instead of dot separators.",
+      "credit": "anthropic-frontend-design",
+      "status": "planned"
+    },
+    {
+      "id": "slop-emoji-icons",
+      "category": "slop",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "Emoji used as interface icons (also mobile tell M-02).",
+      "fix": "Use one icon set.",
+      "credit": "impeccable",
+      "status": "planned"
+    },
+    {
+      "id": "slop-purple-blue-gradient",
+      "category": "slop",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "A purple-to-blue decorative gradient (also mobile tell M-03).",
+      "fix": "Use colour from the token roles.",
+      "credit": "anthropic-frontend-design",
+      "status": "planned"
+    },
+    {
+      "id": "slop-placeholder-proof",
+      "category": "slop",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": null,
+      "summary": "Placeholder proof content (Lorem, John Doe, Acme, fake testimonials) not marked as sample.",
+      "fix": "Use real content or mark it with data-sample.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "copy-filler",
+      "category": "slop",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "Filler marketing words in English, French or Arabic (assets/data/copy-filler.json).",
+      "fix": "Say what the product does in plain words.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "a11y-outline-removed",
+      "category": "a11y",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "web"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": null,
+      "summary": "outline removed with no :focus-visible replacement for the same selector.",
+      "fix": "Provide a visible focus style.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "a11y-viewport-zoom-blocked",
+      "category": "a11y",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "web"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": null,
+      "summary": "Viewport meta blocks zoom (maximum-scale=1 or user-scalable=no).",
+      "fix": "Allow zoom.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "a11y-paste-blocked",
+      "category": "a11y",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "web"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": null,
+      "summary": "Paste prevented on an input.",
+      "fix": "Allow paste, especially for passwords and codes.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "a11y-img-alt-missing",
+      "category": "a11y",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": null,
+      "summary": "An image without alt (web) or alt/accessibilityLabel (React Native).",
+      "fix": "Add a text alternative, or mark decorative images as such.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "a11y-icon-button-name",
+      "category": "a11y",
+      "severity": "error",
+      "certainty": "lead",
+      "platforms": [
+        "web"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "An icon-only button with no accessible name.",
+      "fix": "Add aria-label or visible text.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "motion-transition-all",
+      "category": "motion",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "web"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": null,
+      "summary": "transition: all.",
+      "fix": "Transition only the properties that change.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "motion-scale-zero",
+      "category": "motion",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": null,
+      "summary": "scale(0) as the starting keyframe of an entrance.",
+      "fix": "Start from a small scale near 1, opacity, or no movement.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "motion-reduced-missing",
+      "category": "motion",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "Animations exist but no reduced-motion handling exists anywhere.",
+      "fix": "Add a reduced-motion alternative.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "motion-hover-unguarded",
+      "category": "motion",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "Hover transforms outside @media (hover: hover) and (pointer: fine).",
+      "fix": "Guard hover enhancements with that media query.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "rtl-rn-physical",
+      "category": "rn-rtl",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [],
+      "needsFact": "RN-01",
+      "summary": "Physical left/right style keys in StyleSheet or inline styles. Certainty follows the installed React Native swap behaviour: lead when swap is on or unknown, error when off.",
+      "fix": "Use marginStart, paddingEnd, start, end, borderStartWidth, borderStartStartRadius.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "rtl-rn-text-align-physical",
+      "category": "rn-rtl",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "textAlign: left or right on text that can be Arabic.",
+      "fix": "Omit textAlign so auto follows the text direction; confirm on a device.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "rtl-rn-directional-icon",
+      "category": "rn-rtl",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "Directional icon names (chevron, arrow) in a file with no RTL handling.",
+      "fix": "Mirror direction-bearing icons with scaleX: -1 when I18nManager.isRTL.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "rtl-rn-force-in-prod",
+      "category": "rn-rtl",
+      "severity": "warn",
+      "certainty": "certain",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [],
+      "needsFact": "RN-01",
+      "summary": "I18nManager.forceRTL called outside a __DEV__ block.",
+      "fix": "Keep forceRTL for development only.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "rtl-rn-supports-false",
+      "category": "rn-rtl",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": "EX-01",
+      "summary": "supportsRTL: false in expo-localization options, or android:supportsRtl=\"false\", while the product has an RTL locale.",
+      "fix": "Enable RTL support.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "rtl-rn-fontweight-custom-family",
+      "category": "rn-rtl",
+      "severity": "warn",
+      "certainty": "certain",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "fontWeight combined with a custom fontFamily on Arabic text.",
+      "fix": "Load one family name per weight and set the weight through fontFamily.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "rtl-rn-font-gate",
+      "category": "rn-rtl",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "useFonts with no splash or loading gate before the first render.",
+      "fix": "Hold the first render until fonts load.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "nw-physical-class",
+      "category": "nativewind",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [],
+      "needsFact": "NW-01",
+      "summary": "Physical NativeWind classes (ml-, mr-, pl-, pr-, left-, right-, rounded-l-, rounded-r-, border-l-, border-r-). Certainty follows the React Native swap behaviour, as rtl-rn-physical.",
+      "fix": "Use ms-, me-, ps-, pe-, start-, end-, rounded-s-, rounded-e-, border-s-, border-e-.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "nw-text-start-unsupported",
+      "category": "nativewind",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": "NW-04",
+      "summary": "text-start or text-end on native, where NativeWind drops them; or text-left/text-right on Arabic-capable text.",
+      "fix": "Remove the alignment class, or position the container with self-start or items-start.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "nw-rtl-variant-native",
+      "category": "nativewind",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [],
+      "needsFact": "NW-05",
+      "summary": "rtl: or ltr: variant classes on native, which are unreliable.",
+      "fix": "Prefer logical classes; use a variant only for decoration with a device mirror check.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "nw-start-end-inset-newarch",
+      "category": "nativewind",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": "NW-02",
+      "summary": "start-*/end-* inset classes when the New Architecture is off or unknown.",
+      "fix": "Enable the New Architecture or use a different positioning approach.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "nw-border-inline-physical-v4",
+      "category": "nativewind",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [],
+      "needsFact": "NW-03",
+      "summary": "border-s-*/border-e-* on NativeWind 4, where the shorthand maps to physical sides.",
+      "fix": "Check on a device in RTL, or set start/end border styles directly.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "nw-native-rejected-utility",
+      "category": "nativewind",
+      "severity": "warn",
+      "certainty": "certain",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": "NW-07",
+      "summary": "A utility that NativeWind 5 rejects on native.",
+      "fix": "Replace it with a supported utility.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "nw-color-no-dark-pair",
+      "category": "nativewind",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "Palette utilities such as bg-white or text-black with no dark: partner while dark tokens exist (mobile tell M-13).",
+      "fix": "Use semantic colour tokens with light and dark values.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "nw-config-mismatch",
+      "category": "nativewind",
+      "severity": "warn",
+      "certainty": "certain",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": "NW-06",
+      "summary": "NativeWind configuration spelling does not match the installed major version.",
+      "fix": "Use nativewind/babel and withNativeWind for v4, withNativewind and @import \"nativewind/theme\" for v5.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "mobile-touchable-legacy",
+      "category": "mobile",
+      "severity": "warn",
+      "certainty": "certain",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "TouchableOpacity, TouchableHighlight, TouchableWithoutFeedback or TouchableNativeFeedback.",
+      "fix": "Use Pressable.",
+      "credit": "expo-skills",
+      "status": "planned"
+    },
+    {
+      "id": "mobile-safearea-rn-import",
+      "category": "mobile",
+      "severity": "warn",
+      "certainty": "certain",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "SafeAreaView imported from react-native.",
+      "fix": "Use react-native-safe-area-context.",
+      "credit": "expo-skills",
+      "status": "planned"
+    },
+    {
+      "id": "mobile-safearea-magic-padding",
+      "category": "mobile",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "Literal top or bottom padding (20, 24, 40, 44, 47, 50, 59) on a screen root with no safe-area handling (mobile tell M-12).",
+      "fix": "Use safe-area insets, a navigation header or automatic content insets.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "mobile-absolute-no-inset",
+      "category": "mobile",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "Absolutely positioned element pinned to a screen edge with no inset handling.",
+      "fix": "Offset it by the safe-area inset.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "mobile-font-scaling-disabled",
+      "category": "mobile",
+      "severity": "error",
+      "certainty": "certain",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [
+        "lite",
+        "full"
+      ],
+      "needsFact": null,
+      "summary": "allowFontScaling={false}, or a maxFontSizeMultiplier below 1.3 (lead).",
+      "fix": "Let text follow the system font scale; fix the layout instead.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "mobile-fixed-height-text",
+      "category": "mobile",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "A fixed height on a container that holds Text.",
+      "fix": "Let the container grow with its text.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "mobile-touch-target-static",
+      "category": "mobile",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "A Pressable or Button sized under 44 pt (iOS) or 48 dp (Android) with no compensating hitSlop.",
+      "fix": "Enlarge the control or its hit area.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "mobile-pressable-no-name",
+      "category": "mobile",
+      "severity": "error",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "An icon-only Pressable with no accessibilityLabel or aria-label.",
+      "fix": "Add an accessible name.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "mobile-keyboard-unmanaged",
+      "category": "mobile",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "TextInput in a file with no keyboard handling (mobile tell M-15).",
+      "fix": "Manage keyboard insets so inputs and the primary action stay visible.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "mobile-alert-routine",
+      "category": "mobile",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "Alert.alert calls (mobile tell M-16).",
+      "fix": "Keep alerts for rare irreversible confirmations; use inline feedback otherwise.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "mobile-legacy-shadow",
+      "category": "mobile",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "Legacy shadow props or elevation.",
+      "fix": "Use boxShadow where the installed React Native supports it.",
+      "credit": "expo-skills",
+      "status": "planned"
+    },
+    {
+      "id": "mobile-second-styling-system",
+      "category": "mobile",
+      "severity": "warn",
+      "certainty": "certain",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "A second styling system next to the primary one.",
+      "fix": "Extend the existing system; remove the second.",
+      "credit": "expo-skills",
+      "status": "planned"
+    },
+    {
+      "id": "mobile-config-ui-style",
+      "category": "mobile",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "Dark tokens exist but expo.userInterfaceStyle is missing or light.",
+      "fix": "Set userInterfaceStyle to automatic.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "mobile-tell-custom-header",
+      "category": "mobile",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "Header hidden and title drawn as text (mobile tell M-04).",
+      "fix": "Use the navigator's header.",
+      "credit": "expo-skills",
+      "status": "planned"
+    },
+    {
+      "id": "mobile-tell-wireframe-borders",
+      "category": "mobile",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "Eight or more light-grey borders in one file (mobile tell M-06).",
+      "fix": "Separate with spacing and grouping.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "mobile-tell-uniform-padding",
+      "category": "mobile",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "One spacing value is 70 % or more of all spacing literals (mobile tell M-07).",
+      "fix": "Use a spacing scale with distinct roles.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "mobile-tell-uniform-press-scale",
+      "category": "mobile",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "Identical press-scale feedback on every pressable (mobile tell M-08).",
+      "fix": "Match feedback to the control.",
+      "credit": null,
+      "status": "planned"
+    },
+    {
+      "id": "mobile-tell-entrance-everywhere",
+      "category": "mobile",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "Entrance animations on every list (mobile tell M-09).",
+      "fix": "Animate only meaningful changes.",
+      "credit": null,
+      "status": "planned"
+    }
+  ]
+}
