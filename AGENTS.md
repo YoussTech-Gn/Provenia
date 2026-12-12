@@ -34,7 +34,8 @@ When editing the skill, treat the workflow as the artifact being maintained; exe
 | `portable/PROVENIA.md` | Generated single-file build; never edit by hand |
 | `tools/` | `check_repo.mjs` (all repository checks), `build_portable.mjs`, `gen_rule_docs.mjs` |
 | `docs/MIGRATION_3_TO_4.md` | Where every v3.3 heading lives now |
-| `README.md` | Public introduction, quick start, installation examples, capabilities, and limitations |
+| `README.md` | Plain-language introduction for people: what Provenia does, how to start, honest limits |
+| `docs/INSTALL.md` | Install paths and commands per assistant, and the starter prompt |
 | `AGENTS.md` | Instructions for agents using and maintaining this repository |
 | `llms.txt` | Short index of entry points for an agent that fetches one file |
 | `CHANGELOG.md`, `CITATION.cff` | Published version history and citation metadata |
@@ -80,7 +81,7 @@ Agents that do not automatically discover AGENTS.md can read or import this file
 - Keep the SKILL.md body at or under 1,500 words and each reference at or under 1,800 words (`tools/check_repo.mjs` enforces both). Put new detail in the reference that owns the subject and route to it; do not create links between references.
 - Never change the values or wording of the curves, duration bands and sibling offsets under `## C2. Motion`: Kinetia's `tools/check_contract.mjs` parses them.
 - Keep the public quick start short and copyable. Treat client-specific setup as optional examples, and retain a generic loading path for other agents.
-- Host-specific paths and commands belong in `README.md`, not in the skill.
+- Host-specific paths and commands belong in `docs/INSTALL.md`, not in the skill.
 - The instruction version lives in the SKILL.md title and `metadata.version`, `CHANGELOG.md`, `CITATION.cff`, and the `portable/PROVENIA.md` header. Other documents refer to "the version in the SKILL.md title" instead of repeating the number. A design-policy change updates those three together; documentation-only edits do not require a version bump but may add an `[Unreleased]` changelog note.
 - Files in `examples/` stay prompts. Do not invent metrics, testimonials, sample screenshots, example results, compatibility tests, or performance claims. Mark sample inputs and hypothetical outputs clearly.
 - The repository has a `LICENSE` file chosen by the maintainer. Changing or replacing it requires the maintainer's instruction; do not alter licensing as a side effect of improving documentation.

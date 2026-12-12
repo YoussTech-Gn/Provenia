@@ -8,7 +8,8 @@ The skill classifies each design value as measured, inferred, derived, designed,
 
 ## Start
 
-- [README](https://github.com/YoussTech-Gn/Provenia/blob/Master/README.md): How to load the skill, what a session can verify, and the limits of the file.
+- [Install](https://github.com/YoussTech-Gn/Provenia/blob/Master/docs/INSTALL.md): Paths and commands for each assistant, and the starter prompt.
+- [README](https://github.com/YoussTech-Gn/Provenia/blob/Master/README.md): What Provenia does, how to start, and the limits of the file.
 - [Skill instructions](https://github.com/YoussTech-Gn/Provenia/blob/Master/skills/provenia/SKILL.md): Entry file with the non-negotiables, pipeline and routing table. Read it, then the references it names.
 - [Single-file build](https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/portable/PROVENIA.md): SKILL.md and every reference in one plain-text file, for a chat that accepts one file.
 - [Raw skill file](https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/skills/provenia/SKILL.md): Plain text, including the YAML frontmatter, for an agent that can fetch a URL.
