@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "tells": [
+    {
+      "id": "M-01",
+      "name": "Dialog for picking or composing",
+      "observable": "A custom centred dialog is used to choose or write something",
+      "detect": "reviewer",
+      "native": "Use a sheet, a pushed screen or the platform picker"
+    },
+    {
+      "id": "M-02",
+      "name": "Emoji icons",
+      "observable": "Emoji characters stand in for interface icons",
+      "detect": "slop-emoji-icons",
+      "native": "Use one icon set that matches the platform"
+    },
+    {
+      "id": "M-03",
+      "name": "Gradient hero",
+      "observable": "A decorative gradient block sits above the actual task",
+      "detect": "slop-purple-blue-gradient",
+      "native": "Lead with the task; use colour from the token roles"
+    },
+    {
+      "id": "M-04",
+      "name": "Hand-built header",
+      "observable": "The navigation header is hidden and the title is drawn as text",
+      "detect": "mobile-tell-custom-header",
+      "native": "Use the navigator's header and title options"
+    },
+    {
+      "id": "M-05",
+      "name": "Card stacks",
+      "observable": "Every row and section is a separate shadowed card, with cards inside cards",
+      "detect": "reviewer",
+      "native": "Use grouped lists and separators; reserve elevation for real layers"
+    },
+    {
+      "id": "M-06",
+      "name": "Wireframe borders",
+      "observable": "A light-grey 1 px border outlines almost every container",
+      "detect": "mobile-tell-wireframe-borders",
+      "native": "Separate with spacing, grouping or semantic separator colours"
+    },
+    {
+      "id": "M-07",
+      "name": "Uniform padding",
+      "observable": "One padding value is used on every axis and nesting level",
+      "detect": "mobile-tell-uniform-padding",
+      "native": "Use a spacing scale with distinct roles for inset, gap and section"
+    },
+    {
+      "id": "M-08",
+      "name": "Same press feedback everywhere",
+      "observable": "Every pressable shrinks by the same amount on press",
+      "detect": "mobile-tell-uniform-press-scale",
+      "native": "Match feedback to the control and platform"
+    },
+    {
+      "id": "M-09",
+      "name": "Entrance everywhere",
+      "observable": "Every list animates its items in with a stagger on every visit",
+      "detect": "mobile-tell-entrance-everywhere",
+      "native": "Animate only first-time or meaningful changes; respect reduced motion"
+    },
+    {
+      "id": "M-10",
+      "name": "Promo carousel first",
+      "observable": "A promotional onboarding carousel appears before the first useful screen",
+      "detect": "reviewer",
+      "native": "Show the product's first task; explain features in context"
+    },
+    {
+      "id": "M-11",
+      "name": "Wrong platform uniform",
+      "observable": "One platform's conventions are applied on the other",
+      "detect": "reviewer",
+      "native": "Follow each platform's own patterns; prove with screenshots from both"
+    },
+    {
+      "id": "M-12",
+      "name": "Magic safe-area margins",
+      "observable": "Fixed top or bottom margins stand in for safe-area insets",
+      "detect": "mobile-safearea-magic-padding",
+      "native": "Use safe-area context, headers or automatic content insets"
+    },
+    {
+      "id": "M-13",
+      "name": "Dark mode breakers",
+      "observable": "Hard-coded white, black or grey ignore the colour scheme",
+      "detect": "nw-color-no-dark-pair",
+      "native": "Use semantic tokens with light and dark values"
+    },
+    {
+      "id": "M-14",
+      "name": "Spinner walls",
+      "observable": "A full-screen spinner replaces content between states, or empty shows while loading",
+      "detect": "reviewer",
+      "native": "Keep context visible; show skeletons or inline progress; never show empty before the first load ends"
+    },
+    {
+      "id": "M-15",
+      "name": "Keyboard-covered form",
+      "observable": "Inputs or the submit action are hidden behind the keyboard",
+      "detect": "mobile-keyboard-unmanaged",
+      "native": "Manage keyboard insets so the field and action stay visible"
+    },
+    {
+      "id": "M-16",
+      "name": "Alerts for everything",
+      "observable": "System alerts are used for routine, undoable feedback",
+      "detect": "mobile-alert-routine",
+      "native": "Use inline feedback or a toast; keep alerts for rare irreversible confirmations"
+    }
+  ]
+}

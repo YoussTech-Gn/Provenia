@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0",
+  "note": "Verified facts only. A rule that depends on a fact is certain only for the versions in appliesTo; otherwise it is a lead.",
+  "facts": [
+    {
+      "id": "NW-01",
+      "claim": "Tailwind ms-/me-/ps-/pe- compile to margin-inline/padding-inline. NativeWind 4.2.7 maps them to React Native marginStart/marginEnd and paddingStart/paddingEnd; NativeWind 5 passes them through as marginInlineStart/End and paddingInlineStart/End. React Native documents all of these as direction-aware.",
+      "appliesTo": [
+        {
+          "package": "nativewind",
+          "versions": "4.2.7"
+        },
+        {
+          "package": "react-native-css",
+          "versions": "main@9e140fa"
+        }
+      ],
+      "evidence": "nativewind@4.2.7 packages/react-native-css-interop/src/css-to-rn/parseDeclaration.ts lines 58-61, 1151-1163, 1227-1235; react-native-css@9e140fa src/compiler/declarations.ts lines 253-279; https://reactnative.dev/docs/layout-props",
+      "readAt": "2026-12-11"
+    },
+    {
+      "id": "NW-02",
+      "claim": "Inset classes start-*/end-*: NativeWind 4.2.7 forwards inset-inline-start/end unchanged, which React Native documents as New Architecture only; NativeWind 5 tests expect insetInlineStart/End.",
+      "appliesTo": [
+        {
+          "package": "nativewind",
+          "versions": "4.2.7"
+        },
+        {
+          "package": "react-native-css",
+          "versions": "main@9e140fa"
+        }
+      ],
+      "evidence": "nativewind@4.2.7 parseDeclaration.ts lines 528-537; react-native-css src/__tests__/native/logical-inset-contract.test.tsx; https://reactnative.dev/docs/layout-props",
+      "readAt": "2026-12-11"
+    },
+    {
+      "id": "NW-03",
+      "claim": "Borders: NativeWind 4.2.7 maps the border-inline-start/end shorthand to physical border-left/right; NativeWind 5 maps border-inline-*-width/color to RTL-aware border-start/end. Logical radii are handled by both. Per-side border style is dropped in v5. v4 longhand cases not yet read (fixture NW-FIX-03).",
+      "appliesTo": [
+        {
+          "package": "nativewind",
+          "versions": "4.2.7"
+        },
+        {
+          "package": "react-native-css",
+          "versions": "main@9e140fa"
+        }
+      ],
+      "evidence": "nativewind@4.2.7 parseDeclaration.ts lines 1014-1031; react-native-css declarations.ts lines 58-101",
+      "readAt": "2026-12-11"
+    },
+    {
+      "id": "NW-04",
+      "claim": "text-start and text-end do not work on native: both engines accept only auto, left, right, center and justify for textAlign and drop other values with a warning. React Native's default textAlign auto follows the text's own direction.",
+      "appliesTo": [
+        {
+          "package": "nativewind",
+          "versions": "4.2.7"
+        },
+        {
+          "package": "react-native-css",
+          "versions": "main@9e140fa"
+        }
+      ],
+      "evidence": "nativewind@4.2.7 parseDeclaration.ts ~2551-2562; react-native-css declarations.ts 2620-2630",
+      "readAt": "2026-12-11"
+    },
+    {
+      "id": "NW-05",
+      "claim": "rtl:/ltr: variants on native are unreliable: v4 reads I18nManager.isRTL but nativewind#1433 (open) reports the class applies regardless; v5 reads I18nManager.isRTL for @media (dir: rtl) but react-native-css#453 is unresolved by maintainers.",
+      "appliesTo": [
+        {
+          "package": "nativewind",
+          "versions": "4.2.7"
+        },
+        {
+          "package": "react-native-css",
+          "versions": "main@9e140fa"
+        }
+      ],
+      "evidence": "https://github.com/nativewind/nativewind/issues/1433; https://github.com/nativewind/react-native-css/issues/453; conditions.ts lines 401-404; media-query.ts",
+      "readAt": "2026-12-11"
+    },
+    {
+      "id": "NW-06",
+      "claim": "Versions and configuration: nativewind latest 4.2.7 (Tailwind 3, engine react-native-css-interop 0.2.7, config nativewind/babel + withNativeWind); nativewind rc 5.0.0-rc.2 (Tailwind >= 4.1.11, engine react-native-css 4.0.0-rc.1, React >= 19, RN >= 0.81, config withNativewind + @import \"nativewind/theme\"). No NativeWind document read states support for Expo SDK 58/59 or React Native 0.89.",
+      "appliesTo": [
+        {
+          "package": "nativewind",
+          "versions": "4.2.7"
+        },
+        {
+          "package": "nativewind",
+          "versions": "5.0.0-rc.2"
+        }
+      ],
+      "evidence": "npm registry 2026-12-11; nativewind docs/v4-to-v5-migration.md; docs/rc-compatibility.md",
+      "readAt": "2026-12-11"
+    },
+    {
+      "id": "NW-07",
+      "claim": "NativeWind 5 documents CSS utilities rejected on native (for example w-fit, fixed, overflow-auto, order-*, inset-auto, border-none); the list in docs/rc-compatibility.md at read time is authoritative.",
+      "appliesTo": [
+        {
+          "package": "nativewind",
+          "versions": "5.0.0-rc.2"
+        }
+      ],
+      "evidence": "nativewind docs/rc-compatibility.md",
+      "readAt": "2026-12-11"
+    },
+    {
+      "id": "RN-01",
+      "claim": "I18nManager.doLeftAndRightSwapInRTL defaults to true, so left/right styles swap in RTL. allowRTL/forceRTL take effect on the next app start; forceRTL is for development. isRTL is true when the device language is RTL and Android declares supportsRtl (iOS: known region).",
+      "appliesTo": [
+        {
+          "package": "react-native",
+          "versions": "0.89.0"
+        }
+      ],
+      "evidence": "https://reactnative.dev/docs/i18nmanager; react-native v0.89.0 Libraries/ReactNative/I18nManager.js",
+      "readAt": "2026-12-11"
+    },
+    {
+      "id": "RN-02",
+      "claim": "RFC react-native#59404 (open) would make left/right always physical and start/end the direction-aware API, apply forceRTL at runtime and deprecate allowRTL/swapLeftAndRightInRTL. Follow-ups #60458, #60459, #60460. Not merged in 0.89.0.",
+      "appliesTo": [
+        {
+          "package": "react-native",
+          "versions": "0.89.0"
+        }
+      ],
+      "evidence": "https://github.com/facebook/react-native/pull/59404 (fetched 2026-12-11)",
+      "readAt": "2026-12-11"
+    },
+    {
+      "id": "EX-01",
+      "claim": "expo-localization config plugin options: supportsRTL (default true), forcesRTL (default false), supportedLocales (enables per-app language selection in system settings).",
+      "appliesTo": [
+        {
+          "package": "expo-localization",
+          "versions": "58.0.5"
+        }
+      ],
+      "evidence": "https://docs.expo.dev/versions/latest/sdk/localization/",
+      "readAt": "2026-12-11"
+    },
+    {
+      "id": "EX-02",
+      "claim": "Arabic font packages exist on npm: @expo-google-fonts/noto-sans-arabic, ibm-plex-sans-arabic, cairo, tajawal, licence field MIT AND OFL-1.1.",
+      "appliesTo": [
+        {
+          "package": "@expo-google-fonts/noto-sans-arabic",
+          "versions": "0.4.3"
+        },
+        {
+          "package": "@expo-google-fonts/ibm-plex-sans-arabic",
+          "versions": "0.4.2"
+        },
+        {
+          "package": "@expo-google-fonts/cairo",
+          "versions": "0.4.2"
+        },
+        {
+          "package": "@expo-google-fonts/tajawal",
+          "versions": "0.4.1"
+        }
+      ],
+      "evidence": "npm registry 2026-12-11",
+      "readAt": "2026-12-11"
+    }
+  ]
+}

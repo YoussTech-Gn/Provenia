@@ -6,7 +6,7 @@
 
 Study references. Extract their language. Build an original interface. Verify the result honestly.
 
-**Provenia is an agent-independent design skill.** One Markdown file, [skills/provenia/SKILL.md](skills/provenia/SKILL.md). The same file works with any agent that can receive and follow Markdown. The skill itself requires no vendor rewrite, code dependency, account, model, framework, or operating system.
+**Provenia is an agent-independent design skill.** A short entry file, [skills/provenia/SKILL.md](skills/provenia/SKILL.md), routes the agent to reference files it reads only when the task needs them. Chat tools that accept one file use the generated single file [portable/PROVENIA.md](portable/PROVENIA.md). The same skill works with any agent that can receive and follow Markdown. The skill itself requires no vendor rewrite, code dependency, account, model, framework, or operating system.
 
 [Quick start](#quick-start) · [Why it is different](#why-it-is-different) · [Examples](examples/README.md) · [Share it](#share-it)
 
@@ -52,16 +52,16 @@ A browser-review prototype may be one self-contained HTML file. Existing React, 
 
 ## Quick start
 
-This is the 60-second path. The agent is already open: place one file, then paste one prompt. You do not edit `SKILL.md` when you switch agents. The brief changes. The workflow stays.
+This is the 60-second path. The agent is already open: place the skill folder (or the single portable file), then paste one prompt. You do not edit `SKILL.md` when you switch agents. The brief changes. The workflow stays.
 
 The per-client blocks below are convenience paths for hosts with a documented skill folder. The generic prompt is the default, including in tools that are not listed. Other clients may use an importer, a settings page, or ordinary file reading. Use their documented mechanism.
 
-1. Give your agent the complete [SKILL.md](skills/provenia/SKILL.md): attach it, let the agent read the local file, or provide a retrievable file link. If none of those is supported, paste the file's complete text into the conversation.
+1. Give your agent the skill: install the `skills/provenia` folder (blocks below), or attach the single file [portable/PROVENIA.md](portable/PROVENIA.md). If neither is supported, paste the portable file's complete text into the conversation.
 2. Add your product brief, reference images, and project files or implementation target.
 3. Send this prompt. It uses ordinary language rather than a client-specific command:
 
 ```text
-Read the complete attached SKILL.md and use Provenia for this task.
+Read the attached Provenia skill (SKILL.md, or PROVENIA.md) and use it for this task.
 
 Product: [what it does and who uses it]
 Task: [what to analyze, refine, redesign, or build]
@@ -75,7 +75,7 @@ Apply the workflow with your available, authorized capabilities.
 Report what you measured, designed, implemented, verified, or could not verify.
 ```
 
-Each block below saves one unchanged copy of the skill into the project you want designed. The URL is the file on `Master`. On a machine without `curl`, open that URL in a browser and save it at the same path.
+Each block below copies the unchanged `skills/provenia` folder (SKILL.md, `references/`, `scripts/`, `assets/`) from `Master` into the project you want designed. On a machine without `curl` and `tar`, download the repository and copy that folder to the same path.
 
 More example briefs: [examples/](examples/README.md).
 
@@ -84,9 +84,9 @@ More example briefs: [examples/](examples/README.md).
 Project skill path: `.claude/skills/provenia/SKILL.md`. Personal path, all projects on this machine: `~/.claude/skills/provenia/SKILL.md`. Docs: [Claude Code skills](https://code.claude.com/docs/en/skills).
 
 ```bash
-mkdir -p .claude/skills/provenia
-curl -fsSL -o .claude/skills/provenia/SKILL.md \
-  https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/skills/provenia/SKILL.md
+mkdir -p .claude/skills
+curl -fsSL https://codeload.github.com/YoussTech-Gn/Provenia/tar.gz/Master \
+  | tar -xz -C .claude/skills --strip-components=2 Provenia-Master/skills/provenia
 ```
 
 Then:
@@ -103,9 +103,9 @@ Inspect the result and report unavailable checks honestly.
 Cursor loads project skills from `.cursor/skills/` and from `.agents/skills/`. Docs: [Agent Skills](https://cursor.com/docs/skills), [Rules](https://cursor.com/docs/rules).
 
 ```bash
-mkdir -p .cursor/skills/provenia
-curl -fsSL -o .cursor/skills/provenia/SKILL.md \
-  https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/skills/provenia/SKILL.md
+mkdir -p .cursor/skills
+curl -fsSL https://codeload.github.com/YoussTech-Gn/Provenia/tar.gz/Master \
+  | tar -xz -C .cursor/skills --strip-components=2 Provenia-Master/skills/provenia
 ```
 
 Invoke it with `/provenia` in Agent chat. A rule under `.cursor/rules/` is a pointer, so design tasks pull the skill in even when you forget the slash. Cursor reads `.mdc` files in that folder. Save this as `.cursor/rules/provenia.mdc`:
@@ -116,7 +116,7 @@ description: Use the Provenia skill for reference-led UI design, redesign, desig
 alwaysApply: false
 ---
 
-When the task is UI design, redesign, a design system, or a design audit, read the complete file `.cursor/skills/provenia/SKILL.md` and follow it. If that path is missing, read `skills/provenia/SKILL.md`. Follow the file rather than a summary of it. Report a measurement, render, or test only when that check ran in this session.
+When the task is UI design, redesign, a design system, or a design audit, read `.cursor/skills/provenia/SKILL.md` and the references it routes to, and follow them. If that path is missing, read `skills/provenia/SKILL.md`. Follow the files rather than a summary of them. Report a measurement, render, or test only when that check ran in this session.
 ```
 
 `alwaysApply: false` with a description means Cursor includes the rule when the description matches the task. Personal copy, for every project on this machine: `~/.cursor/skills/provenia/SKILL.md`.
@@ -126,9 +126,9 @@ When the task is UI design, redesign, a design system, or a design audit, read t
 Project skill path: `.agents/skills/provenia/SKILL.md`. Docs: [Codex skills](https://developers.openai.com/codex/skills).
 
 ```bash
-mkdir -p .agents/skills/provenia
-curl -fsSL -o .agents/skills/provenia/SKILL.md \
-  https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/skills/provenia/SKILL.md
+mkdir -p .agents/skills
+curl -fsSL https://codeload.github.com/YoussTech-Gn/Provenia/tar.gz/Master \
+  | tar -xz -C .agents/skills --strip-components=2 Provenia-Master/skills/provenia
 ```
 
 Then:
@@ -147,9 +147,9 @@ Personal copy: `~/.agents/skills/provenia/SKILL.md`.
 Workspace skill path: `.windsurf/skills/provenia/SKILL.md`. Cascade also discovers `.agents/skills/` for cross-agent compatibility. Docs: [Windsurf skills](https://docs.windsurf.com/windsurf/cascade/skills).
 
 ```bash
-mkdir -p .windsurf/skills/provenia
-curl -fsSL -o .windsurf/skills/provenia/SKILL.md \
-  https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/skills/provenia/SKILL.md
+mkdir -p .windsurf/skills
+curl -fsSL https://codeload.github.com/YoussTech-Gn/Provenia/tar.gz/Master \
+  | tar -xz -C .windsurf/skills --strip-components=2 Provenia-Master/skills/provenia
 ```
 
 In Cascade, type `@provenia`, or describe a design task and let the description match. Personal copy: `~/.codeium/windsurf/skills/provenia/SKILL.md`.
@@ -159,9 +159,9 @@ In Cascade, type `@provenia`, or describe a design task and let the description 
 Workspace paths: `.gemini/skills/provenia/SKILL.md` or `.agents/skills/provenia/SKILL.md`. Docs: [Gemini CLI skills](https://geminicli.com/docs/cli/skills/).
 
 ```bash
-mkdir -p .gemini/skills/provenia
-curl -fsSL -o .gemini/skills/provenia/SKILL.md \
-  https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/skills/provenia/SKILL.md
+mkdir -p .gemini/skills
+curl -fsSL https://codeload.github.com/YoussTech-Gn/Provenia/tar.gz/Master \
+  | tar -xz -C .gemini/skills --strip-components=2 Provenia-Master/skills/provenia
 ```
 
 Trust the project folder if Gemini CLI asks (`/trust`), then `/skills list` and confirm `provenia` is present. Ask it to use the provenia skill. Activation asks for your consent. The documented installer, from the project directory, is:
@@ -171,28 +171,28 @@ gemini skills install https://github.com/YoussTech-Gn/Provenia.git \
   --path skills/provenia --scope workspace
 ```
 
-If that command fails on the Gemini CLI you have, use the `curl` block above. The file is the same.
+If that command fails on the Gemini CLI you have, use the `curl` block above. The folder is the same.
 
 Personal copy: `~/.gemini/skills/provenia/SKILL.md`. A `GEMINI.md` in the project can point at the file in one line. Keep the skill body in `SKILL.md`, because `GEMINI.md` is loaded on every turn.
 
 ### ChatGPT and Claude on the web
 
-Paste the whole file. A link is not a substitute when the chat cannot fetch it.
+Use the single-file build, which contains SKILL.md and every reference. A link is not a substitute when the chat cannot fetch it.
 
-1. Open the raw file: <https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/skills/provenia/SKILL.md>
-2. Copy the entire file, including the YAML frontmatter between the `---` lines.
-3. Paste it as the first message. Send the prompt at the top of this Quick start as the next message, with your brief and references attached.
+1. Open the raw file: <https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/portable/PROVENIA.md>
+2. Copy the entire file.
+3. Paste it as the first message, or attach it. Send the prompt at the top of this Quick start as the next message, with your brief and references attached.
 
-If the product has a skills or project-files control, attach `SKILL.md` there and you can skip the paste on later chats.
+If the product has a skills or project-files control, attach `PROVENIA.md` there and you can skip the paste on later chats. Tools with a skill loader should install the folder instead, so references load only when needed.
 
 ### AGENTS.md pointer
 
-Agents that read `AGENTS.md` (Cursor, Codex, Windsurf, and others) can be pointed at the file. Put `SKILL.md` at `skills/provenia/SKILL.md` in that project, or at one of the skill paths above, and add:
+Agents that read `AGENTS.md` (Cursor, Codex, Windsurf, and others) can be pointed at the skill. Put the folder at `skills/provenia/` in that project, or at one of the skill paths above, and add:
 
 ```markdown
 ## Interface design
 
-For UI design, redesign, or a design audit, read and follow the complete Provenia skill before producing an interface. Look for it at `skills/provenia/SKILL.md`, then in the skill directory this agent already scans. Report a check only when it ran in this session. Task details stay in the conversation.
+For UI design, redesign, or a design audit, read and follow the Provenia skill before producing an interface: SKILL.md, then the references it routes to. Look for it at `skills/provenia/SKILL.md`, then in the skill directory this agent already scans. Report a check only when it ran in this session. Task details stay in the conversation.
 ```
 
 This repository's own [AGENTS.md](AGENTS.md) is that pointer for people and agents working on Provenia itself.
@@ -274,7 +274,9 @@ There is no gallery in this repository. To show work, open a [Showcase issue](ht
 
 | Path | Purpose |
 |---|---|
-| `skills/provenia/SKILL.md` | The skill. One file. This is the product. |
+| `skills/provenia/` | The skill: `SKILL.md` (entry and routing), `references/` (loaded on demand), `assets/` (rule catalog and verified platform facts), `scripts/`. This is the product. |
+| `portable/PROVENIA.md` | Generated single-file build for chat tools. Do not edit; run `node tools/build_portable.mjs`. |
+| `tools/` | Repository checks and generators (`check_repo.mjs`, `build_portable.mjs`, `gen_rule_docs.mjs`). |
 | `README.md` | How to load it, what a session can verify, and the limits. |
 | `examples/` | Prompts to paste. No sample output. |
 | `evals/` | Scenarios and pass criteria for checking an agent. No stored results. |
@@ -286,7 +288,7 @@ There is no gallery in this repository. To show work, open a [Showcase issue](ht
 | `CREDITS.md`, `docs/sources.json` | Projects whose ideas shaped Provenia, with licence and commit. |
 | `docs/RESEARCH_LOG.md`, `docs/DECISIONS.md` | Sources read for version 4 and the maintainer's decisions. |
 
-For a minimal native installation, copy the `skills/provenia` directory. The skill has no `openai.yaml`, provider adapter, npm manifest, build step, API key, or required executable script. An optional contrast helper, `skills/provenia/scripts/wcag_contrast.py`, uses only the Python standard library.
+For a minimal native installation, copy the `skills/provenia` directory. The skill has no `openai.yaml`, provider adapter, npm manifest, build step, API key, or required executable script. Version 4 scripts (Node.js 22+, no dependencies) are being added; until a command ships, the skill tells the agent to do that step by hand and report it honestly. An optional contrast helper, `skills/provenia/scripts/wcag_contrast.py`, uses only the Python standard library.
 
 ## Limitations and validation
 
@@ -298,7 +300,7 @@ Full verification requires the actual output, relevant tools, and recorded inspe
 
 ## Contributing
 
-Keep one authoritative copy of `SKILL.md`. To change design policy, edit that file and record it in [`CHANGELOG.md`](CHANGELOG.md). To adapt a task, change the brief. Client installation notes belong in this README.
+Keep one authoritative copy of the skill folder. To change design policy, edit `SKILL.md` or the reference that owns the rule, run `node tools/build_portable.mjs` and `node tools/check_repo.mjs`, and record it in [`CHANGELOG.md`](CHANGELOG.md). To adapt a task, change the brief. Client installation notes belong in this README.
 
 When you report a problem, include the instruction version, the agent, what it could actually do, an anonymized brief, what you observed, and which checks ran. Use the [bug report form](https://github.com/YoussTech-Gn/Provenia/issues/new?template=bug_report.yml). The full guide is [`CONTRIBUTING.md`](CONTRIBUTING.md). Conduct is in [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
