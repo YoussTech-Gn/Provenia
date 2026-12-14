@@ -11,7 +11,7 @@ This works on Mac, Windows and Linux because the assistant runs the right comman
 **Mac or Linux terminal.** `curl`, `tar` and `sh` come with the system. In your project folder:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/YoussTech-Gn/Provenia/main/install.sh | sh
 ```
 
 This copies the skill to `.agents/skills/provenia` (read by Codex, Cursor, Windsurf and Gemini CLI) and to `.claude/skills/provenia` (Claude Code). To install for your whole machine instead, add `-s -- --global` after `sh`. Read [`install.sh`](../install.sh) first if you like: it downloads one archive from GitHub, copies one folder, and changes nothing else. It was tested on Linux; on macOS it relies on the system `tar`, which is a different program, and the script has a fallback for that but has not been run on a Mac.
@@ -36,8 +36,8 @@ Install into any of those paths (replace `<dir>` with the parent skills folder f
 
 ```bash
 mkdir -p <dir>
-curl -fsSL https://codeload.github.com/YoussTech-Gn/Provenia/tar.gz/Master \
-  | tar -xz -C <dir> --strip-components=2 Provenia-Master/skills/provenia
+curl -fsSL https://codeload.github.com/YoussTech-Gn/Provenia/tar.gz/main \
+  | tar -xz -C <dir> --strip-components=2 Provenia-Design-main/skills/provenia
 ```
 
 On a machine without `curl` and `tar`, download the repository and copy `skills/provenia` to the same path. Personal copies for every project on your machine live under `~/.claude/skills/`, `~/.cursor/skills/`, `~/.agents/skills/`, `~/.codeium/windsurf/skills/` and `~/.gemini/skills/`.
@@ -55,7 +55,7 @@ When the task is UI design, redesign, a design system, or a design audit, read `
 
 **Gemini CLI.** Trust the project folder if asked (`/trust`), then run `/skills list` to confirm `provenia` is present. The documented installer also works: `gemini skills install https://github.com/YoussTech-Gn/Provenia.git --path skills/provenia --scope workspace`. If it fails on your version, use the `curl` block; the folder is the same.
 
-**ChatGPT and Claude on the web.** Use the single-file build, which contains `SKILL.md` and every reference. Copy the raw file <https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/portable/PROVENIA.md>, paste it as the first message (or attach it), then send the prompt from the quick start. If the product has a project-files control, attach it there once. A link is not a substitute when the chat cannot fetch it. Chat sessions cannot run the commands, so rendered checks stay skipped and the result is an unverified draft.
+**ChatGPT and Claude on the web.** Use the single-file build, which contains `SKILL.md` and every reference. Copy the raw file <https://raw.githubusercontent.com/YoussTech-Gn/Provenia/main/portable/PROVENIA.md>, paste it as the first message (or attach it), then send the prompt from the quick start. If the product has a project-files control, attach it there once. A link is not a substitute when the chat cannot fetch it. Chat sessions cannot run the commands, so rendered checks stay skipped and the result is an unverified draft.
 
 **`AGENTS.md` pointer.** Agents that read `AGENTS.md` can be pointed at the skill. Put the folder at `skills/provenia/` (or a path above) and add:
 

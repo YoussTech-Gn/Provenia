@@ -35,7 +35,7 @@ Preserve the distinction between measured facts, design decisions and unresolved
 
 ## Prepare a pull request
 
-1. Create a branch from `Master` and keep the change focused on one problem.
+1. Create a branch from `main` and keep the change focused on one problem.
 2. Make the change in the source file that owns it. For scripts, use Node.js 22+ built-ins and the existing shared modules; add no runtime dependencies.
 3. For a behavior change, add or update a relevant test or fixture. For instructions, explain what an assistant should do differently and review a representative task.
 4. Run the checks below, then describe the change, its reason and the results in the pull request. Report any failed or unavailable checks with their reasons.

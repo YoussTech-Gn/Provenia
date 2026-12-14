@@ -54,7 +54,7 @@ Your assistant can run the included tools for measurements, contrast, code check
 
 ## Using a chat app instead?
 
-Attach the [single-file version](https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/portable/PROVENIA.md), or paste its contents into your chat. Add your task and references, and ask the assistant to use Provenia. There is nothing to install.
+Attach the [single-file version](https://raw.githubusercontent.com/YoussTech-Gn/Provenia/main/portable/PROVENIA.md), or paste its contents into your chat. Add your task and references, and ask the assistant to use Provenia. There is nothing to install.
 
 You can get a design review or specification. Implementation and live checks depend on the tools available in that chat; unavailable checks remain unverified.
 

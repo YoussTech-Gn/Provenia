@@ -40,7 +40,7 @@ Read each community's current rules before posting.
 These cannot be set from a pull request. Check each one on the repository page while signed in with admin rights; the state below is not verified.
 
 - [ ] **About description and topics** match version 4 (skill folder with commands, not "one Markdown file").
-- [ ] **Release** for the current version exists, tagged on the `Master` commit you intend to publish, with notes from that version's `CHANGELOG.md` section. The install commands in `docs/INSTALL.md` assume the tag exists.
+- [ ] **Release** for the current version exists, tagged on the `main` commit you intend to publish, with notes from that version's `CHANGELOG.md` section. The install commands in `docs/INSTALL.md` assume the tag exists.
 - [ ] **Social preview** image (Settings → General → Social preview, 1280×640). Leave out other companies' logos, star counts, quotes, and screenshots of work the project did not produce.
 - [ ] **Discussions** on, if the issue-template contact link should work.
 - [ ] **Labels** `bug`, `enhancement`, `showcase` exist (the issue forms request them).
