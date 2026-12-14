@@ -79,7 +79,7 @@ export function runGate(root, { reverify = false, strict = false, now = new Date
 
 export async function main(argv) {
   const { flags } = parseArgs(argv, { root: { type: "string", default: "." }, reverify: { type: "boolean", default: false }, strict: { type: "boolean", default: false }, hook: { type: "string" } }, { allowPositionals: false });
-  if (flags.hook) throw new UsageError("--hook ships in 4.1");
+  if (flags.hook) throw new UsageError("--hook is not available yet (planned)");
   const { project, out } = runGate(flags.root, { reverify: flags.reverify, strict: flags.strict });
   if (existsSync(project.dir)) writeFileSync(join(project.dir, "gate.json"), stableStringify(out) + "\n");
   if (flags.json) process.stdout.write(stableStringify(out) + "\n");

@@ -43,4 +43,4 @@ Browser-independent tests always cover backend selection, CDP transport, the ser
 
 `render --target rn-web` runs the same browser audit for an Expo Web URL or static export directory. It records browser checks on the `rn-web` surface. Native checks remain `NOT_TESTED`. G19 keeps Android at `UNVERIFIED_DRAFT` when only Expo Web render evidence is available.
 
-`render --target android` is available separately. Its integration tests use synthetic adb responses. Real-device acceptance is pending. Extract-url, clone comparison, hooks and evals are planned for 4.1.
+`render --target android` is available separately. It was exercised on a physical API 37 phone and its integration tests use synthetic adb responses; Arabic and RTL capture on a device has not been run. Extract-url, clone comparison, hooks and evals are planned for a later release.

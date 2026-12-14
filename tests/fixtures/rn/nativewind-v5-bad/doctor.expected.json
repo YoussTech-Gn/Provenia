@@ -232,7 +232,7 @@
   "surface": "none",
   "target": "<root>",
   "tool": "provenia doctor",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "web": {
     "backend": "none",
     "chromePath": null,

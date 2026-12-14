@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "lumeni": {
-    "repository": "YoussTech-Gn/lumeni",
-    "commit": "6961cd8",
+    "repository": "YoussTech-Gn/lumeni-ux",
+    "commit": "c0f1ff9",
     "contract": "docs/CONTRACTS.md"
   },
-  "note": "Provenia lint rules that check the same condition as a Lumeni rule, compared from Lumeni docs/CONTRACTS.md and the rule modules at 6961cd8. lint --profile visual-only skips mapped rules in the tokens, slop and nativewind categories. Unmapped rules still run. A project that does not install Lumeni keeps the default full profile, which runs every rule.",
+  "note": "Provenia lint rules that check the same condition as a Lumeni rule, compared from Lumeni docs/CONTRACTS.md and the rule modules at c0f1ff9 (Lumeni 5.1.0; the repository was renamed from YoussTech-Gn/lumeni). lint --profile visual-only runs only the visual rules: the token, anti-slop and NativeWind rules that are not mapped here, every opt-* rule, and mobile-continuous-corners. It runs no a11y, rtl, rn-rtl, motion or other mobile rule, mapped or not, because Lumeni owns those findings when both run (Lumeni docs/CONTRACTS.md section 8a). A project that does not install Lumeni keeps the default full profile, which runs every rule.",
   "entries": [
     {
       "provenia": "a11y-viewport-zoom-blocked",
@@ -168,6 +168,12 @@
       "lumeni": "web:tailwind-physical",
       "relation": "overlap",
       "note": "Both flag text-left and text-right classes. Lumeni flags them in an RTL-capable project. Provenia flags them on Arabic-capable native text."
+    },
+    {
+      "provenia": "a11y-paste-blocked",
+      "lumeni": "web:paste-blocked",
+      "relation": "overlap",
+      "note": "Both flag an input whose paste handler calls preventDefault(). Lumeni (5.1.0) also flags return false in inline HTML handlers and covers textarea; Provenia checks onPaste/onpaste attributes."
     }
   ]
 }

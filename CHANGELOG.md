@@ -9,9 +9,9 @@ The skill file title carries the version; this changelog records each release.
 
 Git history starts on 2026-12-01 with two commits: `dd9ddec` (usage guide) and `6b4e090` (the skill file). No earlier release, and no 3.0 or 3.1 text, is stored in this repository.
 
-## [Unreleased]
+## [4.1.0] - 2026-12-14
 
-Work toward 4.1.0 (branch, not released).
+Bug fixes from real use, native Android evidence, Expo Web evidence, Kinetia motion import and optical-craft lint rules. The evidence classes, gate states and `## C2. Motion` numbers are unchanged.
 
 ### Fixed
 
@@ -34,7 +34,15 @@ Work toward 4.1.0 (branch, not released).
 - Lead rule `mobile-continuous-corners`: a literal React Native radius of 16 or more without `borderCurve: 'continuous'`, skipping capsules and circles. NativeWind scale classes are not treated as known radii; only `rounded-[Npx]` is.
 - Lead rule `opt-dark-elevation-flat`: in a dark token context, `surface`/`bg` elevated, raised, overlay, 1 or 2 colours that are not lighter than the base. Other names are ignored.
 - Lead rules `opt-concentric-radius-drift` and `opt-heading-wrap-balance`, only when the radii and padding, or the heading's own styles, are literals in the same file.
-- `assets/rules/family-map.json` pairs Provenia lint rules with Lumeni rules that check the same condition. `lint --profile visual-only` runs the unmapped token, anti-slop and NativeWind rules plus the `opt-*` rules and `mobile-continuous-corners`. The default profile remains `full`.
+- `assets/rules/family-map.json` pairs Provenia lint rules with Lumeni rules that check the same condition. `lint --profile visual-only` runs the unmapped token, anti-slop and NativeWind rules plus the `opt-*` rules and `mobile-continuous-corners`. The default profile remains `full`. Mapped against Lumeni 5.1.0 (`YoussTech-Gn/lumeni-ux` at `c0f1ff9`), including `a11y-paste-blocked` ↔ `web:paste-blocked`.
+- `render --target android`: captures configured deep-linked screens through `adb` (baseline, dark, font scales, RTL), saves UI trees and screenshots with SHA-256, restores and reads back every device setting, and computes native checks from the saved files so `gate --reverify` replays them offline. Exercised on a physical Android phone (API 37); Arabic and RTL capture on a device has not been run.
+- `render --target rn-web`: renders an Expo Web build or URL on its own surface; gate rule G19 keeps Android at `UNVERIFIED_DRAFT` when this is the only evidence.
+- `docs/research/2026-12-facts-4.1.md`: hook, NativeWind/Expo/React Native and adb facts, each marked VERIFIED, REPORTED or NOT FOUND.
+
+### Changed
+
+- Native checks allow 1 dp (at least 2 px) of rounding when comparing positions; native text contrast between 3:1 and 4.5:1 is `SKIPPED` (`text-size-unknown`) because the UI tree carries no text size.
+- `extract-url`, the clone guard (`render --compare-ref`) and the Claude Code / Cursor gate hooks did not make 4.1.0; they stay planned.
 
 ## [4.0.0] - 2026-12-12
 

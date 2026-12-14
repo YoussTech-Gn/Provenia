@@ -77,7 +77,7 @@ timestamps and run IDs are outside that determinism guarantee. The documented
   including when `--backend none` is selected. This is not a browser decode test.
 - Interlaced and 16-bit PNG support is not supported.
 - Browser rendering, mobile/device checks, hooks, evals and clone comparison are
-  not part of these commands (browser rendering lives in `render`; device checks ship in 4.1).
+  not part of these commands (browser rendering lives in `render`; device checks live in `render --target android`).
 
 ## Reproduction
 

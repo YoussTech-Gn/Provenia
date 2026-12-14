@@ -20,8 +20,8 @@ Commands are listed with the release that ships them. A command that is not pres
 | `render --target web` | Browser render audit at several widths and RTL checks | 4.0.0 (available) |
 | `motion --from <report.json>` | Imports a Kinetia motion report (`interrupt_probe`, `analyze_recording`, `slop_check`) as lead, non-blocking `motion-*` checks; `--surface`, `--source <file>` (edits make it stale), `--scope` | 4.1 (available) |
 | `render --target rn-web` | Browser audit of a React Native web build. Native checks remain `NOT_TESTED`. | 4.1 (available) |
-| `extract-url` | Computed styles of a live or built reference | 4.1 (planned) |
-| `render --compare-ref` | Clone guard against a reference | 4.1 (planned) |
+| `extract-url` | Computed styles of a live or built reference | planned |
+| `render --compare-ref` | Clone guard against a reference | planned |
 | `render --target android` | Native evidence through `adb` with settings restored. Exercised on a physical API 37 phone and covered by synthetic adb tests. | 4.1 (available) |
 
 For Android, run `render --target android --root <project>` with the app already installed and the package and screen links configured in `.provenia/config.json`. Use `--serial <id>` when several devices are connected. The default envelope is `.provenia/native/<run-id>/render-android.json`.
