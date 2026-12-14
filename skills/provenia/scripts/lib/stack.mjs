@@ -49,6 +49,18 @@ export function readExpoConfig(root, paths = files(root)) {
     android: configLiteral(source, "android"), ios: configLiteral(source, "ios") };
 }
 
+// unverified-pair (decision D-15: a lead, never blocking). The ceiling is data: NW-06.verifiedCeiling
+// holds the highest Expo / React Native pair a NativeWind document names, with its source.
+export function pairCompat(fact, versions) {
+  const listed = (fact?.appliesTo ?? []).some((item) => item.package === "nativewind" && item.versions === versions.nativewind);
+  const ceiling = fact?.verifiedCeiling ?? {};
+  const expoMajor = (v) => Number(/^(\d+)/.exec(v ?? "")?.[1]);
+  const rnMinor = (v) => Number(/^0\.(\d+)/.exec(v ?? "")?.[1]);
+  const above = (value, limit, part) => { const a = part(value), b = part(limit); return !Number.isFinite(b) || (Number.isFinite(a) && a > b); };
+  const ok = listed && !above(versions.expo, ceiling.expo, expoMajor) && !above(versions["react-native"], ceiling["react-native"], rnMinor);
+  return ok ? null : { id: "unverified-pair", detail: `NW-06 does not verify this NativeWind ${versions.nativewind} / Expo ${versions.expo} / React Native ${versions["react-native"]} pair.`, certainty: "lead" };
+}
+
 export function detectStack(root) {
   const roots = projectRoots(root), paths = files(root), packages = [], kinds = new Set();
   const configs = [];
@@ -100,10 +112,8 @@ export function detectStack(root) {
     }
     const facts = json(join(SKILL_DIR, "assets/data/nativewind-support.json"));
     const fact = facts.facts.find((f) => f.id === "NW-06");
-    const verified = fact?.appliesTo.some((item) => item.package === "nativewind" && item.versions === version("nativewind"));
-    // NW-06 establishes a verified Expo 57/RN 0.86 ceiling in the brief.
-    const rnMinor = Number(/^0\.(\d+)/.exec(version("react-native") ?? "")?.[1]);
-    if (!verified || major(version("expo")) > 57 || rnMinor > 86) compat.push({ id: "unverified-pair", detail: `NW-06 does not verify this NativeWind ${version("nativewind")} / Expo ${version("expo")} / React Native ${version("react-native")} pair.`, certainty: "lead" });
+    const pair = pairCompat(fact, { nativewind: version("nativewind"), expo: version("expo"), "react-native": version("react-native") });
+    if (pair) compat.push(pair);
   }
   const expoSource = configs.find((item) => item.hasExpo), app = expoSource?.config;
   const plugin = app?.plugins?.find((p) => (Array.isArray(p) ? p[0] : p) === "expo-localization");

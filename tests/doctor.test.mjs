@@ -111,3 +111,19 @@ test("doctor CLI JSON and usage exit codes", () => {
   assert.equal(result.status, 0, result.stderr); const env = JSON.parse(result.stdout); assert.deepEqual(validate(env, loadSchema("doctor")), []); assert.equal(env.stack.kind, "expo");
   assert.equal(spawnSync(process.execPath, [cli, "doctor", "extra"], { encoding: "utf8" }).status, 2);
 });
+
+// P0-9: the Expo / React Native ceiling comes from fact NW-06 data, not from constants in code.
+test("P0-9: unverified-pair reads the NW-06 verifiedCeiling", async () => {
+  const { pairCompat } = await import("../skills/provenia/scripts/lib/stack.mjs");
+  const facts = JSON.parse(readFileSync(new URL("../skills/provenia/assets/data/nativewind-support.json", import.meta.url), "utf8"));
+  const nw06 = facts.facts.find((f) => f.id === "NW-06");
+  assert.ok(nw06.verifiedCeiling?.expo && nw06.verifiedCeiling?.["react-native"] && nw06.verifiedCeiling?.source);
+  const inside = pairCompat(nw06, { nativewind: "4.2.7", expo: "57.0.22", "react-native": "0.86.3" });
+  assert.equal(inside, null);
+  const mine = pairCompat(nw06, { nativewind: "4.2.7", expo: "58.1.2", "react-native": "0.89.0" });
+  assert.equal(mine.id, "unverified-pair"); assert.equal(mine.certainty, "lead");
+  assert.ok(pairCompat(nw06, { nativewind: "9.9.9", expo: "57.0.0", "react-native": "0.86.0" }), "unknown NativeWind stays unverified");
+  const moved = { ...nw06, verifiedCeiling: { ...nw06.verifiedCeiling, expo: "58.1.3", "react-native": "0.89.0" } };
+  assert.equal(pairCompat(moved, { nativewind: "4.2.7", expo: "58.1.2", "react-native": "0.89.0" }), null, "a data change alone moves the boundary");
+  assert.doesNotMatch(readFileSync(new URL("../skills/provenia/scripts/lib/stack.mjs", import.meta.url), "utf8"), /> 57|> 86/);
+});
