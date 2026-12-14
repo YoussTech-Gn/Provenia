@@ -18,6 +18,29 @@ export function sourceHash(root, globs = DEFAULT_SOURCE_GLOBS) {
   return "sha256:" + sha256(files.map((f) => `${f} ${sha256File(join(root, f))}`).join("\n"));
 }
 
+// Among fresh envelopes, only the newest run per producer key counts. Key: tool, surface, target,
+// run.scope and device fingerprint. Older runs get superseded/supersededBy and stay listed in the
+// gate result and report, so nothing is hidden. Stale runs are excluded by freshness first.
+export function supersedeKey(env) {
+  return [env.tool, env.surface, env.target ?? "", env.run?.scope ?? "", env.device?.fingerprint ?? ""].join("|");
+}
+export function markSuperseded(envelopes) {
+  const newest = new Map();
+  const newer = (a, b) => (a.env.generatedAt !== b.env.generatedAt ? a.env.generatedAt > b.env.generatedAt : String(a.env.run?.id ?? "") > String(b.env.run?.id ?? ""));
+  for (const e of envelopes.filter((x) => x.fresh)) {
+    const k = supersedeKey(e.env);
+    const cur = newest.get(k);
+    if (!cur || newer(e, cur)) newest.set(k, e);
+  }
+  for (const e of envelopes.filter((x) => x.fresh)) {
+    const top = newest.get(supersedeKey(e.env));
+    if (top !== e) { e.superseded = true; e.supersededBy = top.rel; }
+  }
+  return envelopes;
+}
+// Envelopes the gate counts: fresh and not superseded by a newer run of the same producer.
+export const counted = (e) => e.fresh && !e.superseded;
+
 export function loadProject(root) {
   root = resolve(root);
   const dir = join(root, ".provenia");
@@ -45,6 +68,7 @@ export function loadProject(root) {
       envelopes.push({ rel, env, fresh: staleInputs.length === 0, staleInputs });
     }
   }
+  markSuperseded(envelopes);
   const mobile = config?.mobile;
   const hash = mobile ? sourceHash(root, mobile.sourceGlobs ?? DEFAULT_SOURCE_GLOBS) : null;
   return { root, dir, config, proof, refs, envelopes, schemaErrors, sourceHash: hash };

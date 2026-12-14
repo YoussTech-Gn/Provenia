@@ -2,6 +2,7 @@
 // cmd/gate.mjs) so every rule is testable without the file system.
 import { DELIVERY, NATIVE_SURFACES } from "./envelope.mjs";
 import { requiredChecks, getAdapter } from "./adapters/index.mjs";
+import { counted } from "./project.mjs";
 
 export const ALLOWED_PRODUCERS = ["provenia measure-image", "provenia extract-url", "provenia render", "provenia contrast"];
 export const DETERMINISTIC = ["provenia measure-image", "provenia contrast", "provenia lint"];
@@ -89,8 +90,8 @@ export function evaluate(project, { strict = false, reverify = null } = {}) {
   }
   rules.push({ id: "G1", outcome: "pass" });
 
-  // Fresh envelopes only (stale = an input file changed since the run).
-  const fresh = project.envelopes.filter((e) => e.fresh);
+  // Fresh envelopes only (stale = an input file changed since the run), newest run per producer key.
+  const fresh = project.envelopes.filter(counted);
   const entries = proof.entries;
   const byId = new Map(entries.map((e) => [e.id, e]));
   const unverifiable = new Set();
@@ -209,7 +210,8 @@ export function evaluate(project, { strict = false, reverify = null } = {}) {
       fixes.push(`${surface}: run or record ${missingEvidence[surface].join(", ")}`);
     }
   }
-  rules.push({ id: "G7", outcome: "pass", findings: [`${fresh.length} fresh, ${project.envelopes.length - fresh.length} stale artifact(s)`] });
+  const supersededCount = project.envelopes.filter((e) => e.superseded).length;
+  rules.push({ id: "G7", outcome: "pass", findings: [`${fresh.length} counted, ${project.envelopes.filter((e) => !e.fresh).length} stale, ${supersededCount} superseded artifact(s)`] });
   const blocking = results.filter((c) => c.status === "FAIL" && c.blocking);
   for (const c of blocking) {
     const w = waived(c);

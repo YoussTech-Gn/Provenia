@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { parseArgs, UsageError } from "../lib/args.mjs";
-import { loadProject } from "../lib/project.mjs";
+import { loadProject, counted } from "../lib/project.mjs";
 import { evaluate } from "../lib/gate.mjs";
 import { GATE_EXIT, VERSION, SCHEMA_VERSION } from "../lib/envelope.mjs";
 import { sha256, stableStringify } from "../lib/hash.mjs";
@@ -44,7 +44,7 @@ export function runGate(root, { reverify = false, strict = false, now = new Date
   const result = evaluate(project, { strict, reverify: reverify ? makeReverifier(project) : null });
   const counts = { pass: 0, fail: 0, skipped: 0, waived: 0 };
   // counts are recomputed here from fresh envelopes so they match what the gate used
-  const results = project.envelopes.filter((e) => e.fresh).flatMap((e) => e.env.checks);
+  const results = project.envelopes.filter(counted).flatMap((e) => e.env.checks);
   for (const c of results) {
     if (c.status === "PASS" || c.status === "NOT_APPLICABLE") counts.pass++;
     else if (c.status === "SKIPPED") counts.skipped++;
@@ -58,6 +58,7 @@ export function runGate(root, { reverify = false, strict = false, now = new Date
     generatedAt: now.toISOString().replace(/\.\d{3}Z$/, "Z"),
     state: result.state, rules: result.rules, counts, fixes: result.fixes, surfaces: result.surfaces,
     warnings: result.warnings, findings: result.findings,
+    superseded: project.envelopes.filter((e) => e.superseded).map((e) => ({ rel: e.rel, by: e.supersededBy })),
   };
   out.line = gateLine(out);
   out.stateHash = sha256(stableStringify({ rules: out.rules, inputs: project.envelopes.map((e) => [e.rel, e.fresh]) }));

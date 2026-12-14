@@ -6,6 +6,7 @@ import { join, resolve } from "node:path";
 import { parseArgs } from "../lib/args.mjs";
 import { runGate } from "./gate.mjs";
 import { EVIDENCE } from "../lib/envelope.mjs";
+import { counted } from "../lib/project.mjs";
 
 const cell = (v) => String(v ?? "").replace(/\|/g, "\\|").replace(/\n/g, " ");
 
@@ -27,7 +28,7 @@ export function renderReport(project, gate) {
     }
     L.push("");
   }
-  const fresh = project.envelopes.filter((e) => e.fresh);
+  const fresh = project.envelopes.filter(counted);
   const groups = { PASS: [], FAIL: [], SKIPPED: [], NOT_APPLICABLE: [] };
   for (const env of fresh) for (const c of env.env.checks) groups[c.status]?.push({ ...c, rel: env.rel, surface: c.surface ?? env.env.surface });
   L.push("## Checks", "");
@@ -38,6 +39,8 @@ export function renderReport(project, gate) {
   }
   const stale = project.envelopes.filter((e) => !e.fresh);
   if (stale.length) { L.push("Stale artifacts (inputs changed since the run; not counted):", ""); for (const e of stale) L.push(`- ${e.rel}: ${e.staleInputs.join(", ")}`); L.push(""); }
+  const superseded = project.envelopes.filter((e) => e.superseded);
+  if (superseded.length) { L.push("Superseded runs (not counted)", "", "A newer run of the same producer, surface, target and scope replaces each of these:", ""); for (const e of superseded) L.push(`- ${e.rel} → ${e.supersededBy}`); L.push(""); }
   if (proof?.waivers?.length) { L.push("## Waivers", "", "| Check | Target | Approved by | Reason |", "|---|---|---|---|"); for (const w of proof.waivers) L.push(`| \`${w.check}\` | ${cell(w.target)} | ${w.approvedBy} | ${cell(w.reason)} |`); L.push(""); }
   if (config?.rtl) { L.push("## RTL components", "", "| Component | Surface | Status | Check |", "|---|---|---|---|"); for (const r of proof?.rtlComponents ?? []) L.push(`| ${cell(r.component)} | ${r.surface ?? "web"} | ${r.status} | ${cell(r.checkRef)} |`); L.push(""); }
   const rnweb = fresh.filter((e) => e.env.surface === "rn-web");

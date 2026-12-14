@@ -103,6 +103,11 @@
               }
             }
           }
+        },
+        "scope": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9.-]*$",
+          "description": "Optional run scope (contrast --scope, motion --scope). Runs with different scopes never supersede each other."
         }
       }
     },

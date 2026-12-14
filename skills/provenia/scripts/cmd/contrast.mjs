@@ -17,7 +17,7 @@ export function measureContrast(foreground, background, { over = [], large = fal
 
 export async function main(argv) {
   const { flags, positionals } = parseArgs(argv, {
-    pairs: { type: "string" }, "pairs-file": { type: "string" }, over: { type: "string", multiple: true }, large: { type: "boolean", default: false },
+    pairs: { type: "string" }, "pairs-file": { type: "string" }, over: { type: "string", multiple: true }, large: { type: "boolean", default: false }, scope: { type: "string" },
   });
   if (flags.pairs && flags["pairs-file"]) throw new UsageError("use --pairs or --pairs-file, not both");
   const file = flags.pairs ?? flags["pairs-file"];
@@ -39,7 +39,8 @@ export async function main(argv) {
     if (typeof large !== "boolean" || !Array.isArray(over) || over.some((v) => typeof v !== "string")) throw new UsageError("pair large must be boolean and over must be an array of colors");
     return usageOperation(() => measureContrast(fg, bg, { large, over }));
   });
-  const env = createEnvelope({ tool: "contrast", argv, surface: "none", inputs: file ? [file] : [], extra: { results } });
+  if (flags.scope && !/^[a-z0-9][a-z0-9.-]*$/.test(flags.scope)) throw new UsageError("--scope must match ^[a-z0-9][a-z0-9.-]*$");
+  const env = createEnvelope({ tool: "contrast", argv, surface: "none", inputs: file ? [file] : [], scope: flags.scope ?? null, extra: { results } });
   results.forEach((result, i) => {
     addMeasurement(env, { kind: "contrast", value: result.ratio, unit: "ratio", class: "MEASURED", ...result,
       method: "WCAG 2.x relative luminance after source-over sRGB compositing; thresholds use unrounded ratio" });

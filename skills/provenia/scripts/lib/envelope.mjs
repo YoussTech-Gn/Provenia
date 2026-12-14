@@ -34,7 +34,7 @@ export function sanitizeTarget(target) {
   } catch { return target; }
 }
 
-export function createEnvelope({ tool, target = null, surface = "none", argv = [], backend = null, inputs = [], limits = [], now = new Date(), extra = {} }) {
+export function createEnvelope({ tool, target = null, surface = "none", argv = [], backend = null, inputs = [], limits = [], now = new Date(), scope = null, extra = {} }) {
   if (!SURFACES.includes(surface)) throw new Error(`unknown surface ${surface}`);
   return {
     schema_version: SCHEMA_VERSION,
@@ -44,7 +44,7 @@ export function createEnvelope({ tool, target = null, surface = "none", argv = [
     target: sanitizeTarget(target),
     surface,
     limits: [...limits],
-    run: { id: makeRunId([tool, ...argv], now), argv: [tool, ...argv], backend, node: process.versions.node, inputs: inputs.map(hashInput) },
+    run: { id: makeRunId([tool, ...argv], now), argv: [tool, ...argv], backend, node: process.versions.node, inputs: inputs.map(hashInput), ...(scope ? { scope } : {}) },
     checks: [],
     measurements: [],
     ...extra,
