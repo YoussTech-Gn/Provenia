@@ -23,6 +23,13 @@ Maintainer decisions for Provenia 4.0. `X-` rows were made by the maintainer (Yo
 | P-02 | 2026-12-12 | YoussTech | Work happens on GitHub: branch `provenia-2`, one pull request per phase, reviewed by the maintainer before merge. This replaces the "local commits only" rule of the design brief. Nothing is tagged, released or published without the maintainer's go-ahead. |
 | P-03 | 2026-12-12 | YoussTech | The web browser render (`render --target web` over CDP or Playwright, with the RTL render checks) moves into 4.0.0, so web deliverables can reach `VERIFIED_FOR_REVIEW`. `render --target rn-web`, `extract-url`, the clone guard and the Android device adapter stay in 4.1. |
 
+## Notes from the 4.1 work (where the code or a source differed from the 4.1 brief)
+
+| ID | Date | Note |
+|---|---|---|
+| N-1 | 2026-12-14 | P0-9: the Expo / React Native ceiling lives in `NW-06.verifiedCeiling`, not in `appliesTo` entries as the brief suggested. `appliesTo` feeds `factApplies()` (lint certainty), so an `expo` entry there would make NW-06 "apply" by the Expo version alone. Source read for the ceiling: nativewind `docs/rc-compatibility.md` at `e2446dc` ("Expo 57.0.22 with React Native 0.86.3"). |
+| N-2 | 2026-12-14 | The same document names the published RC pair as NativeWind `5.0.0-rc.1` with react-native-css `3.1.0-rc.1`, while NW-06 lists `5.0.0-rc.2` (engine react-native-css `4.0.0-rc.1`, from the npm registry). Not changed here: the fact needs a re-read of the registry and the docs before either value moves. |
+
 ## Open (default applies until answered)
 
 | ID | Question | Default |

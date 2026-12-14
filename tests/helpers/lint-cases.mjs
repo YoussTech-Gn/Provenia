@@ -25,6 +25,10 @@ const CASES = {
     opts: web,
   },
   "token-nearest": one("a.css", "a{color:#112234}", { ...web, tokens: [{ name: "ink", value: "#112233", file: "tokens.css", kind: "color" }] }),
+  "opt-tabular-nums-missing": one("a.html", "<span>$12.00</span>"),
+  "opt-dark-elevation-flat": one("a.css", ".dark{--surface:#111111;--surface-elevated:#0a0a0a}"),
+  "opt-concentric-radius-drift": one("a.html", "<div style=\"border-radius:24px;padding:8px\"><div style=\"border-radius:20px\"></div></div>"),
+  "opt-heading-wrap-balance": one("a.html", "<h1 style=\"font-size:2rem\">Title</h1>"),
   "rtl-physical-margin-padding": one("a.css", "a{margin-left:1px}"),
   "rtl-physical-border": one("a.css", "a{border-left-width:1px}"),
   "rtl-physical-radius": one("a.css", "a{border-top-left-radius:4px}"),
@@ -69,6 +73,7 @@ const CASES = {
   "rtl-rn-font-gate": one("A.tsx", "export function S(){ useFonts({ Cairo }); return null }", rn),
   "nw-physical-class": one("A.tsx", "export function S(){return <View className=\"ml-4\"/>}", rn),
   "nw-text-start-unsupported": one("A.tsx", "export function S(){return <Text className=\"text-start\">مرحبا</Text>}", rn),
+  "nw-text-align-physical": one("A.tsx", "export function S(){return <Text className=\"text-left\">مرحبا</Text>}", rn),
   "nw-rtl-variant-native": one("A.tsx", "export function S(){return <View className=\"rtl:flex-row\"/>}", rn),
   "nw-start-end-inset-newarch": one("A.tsx", "export function S(){return <View className=\"start-2\"/>}", rn),
   "nw-border-inline-physical-v4": one("A.tsx", "export function S(){return <View className=\"border-s-2\"/>}", rn),
@@ -93,6 +98,7 @@ const CASES = {
   "mobile-tell-uniform-padding": one("A.tsx", "import {StyleSheet} from \"react-native\";\nconst s=StyleSheet.create({a:{padding:16},b:{padding:16},c:{margin:16},d:{gap:16},e:{padding:16}});", rn),
   "mobile-tell-uniform-press-scale": one("A.tsx", "export function S(){return <View><Pressable className=\"active:scale-95\"/><Pressable className=\"active:scale-95\"/></View>}", rn),
   "mobile-tell-entrance-everywhere": one("A.tsx", "export function S(){return <View><FlatList entering={FadeIn}/><FlatList entering={FadeIn}/></View>}", rn),
+  "mobile-continuous-corners": one("A.tsx", "import {StyleSheet,View} from \"react-native\";\nconst s=StyleSheet.create({c:{borderRadius:20}});\nexport function S(){return <View style={s.c}/>}", rn),
 };
 
 export function casesFor(id) {

@@ -79,6 +79,8 @@ for (const [where, v] of [["CHANGELOG top release", clTop], ["CITATION.cff", cff
 if (read(join(refs, "rule-catalog.md")) !== renderRules()) fail(7, "references/rule-catalog.md differs from gen_rule_docs.mjs output");
 // 8 portable build
 if (!existsSync(portablePath) || read(portablePath) !== renderPortable()) fail(8, "portable/PROVENIA.md differs from build_portable.mjs output");
+// 8b exactly one "## C2. Motion" heading in the portable build (Kinetia parses the first one it finds)
+if (existsSync(portablePath)) { const n = (read(portablePath).match(/^## C2\. Motion\b/gm) ?? []).length; if (n !== 1) fail(8, `portable/PROVENIA.md has ${n} "## C2. Motion" headings; expected exactly 1`); }
 // 9 credits = sources.json
 const sources = JSON.parse(read(join(root, "docs/sources.json"))).sources;
 const credits = read(join(root, "CREDITS.md"));
@@ -116,6 +118,17 @@ for (const f of support) {
 }
 const rules = JSON.parse(read(join(skill, "assets/rules/rules.json"))).rules;
 for (const r of rules) if (r.needsFact && !factIds.has(r.needsFact)) fail(14, `rule ${r.id} needs unknown fact ${r.needsFact}`);
+const familyPath = join(skill, "assets/rules/family-map.json");
+if (!existsSync(familyPath)) fail(18, "assets/rules/family-map.json is missing");
+else {
+  const family = JSON.parse(read(familyPath));
+  const ids = new Set(rules.map((r) => r.id));
+  if (!Array.isArray(family.entries)) fail(18, "family-map.json needs an entries array");
+  else for (const entry of family.entries) {
+    if (!ids.has(entry.provenia)) fail(18, `family-map provenia id ${entry.provenia} is not in rules.json`);
+    if (entry.relation !== "same" && entry.relation !== "overlap") fail(18, `family-map ${entry.provenia} relation must be same or overlap`);
+  }
+}
 // 15 routed references exist; mobile-native has no lint or render command
 for (const m of body.matchAll(/`references\/([a-z0-9-]+\.md)`/g)) if (!existsSync(join(refs, m[1]))) fail(15, `routing names missing references/${m[1]}`);
 const native = read(join(refs, "mobile-native.md"));

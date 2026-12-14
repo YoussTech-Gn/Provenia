@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0",
+  "tool": "kinetia interrupt_probe",
+  "version": "2.0.0",
+  "generatedAt": "2026-12-09T07:25:41.994Z",
+  "target": "file:index.html",
+  "limits": [
+    "Chromium only; Firefox and WebKit were not probed.",
+    "Interruption requested 80 ms after the trigger; 3 run(s), FAIL needs a strict majority.",
+    "Direction compares the sign of horizontal travel with dir=rtl set on the root.",
+    "Reduced motion expects each target hidden before opening and after closing; always-visible elements FAIL it by design.",
+    "Mobile motion is not probed; use the emulator checklist."
+  ],
+  "checks": [
+    {
+      "id": "reduced-motion",
+      "status": "PASS",
+      "evidence": {
+        "selector": "#drawer",
+        "runs": [
+          {
+            "status": "PASS",
+            "issues": [],
+            "initial": {
+              "x": 952,
+              "y": 0,
+              "w": 328,
+              "h": 720,
+              "opacity": 0,
+              "visible": false,
+              "dir": "ltr"
+            },
+            "opened": {
+              "x": 952,
+              "y": 0,
+              "w": 328,
+              "h": 720,
+              "opacity": 1,
+              "visible": true,
+              "dir": "ltr"
+            },
+            "closed": {
+              "x": 952,
+              "y": 0,
+              "w": 328,
+              "h": 720,
+              "opacity": 0,
+              "visible": false,
+              "dir": "ltr"
+            }
+          },
+          {
+            "status": "PASS",
+            "issues": [],
+            "initial": {
+              "x": 952,
+              "y": 0,
+              "w": 328,
+              "h": 720,
+              "opacity": 0,
+              "visible": false,
+              "dir": "ltr"
+            },
+            "opened": {
+              "x": 952,
+              "y": 0,
+              "w": 328,
+              "h": 720,
+              "opacity": 1,
+              "visible": true,
+              "dir": "ltr"
+            },
+            "closed": {
+              "x": 952,
+              "y": 0,
+              "w": 328,
+              "h": 720,
+              "opacity": 0,
+              "visible": false,
+              "dir": "ltr"
+            }
+          },
+          {
+            "status": "PASS",
+            "issues": [],
+            "initial": {
+              "x": 952,
+              "y": 0,
+              "w": 328,
+              "h": 720,
+              "opacity": 0,
+              "visible": false,
+              "dir": "ltr"
+            },
+            "opened": {
+              "x": 952,
+              "y": 0,
+              "w": 328,
+              "h": 720,
+              "opacity": 1,
+              "visible": true,
+              "dir": "ltr"
+            },
+            "closed": {
+              "x": 952,
+              "y": 0,
+              "w": 328,
+              "h": 720,
+              "opacity": 0,
+              "visible": false,
+              "dir": "ltr"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "interruption",
+      "status": "PASS",
+      "evidence": {
+        "selector": "#drawer",
+        "runs": [
+          {
+            "status": "PASS",
+            "peak": 59.876708984375,
+            "frames": 12
+          },
+          {
+            "status": "PASS",
+            "peak": 59.54052734375,
+            "frames": 11
+          },
+          {
+            "status": "PASS",
+            "peak": 59.5400390625,
+            "frames": 11
+          }
+        ]
+      }
+    },
+    {
+      "id": "direction",
+      "status": "PASS",
+      "evidence": {
+        "selector": "#drawer",
+        "runs": [
+          {
+            "status": "PASS",
+            "ltr": {
+              "dx": -328,
+              "dir": "ltr"
+            },
+            "rtl": {
+              "dx": 328,
+              "dir": "rtl"
+            }
+          },
+          {
+            "status": "PASS",
+            "ltr": {
+              "dx": -328,
+              "dir": "ltr"
+            },
+            "rtl": {
+              "dx": 328,
+              "dir": "rtl"
+            }
+          },
+          {
+            "status": "PASS",
+            "ltr": {
+              "dx": -328,
+              "dir": "ltr"
+            },
+            "rtl": {
+              "dx": 328,
+              "dir": "rtl"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

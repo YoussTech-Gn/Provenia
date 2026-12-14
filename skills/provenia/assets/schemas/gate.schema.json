@@ -149,6 +149,33 @@
     },
     "stateHash": {
       "type": "string"
+    },
+    "superseded": {
+      "type": "array",
+      "description": "Fresh runs not counted because a newer run of the same producer key replaced them.",
+      "items": {
+        "type": "object",
+        "required": [
+          "rel",
+          "by"
+        ],
+        "properties": {
+          "rel": {
+            "type": "string"
+          },
+          "by": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "motion": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "NOT_TESTED"
+      ],
+      "description": "G21 summary, present only when config.motion.required is true."
     }
   }
 }

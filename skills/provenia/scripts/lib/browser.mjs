@@ -63,6 +63,14 @@ async function json(url) {
   return response.json();
 }
 
+async function removeProfile(profile) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try { rmSync(profile, { recursive: true, force: true, maxRetries: 12, retryDelay: 200 }); return true; }
+    catch (error) { if (!["ENOTEMPTY", "EBUSY", "EPERM"].includes(error.code)) throw error; await delay(500); }
+  }
+  return false;
+}
+
 export async function launchBrowser(resolution) {
   if (resolution.backend === "none") throw new Error("no-browser");
   if (resolution.backend === "playwright") {
@@ -111,8 +119,10 @@ export async function launchBrowser(resolution) {
       await Promise.race([exited, delay(2000)]);
       if (child.exitCode === null) child.kill("SIGKILL");
     }
-    // Only the fresh profile created above is removed.
-    rmSync(profile, { recursive: true, force: true, maxRetries: 12, retryDelay: 200 });
+    // Only the fresh profile created above is removed. Chromium helper processes can still write into
+    // it for a moment after the parent exits (ENOTEMPTY on Linux CI); a leftover temp profile must not
+    // turn a finished render into an internal error, so retry once and then leave it to the OS.
+    await removeProfile(profile);
   };
   try {
     let port;

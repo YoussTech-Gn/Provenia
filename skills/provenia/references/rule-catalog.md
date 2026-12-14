@@ -4,7 +4,7 @@
 
 Static rules run by `provenia.mjs lint`. Severity `error` with certainty `certain` blocks delivery in the tiers listed; a `lead` never blocks. A rule with a fact ID is certain only for the package versions that fact lists in `assets/data/nativewind-support.json`; otherwise it is reported as a lead. RTL-only rules apply when the product has an RTL locale.
 
-77 rules.
+83 rules.
 
 ## tokens
 
@@ -19,6 +19,10 @@ Static rules run by `provenia.mjs lint`. Severity `error` with certainty `certai
 | `token-unknown-var` | web, rn | warn / lead | A CSS variable or theme key that no token source defines. | Define the token or fix the name. |  |  |
 | `token-parity` | web, rn | error / certain | The same token name has different values in two token sources. | Make one source authoritative and derive the other. |  |  |
 | `token-nearest` | web, rn | info / lead | Information attached to colour findings: the nearest existing token by OKLab difference of 5 or less. | Replace the literal with that token if it fits. |  |  |
+| `opt-tabular-nums-missing` | web, rn | warn / lead | A price, a numeric table cell, or a live counter/timer whose text and font styling are both literal in the same file, without tabular-nums. | Set font-variant-numeric: tabular-nums, the tabular-nums class, or fontVariant: ['tabular-nums']. |  |  |
+| `opt-dark-elevation-flat` | web, rn | warn / lead | In a dark context, an elevated surface token (surface/bg plus elevated, raised, overlay, 1 or 2) whose WCAG relative luminance is not above its base. Other names stay silent. | Lift the elevated surface above the base surface in dark mode. |  |  |
+| `opt-concentric-radius-drift` | web, rn | warn / lead | A direct child whose border radius, the parent's border radius, and the parent's uniform padding are all literals in the same file, and the inner radius is at least the outer or the outer is not the inner plus that padding. | Set the inner radius to the outer radius minus the padding between them. |  |  |
+| `opt-heading-wrap-balance` | web | warn / lead | An h1 or h2 whose own literal styles in the same file do not set text-wrap: balance. Missing or dynamic styles stay silent. | Set text-wrap: balance, or the text-balance class, on the heading. |  |  |
 
 ## rtl
 
@@ -81,7 +85,7 @@ Static rules run by `provenia.mjs lint`. Severity `error` with certainty `certai
 |---|---|---|---|---|---|---|
 | `rtl-rn-physical` (RTL) | rn | warn / lead | Physical left/right style keys in StyleSheet or inline styles. Certainty follows the installed React Native swap behaviour: lead when swap is on or unknown, error when off. | Use marginStart, paddingEnd, start, end, borderStartWidth, borderStartStartRadius. | RN-01 |  |
 | `rtl-rn-text-align-physical` (RTL) | rn | warn / lead | textAlign: left or right on text that can be Arabic. | Omit textAlign so auto follows the text direction; confirm on a device. |  |  |
-| `rtl-rn-directional-icon` (RTL) | rn | warn / lead | Directional icon names (chevron, arrow) in a file with no RTL handling. | Mirror direction-bearing icons with scaleX: -1 when I18nManager.isRTL. |  |  |
+| `rtl-rn-directional-icon` (RTL) | rn | warn / lead | Directional icon (chevron, arrow) with no isRTL or scaleX mirror on the icon or a wrapper; rtl: variants do not count. | Mirror direction-bearing icons with scaleX: -1 when I18nManager.isRTL. |  |  |
 | `rtl-rn-force-in-prod` (RTL) | rn | warn / certain | I18nManager.forceRTL called outside a __DEV__ block. | Keep forceRTL for development only. | RN-01 |  |
 | `rtl-rn-supports-false` (RTL) | rn | error / certain | supportsRTL: false in expo-localization options, or android:supportsRtl="false", while the product has an RTL locale. | Enable RTL support. | EX-01 |  |
 | `rtl-rn-fontweight-custom-family` (RTL) | rn | warn / certain | fontWeight combined with a custom fontFamily on Arabic text. | Load one family name per weight and set the weight through fontFamily. |  |  |
@@ -92,7 +96,8 @@ Static rules run by `provenia.mjs lint`. Severity `error` with certainty `certai
 | Rule | Platforms | Severity / certainty | Catches | Fix | Fact | Credit |
 |---|---|---|---|---|---|---|
 | `nw-physical-class` (RTL) | rn | warn / lead | Physical NativeWind classes (ml-, mr-, pl-, pr-, left-, right-, rounded-l-, rounded-r-, border-l-, border-r-). Certainty follows the React Native swap behaviour, as rtl-rn-physical. | Use ms-, me-, ps-, pe-, start-, end-, rounded-s-, rounded-e-, border-s-, border-e-. | NW-01 |  |
-| `nw-text-start-unsupported` | rn | error / certain | text-start or text-end on native, where NativeWind drops them; or text-left/text-right on Arabic-capable text. | Remove the alignment class, or position the container with self-start or items-start. | NW-04 |  |
+| `nw-text-start-unsupported` | rn | error / certain | text-start or text-end on native, where NativeWind drops them (NW-04). | Remove the alignment class, or position the container with self-start or items-start. | NW-04 |  |
+| `nw-text-align-physical` (RTL) | rn | warn / lead | text-left or text-right on Arabic-capable native text: valid on native, but it forces one side and ignores the text direction. | Omit the alignment class so textAlign auto follows the text; confirm on a device. | NW-04 |  |
 | `nw-rtl-variant-native` (RTL) | rn | warn / lead | rtl: or ltr: variant classes on native, which are unreliable. | Prefer logical classes; use a variant only for decoration with a device mirror check. | NW-05 |  |
 | `nw-start-end-inset-newarch` | rn | warn / lead | start-*/end-* inset classes when the New Architecture is off or unknown. | Enable the New Architecture or use a different positioning approach. | NW-02 |  |
 | `nw-border-inline-physical-v4` (RTL) | rn | warn / lead | border-s-*/border-e-* on NativeWind 4, where the shorthand maps to physical sides. | Check on a device in RTL, or set start/end border styles directly. | NW-03 |  |
@@ -122,3 +127,4 @@ Static rules run by `provenia.mjs lint`. Severity `error` with certainty `certai
 | `mobile-tell-uniform-padding` | rn | warn / lead | One spacing value is 70 % or more of all spacing literals (mobile tell M-07). | Use a spacing scale with distinct roles. |  |  |
 | `mobile-tell-uniform-press-scale` | rn | warn / lead | Identical press-scale feedback on every pressable (mobile tell M-08). | Match feedback to the control. |  |  |
 | `mobile-tell-entrance-everywhere` | rn | warn / lead | Entrance animations on every list (mobile tell M-09). | Animate only meaningful changes. |  |  |
+| `mobile-continuous-corners` | rn | warn / lead | A StyleSheet or inline style with a literal borderRadius of 16 or more and no borderCurve: 'continuous', unless that radius is half a literal width or height. NativeWind scale classes are ignored; only a literal rounded-[Npx] is checked. | Set borderCurve: 'continuous' on rounded rectangles that are not capsules or circles. |  |  |

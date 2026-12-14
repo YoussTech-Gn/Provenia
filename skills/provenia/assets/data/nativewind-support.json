@@ -96,7 +96,12 @@
         }
       ],
       "evidence": "npm registry 2026-12-11; nativewind docs/v4-to-v5-migration.md; docs/rc-compatibility.md; npm registry dist-tags 2026-12-12",
-      "readAt": "2026-12-12"
+      "readAt": "2026-12-12",
+      "verifiedCeiling": {
+        "expo": "57.0.22",
+        "react-native": "0.86.3",
+        "source": "nativewind/nativewind docs/rc-compatibility.md at e2446dc (main, read 2026-12-14): \"The target is Expo 57.0.22 with React Native 0.86.3\" for NativeWind 5.0.0-rc.1 + react-native-css 3.1.0-rc.1. The highest Expo/React Native pair a NativeWind document names. Expo is compared by major, React Native by minor."
+      }
     },
     {
       "id": "NW-07",

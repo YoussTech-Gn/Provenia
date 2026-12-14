@@ -69,6 +69,11 @@ function nativeEnvelope(platform, hash) {
   });
 }
 
+// P0-1: an older FAIL and a newer PASS from the same producer; the newer run supersedes the older.
+const contrastRun = (status, at, id, scope) => envelope("contrast", "none", { id, checks: [{ id: "contrast", status, blocking: status === "FAIL", certainty: "certain", evidence: {} }],
+  extra: { generatedAt: at, ...(scope ? { run: { id, argv: ["contrast", "--scope", scope], backend: null, node: "22.0.0", inputs: [], scope } } : {}) } });
+export { envelope, contrastRun };
+
 export function makeProjects(out = here) {
   const mk = (name, fn) => { const root = join(out, name); rmSync(root, { recursive: true, force: true }); fn(root); return root; };
   mk("verified", (r) => webProject(r));
@@ -84,6 +89,10 @@ export function makeProjects(out = here) {
   mk("mobile-rnweb-only", (r) => { withApp(r); webProject(r, { surfaces: ["web", "android"], mobile: mobile(["android"], userOut), extraEnvelopes: [[".provenia/runs/w1/render-rnweb.json", envelope("render", "rn-web", { checks: [pass("render-overflow-x")] })]] }); });
   mk("mobile-stale", (r) => { withApp(r); webProject(r, { surfaces: ["web", "android"], mobile: mobile(["android"], userOut), extraEnvelopes: [native("android", true)] }); });
   mk("mobile-scope-narrowed", (r) => { withApp(r); webProject(r, { surfaces: ["web", "android"], mobile: mobile(["android"], agentOut), extraEnvelopes: [native("android")] }); });
+  mk("superseded", (r) => webProject(r, { extraEnvelopes: [
+    [".provenia/runs/c2/contrast.json", contrastRun("FAIL", "2026-12-12T01:00:00Z", "20261212-010000-bbbbbb")],
+    [".provenia/runs/c3/contrast.json", contrastRun("PASS", "2026-12-12T02:00:00Z", "20261212-020000-cccccc")],
+  ] }));
   mk("mobile-ios-out-of-scope", (r) => { withApp(r); webProject(r, { surfaces: ["web", "android"], mobile: mobile(["android"], userOut), extraEnvelopes: [native("android")] }); });
 }
 

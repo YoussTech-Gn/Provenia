@@ -15,13 +15,18 @@ Commands are listed with the release that ships them. A command that is not pres
 | `contrast` | Contrast of colour pairs; records MEASURED results for exact pairs | 4.0.0 (available) |
 | `measure-image` | Colour, area share and rhythm from a reference image, with uncertainty; a non-flat region is downgraded to INFERRED | 4.0.0 (available) |
 | `lint` | Static token, RTL, anti-slop, accessibility, motion and React Native / NativeWind rules; text, JSON or SARIF; baseline support; drift score | 4.0.0 (available) |
-| `gate` | Decides `VERIFIED_FOR_REVIEW`, `UNVERIFIED_DRAFT` or `BLOCKED` per surface from the ledger and run artifacts; `--reverify` re-runs deterministic producers | 4.0.0 (available) |
+| `gate` | Decides `VERIFIED_FOR_REVIEW`, `UNVERIFIED_DRAFT` or `BLOCKED` per surface from the ledger and run artifacts. `--reverify` re-runs deterministic producers and replays saved Android artifacts offline. | 4.0.0 (available) |
 | `report` | Writes `.provenia/report.md` with the proof table and check results | 4.0.0 (available) |
 | `render --target web` | Browser render audit at several widths and RTL checks | 4.0.0 (available) |
-| `render --target rn-web` | Browser render of a React Native web build, clone guard | 4.1 |
-| `extract-url` | Computed styles of a live or built reference | 4.1 |
-| `render --compare-ref` | Clone guard against a reference | 4.1 |
-| `render --target android` | Native device evidence through `adb` with settings restored | 4.1 |
+| `motion --from <report.json>` | Imports a Kinetia motion report (`interrupt_probe`, `analyze_recording`, `slop_check`) as lead, non-blocking `motion-*` checks; `--surface`, `--source <file>` (edits make it stale), `--scope` | 4.1 (available) |
+| `render --target rn-web` | Browser audit of a React Native web build. Native checks remain `NOT_TESTED`. | 4.1 (available) |
+| `extract-url` | Computed styles of a live or built reference | 4.1 (planned) |
+| `render --compare-ref` | Clone guard against a reference | 4.1 (planned) |
+| `render --target android` | Native evidence through `adb` with settings restored. Exercised on a physical API 37 phone and covered by synthetic adb tests. | 4.1 (available) |
+
+For Android, run `render --target android --root <project>` with the app already installed and the package and screen links configured in `.provenia/config.json`. Use `--serial <id>` when several devices are connected. The default envelope is `.provenia/native/<run-id>/render-android.json`.
+
+`lint --profile visual-only` runs the token, anti-slop and NativeWind rules that are not mapped in `assets/rules/family-map.json`, plus the `opt-*` rules and `mobile-continuous-corners`, while the default profile `full` runs every rule.
 
 ## Exit codes
 
@@ -29,4 +34,4 @@ Commands are listed with the release that ships them. A command that is not pres
 
 ## The gate line
 
-`gate` prints as its last line `PROVENIA GATE: <STATE> (pass <n>, fail <n>, skipped <n>, waived <n>)`, followed by ` surfaces: web=… android=… ios=…` when native surfaces are configured. Quote that line verbatim in the handoff.
+`gate` prints as its last line `PROVENIA GATE: <STATE> (pass <n>, fail <n>, skipped <n>, waived <n>)`, followed by ` surfaces: web=… android=… ios=…` when native surfaces are configured, and by ` motion=PASS|FAIL|NOT_TESTED` when `config.motion.required` is true (rule G21). Superseded runs (an older run of the same command, surface, target and `--scope`) are not counted and are listed in `gate.json` under `superseded`. Quote that line verbatim in the handoff.

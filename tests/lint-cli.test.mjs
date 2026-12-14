@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -89,4 +89,36 @@ test("a baseline hides known fingerprints", () => {
 test("a bad format is a usage error", () => {
   const res = spawnSync(process.execPath, [cli, "lint", "--format", "xml"], { cwd: root, encoding: "utf8" });
   assert.equal(res.status, 2);
+});
+
+// P0-3: token names become ledger ids that satisfy proof.schema.json.
+test("P0-3: ledgerId maps token names to proof-schema ids and the inventory carries them", async () => {
+  const { ledgerId } = await import("../skills/provenia/scripts/lib/lint/engine.mjs");
+  assert.equal(ledgerId("--Color_Accent"), "color-accent");
+  assert.equal(ledgerId("--space-4"), "space-4");
+  assert.equal(ledgerId("color.accent"), "color.accent");
+  const pattern = new RegExp(loadSchema("proof").$defs.entry.properties.id.pattern);
+  const good = run(["tests/fixtures/web/good-rtl", "--rtl", "on", "--format", "json"]);
+  const env = JSON.parse(good.stdout);
+  assert.ok(env.inventory.tokens.length > 0);
+  for (const t of env.inventory.tokens) assert.match(t.ledgerId, pattern, t.name);
+  assert.equal(env.inventory.tokens.find((t) => t.name === "--space-4").ledgerId, "space-4");
+  assert.equal(env.inventory.changed, undefined);
+  rmSync(good.out, { recursive: true, force: true });
+});
+
+test("P0-3: --changed emits inventory.changed with only the tokens of changed files", () => {
+  const dir = mkdtempSync(join(tmpdir(), "prov-lint-changed-"));
+  const g = (...a) => spawnSync("git", a, { cwd: dir, encoding: "utf8" });
+  if (g("init", "-q").status !== 0) return; // git missing: nothing to test
+  writeFileSync(join(dir, "a.tokens.css"), ":root { --space-a: 4px; }\n");
+  writeFileSync(join(dir, "b.tokens.css"), ":root { --space-b: 8px; }\n");
+  g("add", "."); g("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "base");
+  writeFileSync(join(dir, "b.tokens.css"), ":root { --space-b: 12px; }\n");
+  const out = mkdtempSync(join(tmpdir(), "prov-lint-"));
+  const res = spawnSync(process.execPath, [cli, "lint", "--root", dir, "--changed", "--format", "json", "--out", out, "--quiet"], { cwd: dir, encoding: "utf8" });
+  const env = JSON.parse(res.stdout);
+  assert.deepEqual(env.inventory.changed, ["space-b"]);
+  assert.ok(env.inventory.tokens.some((t) => t.ledgerId === "space-a"));
+  rmSync(dir, { recursive: true, force: true }); rmSync(out, { recursive: true, force: true });
 });

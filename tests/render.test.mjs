@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, writeFileSync, readFileSync, mkdirSync, symlinkSync, rmSync } from "node:fs";
+import { copyFileSync, mkdtempSync, writeFileSync, readFileSync, mkdirSync, symlinkSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,6 +13,7 @@ import { layoutProbe, compareMirror } from "../skills/provenia/scripts/lib/rende
 import { CHECKS, RTL_CHECKS, deterministicBootstrap } from "../skills/provenia/scripts/cmd/render.mjs";
 import { validate, loadSchema } from "../skills/provenia/scripts/lib/schema.mjs";
 import { sha256 } from "../skills/provenia/scripts/lib/hash.mjs";
+import { makeProjects } from "./fixtures/projects/make-projects.mjs";
 import { runInNewContext } from "node:vm";
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -20,6 +21,46 @@ const cli = join(repo, "skills/provenia/scripts/provenia.mjs");
 const fixture = (name) => join(repo, "tests/fixtures/web", name);
 const temporary = (t) => { const dir = mkdtempSync(join(tmpdir(), "provenia-render-test-")); t.after(() => rmSync(dir, { recursive: true, force: true })); return dir; };
 const run = (target, dir, ...args) => spawnSync(process.execPath, [cli, "render", target, "--out", dir, "--json", ...args], { cwd: repo, encoding: "utf8", timeout: 120000 });
+
+const rnWebLimit = "Web rendering of the same code; native checks NOT_TESTED";
+test("rn-web labels the web fixture and leaves Android unverified under G19", (t) => {
+  const dir = temporary(t);
+  makeProjects(dir);
+  const root = join(dir, "mobile-rnweb-only");
+  rmSync(join(root, ".provenia/runs/w1/render-rnweb.json"));
+  const exportDir = join(root, "dist");
+  mkdirSync(exportDir);
+  copyFileSync(join(fixture("render-rtl-good"), "index.html"), join(exportDir, "index.html"));
+  const backend = resolveBackend("auto").backend;
+  const args = [cli, "render", exportDir, "--target", "rn-web", "--root", root, "--backend", backend, "--json"];
+  const render = spawnSync(process.execPath, args, { cwd: repo, encoding: "utf8", timeout: 120000 });
+  assert.ok((backend === "none" ? [3] : [0, 1]).includes(render.status), render.stderr);
+  const env = JSON.parse(render.stdout);
+  assert.deepEqual(validate(env, loadSchema("envelope")), []);
+  assert.equal(env.surface, "rn-web");
+  assert.ok(env.limits.length && env.limits.every((limit) => limit.includes(rnWebLimit)));
+  assert.ok(env.checks.length && env.checks.every(({ id }) => id.startsWith("render-")));
+  if (backend !== "none") {
+    assert.ok(env.checks.some(({ status }) => status === "PASS"));
+    const blocking = env.checks.some(({ status, blocking }) => status === "FAIL" && blocking);
+    assert.equal(render.status, blocking ? 1 : 0);
+  }
+
+  const gate = spawnSync(process.execPath, [cli, "gate", "--root", root], { encoding: "utf8" });
+  assert.equal(gate.status, 10, gate.stderr);
+  assert.match(gate.stdout, /android=UNVERIFIED_DRAFT/);
+  const details = JSON.parse(readFileSync(join(root, ".provenia/gate.json"), "utf8"));
+  assert.ok(details.rules.some(({ id, outcome, surface }) => id === "G19" && outcome === "fail" && surface === "android"));
+});
+
+test("rn-web accepts an Expo web server URL and preserves no-browser reporting", (t) => {
+  const render = run("http://localhost:8081/", temporary(t), "--target", "rn-web", "--backend", "none");
+  assert.equal(render.status, 3, render.stderr);
+  const env = JSON.parse(render.stdout);
+  assert.equal(env.surface, "rn-web");
+  assert.ok(env.checks.every(({ status, reason }) => status === "SKIPPED" && reason === "no-browser"));
+  assert.ok(env.limits.every((limit) => limit.includes(rnWebLimit)));
+});
 
 test("backend selection honors priority and explicit choices without launching", () => {
   const calls = [];
@@ -134,9 +175,9 @@ test("backend none always writes a valid web envelope, every check skipped, exit
   assert.deepEqual(JSON.parse(readFileSync(join(dir, "render.json"), "utf8")), env);
 });
 
-test("render rejects deferred targets and malformed flags as usage errors", (t) => {
+test("render rejects unknown targets and malformed flags as usage errors", (t) => {
   const dir = temporary(t);
-  for (const args of [["--target", "rn-web"], ["--compare-ref", "R1"], ["--widths", "0"], ["--height", "0"], ["--state", "bad=no-query-prefix"], ["--backend", "invalid"]]) {
+  for (const args of [["--target", "unknown"], ["--compare-ref", "R1"], ["--widths", "0"], ["--height", "0"], ["--state", "bad=no-query-prefix"], ["--backend", "invalid"]]) {
     assert.equal(run(fixture("overflow-320"), dir, ...args).status, 2, args.join(" "));
   }
 });
@@ -254,4 +295,63 @@ test("real browser: boot determinism, console, targets, focus, images, contrast 
   assert.ok(errors.some((e) => e.text.includes("fixture uncaught exception")));
   assert.ok(!errors.some((e) => e.text.includes("boot clock or random was not fixed")));
   assert.ok(env.checks.filter((c) => c.certainty === "lead").every((c) => !c.blocking));
+});
+
+// P0-7: metric-compatible substitutes and pages without an author font are not font fallbacks.
+test("P0-7: font aliases: Arimo/Liberation Sans satisfy Arial, a missing declared font still offends", async () => {
+  const { fontOffenders, aliasesOf } = await import("../skills/provenia/scripts/lib/render/font-aliases.mjs");
+  assert.ok(aliasesOf("Arial").includes("arimo"));
+  assert.ok(aliasesOf("times new roman").includes("liberation serif"));
+  const glyphs = (...names) => names.map((familyName) => ({ familyName, glyphCount: 10 }));
+  assert.deepEqual(fontOffenders(["arial", "sans-serif"], glyphs("Liberation Sans")), []);
+  assert.deepEqual(fontOffenders(["helvetica"], glyphs("Arimo")), []);
+  assert.deepEqual(fontOffenders(["courier new"], glyphs("Cousine")), []);
+  assert.deepEqual(fontOffenders(["cairo"], glyphs("DejaVu Sans")).map((f) => f.familyName), ["DejaVu Sans"]);
+  assert.deepEqual(fontOffenders(["arial"], [{ familyName: "Tinos", glyphCount: 3 }]).map((f) => f.familyName), ["Tinos"]);
+});
+
+const fcMatch = (family) => { const r = spawnSync("fc-match", ["-f", "%{family}", family], { encoding: "utf8" }); return r.status === 0 ? r.stdout : ""; };
+
+test("P0-7: real browser: Arial rendered as its metric-compatible substitute does not FAIL", { timeout: 120000 }, (t) => {
+  if (resolveBackend().backend === "none") { t.skip("no-browser"); return; }
+  if (!/Arimo|Liberation Sans/.test(fcMatch("Arial"))) { t.skip("fc-match Arial does not resolve to Arimo or Liberation Sans here"); return; }
+  const dir = temporary(t);
+  writeFileSync(join(dir, "index.html"), '<!doctype html><html lang="en"><body style="font-family: Arial, sans-serif"><p>Plain Latin text for the font probe.</p></body></html>');
+  const result = run(join(dir, "index.html"), join(dir, "out"), "--breakpoints", "off");
+  const env = JSON.parse(result.stdout);
+  const font = env.checks.filter((c) => c.id === "render-font-fallback");
+  assert.ok(font.length);
+  assert.ok(font.every((c) => c.status === "PASS"), JSON.stringify(font.map((c) => [c.status, c.evidence.offenders])));
+});
+
+test("P0-7: real browser: a page with no author font is SKIPPED no-author-font, not FAIL", { timeout: 120000 }, (t) => {
+  if (resolveBackend().backend === "none") { t.skip("no-browser"); return; }
+  const dir = temporary(t);
+  const result = run(fixture("good-rtl") + "/index.html", dir, "--rtl", "on", "--breakpoints", "off");
+  const env = JSON.parse(result.stdout);
+  const font = env.checks.filter((c) => c.id === "render-font-fallback");
+  assert.ok(font.length);
+  assert.ok(font.every((c) => c.status === "SKIPPED" && c.reason === "no-author-font"), JSON.stringify(font.map((c) => [c.status, c.reason])));
+});
+
+// P0-8: `line-height: normal` is measured, not skipped (a SKIPPED required check blocks VERIFIED).
+test("P0-8: real browser: Arabic text with line-height normal is measured (single line and multi-line)", { timeout: 120000 }, (t) => {
+  if (resolveBackend().backend === "none") { t.skip("no-browser"); return; }
+  const dir = temporary(t);
+  writeFileSync(join(dir, "index.html"), `<!doctype html><html lang="ar" dir="rtl"><body style="margin:0">
+<p id="one" style="font-size:16px">مرحبا بكم في الرحلة</p>
+<p id="many" style="font-size:16px;width:120px">مرحبا بكم في الرحلة الطويلة عبر الواحة الخضراء في الصباح الباكر</p>
+<p id="tall" style="font-size:16px;line-height:1.8">مرحبا بكم في الرحلة</p>
+</body></html>`);
+  const result = run(join(dir, "index.html"), join(dir, "out"), "--rtl", "on", "--breakpoints", "off");
+  const env = JSON.parse(result.stdout);
+  const typo = env.checks.filter((c) => c.id === "render-arabic-typography");
+  assert.ok(typo.length);
+  assert.ok(!typo.some((c) => c.status === "SKIPPED"), JSON.stringify(typo.map((c) => [c.status, c.reason])));
+  const offenders = typo.flatMap((c) => c.evidence.offenders);
+  const one = offenders.find((o) => o.selector.endsWith("p:nth-of-type(1)"));
+  const many = offenders.find((o) => o.selector.endsWith("p:nth-of-type(2)"));
+  assert.ok(one && one.errors.includes("line-height") && one.method === "single-line-height", JSON.stringify(offenders));
+  assert.ok(many && many.method === "line-pitch" && many.lineHeightRatio > 0.9 && many.lineHeightRatio < 1.5, JSON.stringify(many));
+  assert.ok(!offenders.some((o) => o.selector.endsWith("p:nth-of-type(3)")));
 });

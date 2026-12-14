@@ -229,6 +229,27 @@
           }
         }
       }
+    },
+    "motion": {
+      "type": "object",
+      "description": "Gate rule G21: motion evidence imported from Kinetia with `provenia motion`.",
+      "properties": {
+        "required": {
+          "type": "boolean",
+          "default": false
+        },
+        "surfaces": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "web",
+              "rn-web",
+              "android",
+              "ios"
+            ]
+          }
+        }
+      }
     }
   }
 }

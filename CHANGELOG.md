@@ -11,7 +11,30 @@ Git history starts on 2026-12-01 with two commits: `dd9ddec` (usage guide) and `
 
 ## [Unreleased]
 
-Nothing yet.
+Work toward 4.1.0 (branch, not released).
+
+### Fixed
+
+- `gate` counts only the newest run per producer (tool, surface, target, `run.scope`, device); older runs are listed as superseded in `gate.json` and `report.md` instead of blocking forever.
+- `contrast` writes the aggregate `contrast` check the web surface requires, prints one line per pair, and accepts `--scope`.
+- G6 ledger coverage reads the token objects `lint` really emits; tokens carry a `ledgerId` that satisfies the proof schema.
+- `rtl-rn-directional-icon` checks each icon element and its wrappers, reports the usage line, and knows Ionicons `chevron-forward/back`.
+- Inline `style={{…}}` findings report their real line and column.
+- NativeWind `text-left`/`text-right` follow fact NW-04: new lead rule `nw-text-align-physical`; `nw-text-start-unsupported` covers only `text-start`/`text-end`.
+- `render-font-fallback` accepts metric-compatible substitutes (Arimo, Tinos, Liberation, Carlito, Caladea) and skips text with no author font.
+- `render-arabic-typography` measures `line-height: normal` instead of skipping it.
+- The NativeWind Expo / React Native ceiling is data in fact NW-06 (`verifiedCeiling`), not constants in code.
+- `portable/PROVENIA.md` has a single `## C2. Motion` heading (checked by `check_repo`).
+
+### Added
+
+- `provenia motion --from <kinetia-report.json>` and gate rule G21 (`config.motion`), contract `motion-evidence/1` with Kinetia.
+- CI workflow (`.github/workflows/ci.yml`).
+- Lead rule `opt-tabular-nums-missing`: a literal price, numeric table cell, or live counter/timer without tabular figures.
+- Lead rule `mobile-continuous-corners`: a literal React Native radius of 16 or more without `borderCurve: 'continuous'`, skipping capsules and circles. NativeWind scale classes are not treated as known radii; only `rounded-[Npx]` is.
+- Lead rule `opt-dark-elevation-flat`: in a dark token context, `surface`/`bg` elevated, raised, overlay, 1 or 2 colours that are not lighter than the base. Other names are ignored.
+- Lead rules `opt-concentric-radius-drift` and `opt-heading-wrap-balance`, only when the radii and padding, or the heading's own styles, are literals in the same file.
+- `assets/rules/family-map.json` pairs Provenia lint rules with Lumeni rules that check the same condition. `lint --profile visual-only` runs the unmapped token, anti-slop and NativeWind rules plus the `opt-*` rules and `mobile-continuous-corners`. The default profile remains `full`.
 
 ## [4.0.0] - 2026-12-12
 

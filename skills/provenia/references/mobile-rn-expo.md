@@ -41,9 +41,9 @@ Each line is a condition a reviewer or the linter can observe, followed by the r
 - Safe areas come from `react-native-safe-area-context`, navigation headers, or `contentInsetAdjustmentBehavior="automatic"` on scroll views, never from fixed top or bottom padding: notches and system bars differ per device.
 - Screen titles live in the navigation header, not in a hand-placed `Text`: the platform header handles back navigation, large titles and accessibility.
 - Spacing between siblings uses `gap` rather than margins on each child: one value to change, no doubled edges.
-- Rounded rectangles that are not capsules use continuous corners (`borderCurve: 'continuous'`) where the platform supports them, so radii look native on iOS.
+- Rounded rectangles that are not capsules use continuous corners (`borderCurve: 'continuous'`) where the platform supports them, so radii look native on iOS (`mobile-continuous-corners`).
 - Shadows use the `boxShadow` style where the installed React Native supports it; the legacy shadow props and `elevation` are reported as leads (check whether `boxShadow` needs the New Architecture on the installed version).
-- Numbers that change in place (counters, prices, timers) use tabular figures so they do not jitter.
+- Numbers that change in place (counters, prices, timers) use tabular figures so they do not jitter (`opt-tabular-nums-missing`).
 - Values a user may need to copy (codes, IDs, error text) are selectable.
 - Screen size comes from `useWindowDimensions` and flex layout, not a one-time measurement that misses rotation and split screen.
 - Text respects the system font scale. `allowFontScaling={false}` is a blocking failure; a `maxFontSizeMultiplier` below 1.3 is a lead. Containers that hold text do not have fixed heights.
@@ -81,9 +81,9 @@ Provenia's own list of patterns that make a native app look generated. Each is a
 
 A mobile deliverable reaches `VERIFIED_FOR_REVIEW` only with evidence from a real phone, an emulator or a simulator for every platform in scope. Expo Web (`rn-web`) evidence is labelled and capped; it never stands in for a device.
 
-The protocol, which `render --target android` will automate in 4.1:
+`render --target android` automates the protocol below. In E7, an A142 phone (API 37) captured two deep-linked screens at normal and enlarged text sizes and in dark mode. The original settings matched after the run. Arabic and RTL, locale writes, emulator coverage and other API levels remain untested in E7.
 
-1. Select exactly one device (`adb devices -l`); with several attached, name it explicitly.
+1. Select exactly one device. With several attached, pass `--serial`.
 2. Read the device model, API level, fingerprint, screen size and density, and the installed app version. Provenia never installs, uninstalls or clears an app.
 3. Save the current font scale, night mode and app locale before changing anything.
 4. For each screen, capture a baseline (light, font scale 1.0, left-to-right locale), dark, each font scale (default 1.3 and 2.0), and the Arabic locale when the product has one. Open screens through deep links from `config.mobile.screens`.
@@ -91,9 +91,9 @@ The protocol, which `render --target android` will automate in 4.1:
 6. Save the UI tree (primary evidence) and the screenshot (secondary evidence), each with a SHA-256 hash.
 7. Restore every saved setting, read it back, and report a failed restore with the exact command to fix it.
 
-Checks computed from those files: target size, safe area, horizontal overflow, accessible names, font-scale overflow and lost labels, font scale ignored, dark appearance applied, light and dark contrast, RTL applied, RTL mirrored, and Arabic ink edge. They are pure functions of the saved files, so a reviewer can re-run them offline.
+The checks cover target size, safe area, horizontal overflow, accessible names, font-scale overflow and lost labels, dark appearance, light and dark contrast, RTL application and mirroring, and Arabic ink position. Unreadable system bar insets, unresolved text pixels and unconfirmed font scaling are skipped. Position comparisons (mirroring, Arabic ink edge) allow 1 dp, at least 2 px, of rounding. The tree has no text size, so contrast below 3:1 fails, and contrast between 3:1 and 4.5:1 is SKIPPED as `text-size-unknown`. The tree exposes accessible bounds and text. It cannot show clipped pixels or how content outside the captured screen behaves. `gate --reverify` recomputes the checks from the saved artifacts.
 
-Until the command ships, do the same steps by hand with `adb` (screenshots with `adb exec-out screencap -p`, the UI tree with `uiautomator dump`), restore every setting you changed, record what you ran, and keep anything not run `SKIPPED`.
+For the opt-in RTL probe on older Android versions, `mobile.rtlDeeplink` must open a temporary Arabic state without storing an app preference. A single screen can use that URL directly. For multiple screens use a `{screen}` placeholder in the URL or set each screen's `arabicState` to its probe URL. The controller restores the original Force RTL setting when it changes it. Keep anything not run `SKIPPED`.
 
 ## Credits
 

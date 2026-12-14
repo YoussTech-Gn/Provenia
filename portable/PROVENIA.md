@@ -325,7 +325,7 @@ The four mode names follow Impeccable by Paul Bakaus (Apache-2.0); the definitio
 
 **Contrast:** For web text, evaluate applicable WCAG requirements: normally ≥4.5:1, or ≥3:1 for qualifying large text. Determine large-text eligibility from actual size/weight under the criterion; a heading is not automatically large text. Test relevant non-text controls and indicators too. These are standards-based targets, not inspection results. Calculate actual foreground/background pairs, including transparency and variable backgrounds. Do not infer whole-product conformance from a few pairs.
 
-**Typography:** Prefer a coherent family/weight set. Use reading measures appropriate to script, viewport, and content; 65–75 characters is a possible long-form Latin target, not a mobile requirement. Inspect headline wrapping. Use tabular numerals for aligned changing data where supported. Match Arabic/Latin fonts optically, verify shaping/diacritics, and allow appropriate line height. Do not apply Latin tracking rules blindly to Arabic. Use language-appropriate punctuation and nonbreaking units when useful.
+**Typography:** Prefer a coherent family/weight set. Use reading measures appropriate to script, viewport, and content; 65–75 characters is a possible long-form Latin target, not a mobile requirement. Inspect headline wrapping. Use tabular numerals for aligned changing data where supported (`opt-tabular-nums-missing`). Match Arabic/Latin fonts optically, verify shaping/diacritics, and allow appropriate line height. Do not apply Latin tracking rules blindly to Arabic. Use language-appropriate punctuation and nonbreaking units when useful.
 
 **Spacing, shape, depth:** Derive a consistent scale; 4 or 8 units are possible bases, not mandatory discoveries. Document optical exceptions. Use concentric radii where relevant, a small depth vocabulary, and coherent materials. Necessary boundaries must remain visible. Flat styles are valid; never force shadows or movement to claim life.
 
@@ -339,9 +339,9 @@ The four mode names follow Impeccable by Paul Bakaus (Apache-2.0); the definitio
 
 # Motion (C2, full text)
 
-The shared numbers (curves, duration bands, sibling offsets) also appear in SKILL.md under `## C2. Motion`, where Kinetia reads them. If the two ever differ, SKILL.md wins and this file is corrected.
+The shared numbers (curves, duration bands, sibling offsets) also appear in SKILL.md under `## C2. Motion`, where Kinetia reads them; that is the only heading with that name, so this file uses a different one. If the two ever differ, SKILL.md wins and this file is corrected.
 
-## C2. Motion
+## Motion rules (full text of C2)
 
 - Give every animation a purpose: feedback, continuity, spatial explanation, state change, or an appropriate rare moment of delight. Remove purposeless motion.
 - Match perceived weight, distance, and timing. Preserve continuity where feasible. Never use `scale(0)` as a default entrance; choose an origin consistent with the interaction, or no movement.
@@ -489,9 +489,9 @@ Each line is a condition a reviewer or the linter can observe, followed by the r
 - Safe areas come from `react-native-safe-area-context`, navigation headers, or `contentInsetAdjustmentBehavior="automatic"` on scroll views, never from fixed top or bottom padding: notches and system bars differ per device.
 - Screen titles live in the navigation header, not in a hand-placed `Text`: the platform header handles back navigation, large titles and accessibility.
 - Spacing between siblings uses `gap` rather than margins on each child: one value to change, no doubled edges.
-- Rounded rectangles that are not capsules use continuous corners (`borderCurve: 'continuous'`) where the platform supports them, so radii look native on iOS.
+- Rounded rectangles that are not capsules use continuous corners (`borderCurve: 'continuous'`) where the platform supports them, so radii look native on iOS (`mobile-continuous-corners`).
 - Shadows use the `boxShadow` style where the installed React Native supports it; the legacy shadow props and `elevation` are reported as leads (check whether `boxShadow` needs the New Architecture on the installed version).
-- Numbers that change in place (counters, prices, timers) use tabular figures so they do not jitter.
+- Numbers that change in place (counters, prices, timers) use tabular figures so they do not jitter (`opt-tabular-nums-missing`).
 - Values a user may need to copy (codes, IDs, error text) are selectable.
 - Screen size comes from `useWindowDimensions` and flex layout, not a one-time measurement that misses rotation and split screen.
 - Text respects the system font scale. `allowFontScaling={false}` is a blocking failure; a `maxFontSizeMultiplier` below 1.3 is a lead. Containers that hold text do not have fixed heights.
@@ -529,9 +529,9 @@ Provenia's own list of patterns that make a native app look generated. Each is a
 
 A mobile deliverable reaches `VERIFIED_FOR_REVIEW` only with evidence from a real phone, an emulator or a simulator for every platform in scope. Expo Web (`rn-web`) evidence is labelled and capped; it never stands in for a device.
 
-The protocol, which `render --target android` will automate in 4.1:
+`render --target android` automates the protocol below. In E7, an A142 phone (API 37) captured two deep-linked screens at normal and enlarged text sizes and in dark mode. The original settings matched after the run. Arabic and RTL, locale writes, emulator coverage and other API levels remain untested in E7.
 
-1. Select exactly one device (`adb devices -l`); with several attached, name it explicitly.
+1. Select exactly one device. With several attached, pass `--serial`.
 2. Read the device model, API level, fingerprint, screen size and density, and the installed app version. Provenia never installs, uninstalls or clears an app.
 3. Save the current font scale, night mode and app locale before changing anything.
 4. For each screen, capture a baseline (light, font scale 1.0, left-to-right locale), dark, each font scale (default 1.3 and 2.0), and the Arabic locale when the product has one. Open screens through deep links from `config.mobile.screens`.
@@ -539,9 +539,9 @@ The protocol, which `render --target android` will automate in 4.1:
 6. Save the UI tree (primary evidence) and the screenshot (secondary evidence), each with a SHA-256 hash.
 7. Restore every saved setting, read it back, and report a failed restore with the exact command to fix it.
 
-Checks computed from those files: target size, safe area, horizontal overflow, accessible names, font-scale overflow and lost labels, font scale ignored, dark appearance applied, light and dark contrast, RTL applied, RTL mirrored, and Arabic ink edge. They are pure functions of the saved files, so a reviewer can re-run them offline.
+The checks cover target size, safe area, horizontal overflow, accessible names, font-scale overflow and lost labels, dark appearance, light and dark contrast, RTL application and mirroring, and Arabic ink position. Unreadable system bar insets, unresolved text pixels and unconfirmed font scaling are skipped. Position comparisons (mirroring, Arabic ink edge) allow 1 dp, at least 2 px, of rounding. The tree has no text size, so contrast below 3:1 fails, and contrast between 3:1 and 4.5:1 is SKIPPED as `text-size-unknown`. The tree exposes accessible bounds and text. It cannot show clipped pixels or how content outside the captured screen behaves. `gate --reverify` recomputes the checks from the saved artifacts.
 
-Until the command ships, do the same steps by hand with `adb` (screenshots with `adb exec-out screencap -p`, the UI tree with `uiautomator dump`), restore every setting you changed, record what you ran, and keep anything not run `SKIPPED`.
+For the opt-in RTL probe on older Android versions, `mobile.rtlDeeplink` must open a temporary Arabic state without storing an app preference. A single screen can use that URL directly. For multiple screens use a `{screen}` placeholder in the URL or set each screen's `arabicState` to its probe URL. The controller restores the original Force RTL setting when it changes it. Keep anything not run `SKIPPED`.
 
 ## Credits
 
@@ -635,7 +635,7 @@ Each rule names the static or rendered check that backs it. "Reviewer" means no 
 | AR-12 | Use Arabic punctuation (`،` `؛` `؟`) in Arabic sentences | `rtl-latin-punct` |
 | AR-13 | No tatweel or justification stretching unless a reference shows it | `rtl-tatweel` |
 | AR-14 | Test real Arabic strings with long words and diacritics; never reversed Latin or Latin placeholders | `slop-placeholder-proof`, reviewer |
-| AR-15 | NativeWind: use logical classes `ms-` `me-` `ps-` `pe-` (and `start-`/`end-` insets only on the New Architecture, fact NW-02). Do not use `text-start`/`text-end`: they are dropped on native (NW-04); omit the alignment so `textAlign: "auto"` follows the text, or position the container with `self-start`/`items-start`. On NativeWind 4, `border-s-*`/`border-e-*` map to physical sides (NW-03), so check them on a device | `nw-physical-class`, `nw-text-start-unsupported`, `nw-start-end-inset-newarch`, `nw-border-inline-physical-v4` |
+| AR-15 | NativeWind: use logical classes `ms-` `me-` `ps-` `pe-` (and `start-`/`end-` insets only on the New Architecture, fact NW-02). Do not use `text-start`/`text-end`: they are dropped on native (NW-04); omit the alignment so `textAlign: "auto"` follows the text, or position the container with `self-start`/`items-start`. `text-left`/`text-right` are valid on native but force one side, so they are flagged as a lead on Arabic text. On NativeWind 4, `border-s-*`/`border-e-*` map to physical sides (NW-03), so check them on a device | `nw-physical-class`, `nw-text-start-unsupported`, `nw-text-align-physical`, `nw-start-end-inset-newarch`, `nw-border-inline-physical-v4` |
 | AR-16 | Direction is a platform setting: keep RTL support on (`expo-localization` plugin `supportsRTL`, default true, or `android:supportsRtl`), declare the Arabic locale in `supportedLocales` for per-app language, read `I18nManager.isRTL` instead of assuming it, and never call `forceRTL` outside development (`allowRTL`/`forceRTL` take effect after an app restart) | `rtl-rn-supports-false`, `rtl-rn-force-in-prod`, `mobile-rtl-not-applied` |
 | AR-17 | React Native's `left`/`right` styles swap in RTL today (`doLeftAndRightSwapInRTL` defaults to true), and an open RFC (react-native #59404) would remove the swap. Write `start`/`end` styles so the result is the same either way. `doctor` reads the installed React Native and reports the swap as an inferred or measured fact; never hard-code either behaviour | `rtl-rn-physical` (version-aware) |
 | AR-18 | Mirror direction-bearing icons on native (chevrons, back arrows, progress) with `I18nManager.isRTL ? { transform: [{ scaleX: -1 }] } : undefined`; do not mirror logos, media controls, clocks or checkmarks | `rtl-rn-directional-icon`, `mobile-rtl-mirror` |
@@ -762,9 +762,9 @@ Mobile limits:
 
 ## Surfaces
 
-Every measurement and check names the surface it came from: `web`, `rn-web`, `android` or `ios`. `android` and `ios` are native. A claim about a native platform is supported only by evidence from that platform. `rn-web` evidence never satisfies a native requirement; a mobile deliverable verified only in Expo Web stays `UNVERIFIED_DRAFT` for that platform.
+Every measurement and check names the surface it came from: `web`, `rn-web`, `android` or `ios`. `android` and `ios` are native. A claim about a native platform is supported only by evidence from that platform. `render --target rn-web` audits an Expo Web URL or static export. G19 keeps native platforms at `UNVERIFIED_DRAFT` when the available render evidence is from Expo Web alone.
 
-Native device evidence comes from the `render --target android` command, which is planned for 4.1 (see `scripts.md`). Until it ships, every native platform in scope is honestly `UNVERIFIED_DRAFT`, unless the user records a scope decision that removes it.
+Android device evidence comes from `render --target android`. E7 captured light, enlarged-text and dark states on a physical API 37 phone. `gate --reverify` recomputes Android checks from saved, hashed artifacts offline. iOS needs a separate device workflow or a recorded user scope decision.
 
 ---
 
@@ -842,13 +842,18 @@ Commands are listed with the release that ships them. A command that is not pres
 | `contrast` | Contrast of colour pairs; records MEASURED results for exact pairs | 4.0.0 (available) |
 | `measure-image` | Colour, area share and rhythm from a reference image, with uncertainty; a non-flat region is downgraded to INFERRED | 4.0.0 (available) |
 | `lint` | Static token, RTL, anti-slop, accessibility, motion and React Native / NativeWind rules; text, JSON or SARIF; baseline support; drift score | 4.0.0 (available) |
-| `gate` | Decides `VERIFIED_FOR_REVIEW`, `UNVERIFIED_DRAFT` or `BLOCKED` per surface from the ledger and run artifacts; `--reverify` re-runs deterministic producers | 4.0.0 (available) |
+| `gate` | Decides `VERIFIED_FOR_REVIEW`, `UNVERIFIED_DRAFT` or `BLOCKED` per surface from the ledger and run artifacts. `--reverify` re-runs deterministic producers and replays saved Android artifacts offline. | 4.0.0 (available) |
 | `report` | Writes `.provenia/report.md` with the proof table and check results | 4.0.0 (available) |
 | `render --target web` | Browser render audit at several widths and RTL checks | 4.0.0 (available) |
-| `render --target rn-web` | Browser render of a React Native web build, clone guard | 4.1 |
-| `extract-url` | Computed styles of a live or built reference | 4.1 |
-| `render --compare-ref` | Clone guard against a reference | 4.1 |
-| `render --target android` | Native device evidence through `adb` with settings restored | 4.1 |
+| `motion --from <report.json>` | Imports a Kinetia motion report (`interrupt_probe`, `analyze_recording`, `slop_check`) as lead, non-blocking `motion-*` checks; `--surface`, `--source <file>` (edits make it stale), `--scope` | 4.1 (available) |
+| `render --target rn-web` | Browser audit of a React Native web build. Native checks remain `NOT_TESTED`. | 4.1 (available) |
+| `extract-url` | Computed styles of a live or built reference | 4.1 (planned) |
+| `render --compare-ref` | Clone guard against a reference | 4.1 (planned) |
+| `render --target android` | Native evidence through `adb` with settings restored. Exercised on a physical API 37 phone and covered by synthetic adb tests. | 4.1 (available) |
+
+For Android, run `render --target android --root <project>` with the app already installed and the package and screen links configured in `.provenia/config.json`. Use `--serial <id>` when several devices are connected. The default envelope is `.provenia/native/<run-id>/render-android.json`.
+
+`lint --profile visual-only` runs the token, anti-slop and NativeWind rules that are not mapped in `assets/rules/family-map.json`, plus the `opt-*` rules and `mobile-continuous-corners`, while the default profile `full` runs every rule.
 
 ## Exit codes
 
@@ -856,7 +861,7 @@ Commands are listed with the release that ships them. A command that is not pres
 
 ## The gate line
 
-`gate` prints as its last line `PROVENIA GATE: <STATE> (pass <n>, fail <n>, skipped <n>, waived <n>)`, followed by ` surfaces: web=… android=… ios=…` when native surfaces are configured. Quote that line verbatim in the handoff.
+`gate` prints as its last line `PROVENIA GATE: <STATE> (pass <n>, fail <n>, skipped <n>, waived <n>)`, followed by ` surfaces: web=… android=… ios=…` when native surfaces are configured, and by ` motion=PASS|FAIL|NOT_TESTED` when `config.motion.required` is true (rule G21). Superseded runs (an older run of the same command, surface, target and `--scope`) are not counted and are listed in `gate.json` under `superseded`. Quote that line verbatim in the handoff.
 
 ---
 
@@ -868,8 +873,11 @@ Provenia works alone. When other tools are installed, use them as evidence produ
 
 ## Family
 
-- **Kinetia** (motion): detailed motion implementation and verification (interruption, springs, Reanimated, reduced-motion and RTL probes). Kinetia reads the shared numbers in SKILL.md `## C2. Motion`; do not change them without updating Kinetia.
-- **Lumeni** (UX audit): whole-journey usability and accessibility review of a running product. Provenia audits contrast, targets and focus for its own output; Lumeni reviews journeys. Both use the same JSON envelope keys.
+- **Kinetia** (motion): detailed motion implementation and verification (interruption, springs, Reanimated, reduced-motion and RTL probes). Kinetia reads the shared numbers in SKILL.md `## C2. Motion`; do not change them without updating Kinetia. The two tools exchange JSON files only (contract `motion-evidence/1`), never code:
+  - `provenia motion --from <kinetia-report.json>` imports `kinetia interrupt_probe`, `analyze_recording` or `slop_check` output. Each check becomes `motion-<id>` (underscores to hyphens) with its status unchanged, `certainty: lead`, never blocking, `reverifiable: false`. Kinetia's own `VERIFIED/PARTIAL/NOT_TESTED` words are never mapped to a delivery state.
+  - Pass the animated source files with `--source`; editing them makes the imported evidence stale.
+  - Gate rule G21 uses it only when `config.motion.required` is true: web needs `motion-reduced-motion` and `motion-interruption` PASS (plus `motion-direction` with RTL); Android needs `motion-still-runs` and `motion-capture-adequate` PASS from a recording. Missing or failing caps that surface at `UNVERIFIED_DRAFT`, never `BLOCKED`, and the gate line ends with `motion=PASS|FAIL|NOT_TESTED`. When not required, the report lists the checks for review only.
+- **Lumeni** (UX audit): whole-journey usability and accessibility review of a running product. Provenia audits contrast, targets and focus for its own output; Lumeni reviews journeys. Both use the same JSON envelope keys. `assets/rules/family-map.json` pairs each Provenia lint rule that checks the same condition as a Lumeni rule (read from Lumeni `docs/CONTRACTS.md` at `6961cd8`). `lint --profile visual-only` skips the mapped token, anti-slop and NativeWind rules so the two can run together without repeating those findings; without Lumeni, the default `full` profile still runs every rule.
 
 ## External evidence producers
 
@@ -900,7 +908,7 @@ Optional Claude Code and Cursor stop hooks that run `gate` are planned for 4.1. 
 
 Static rules run by `provenia.mjs lint`. Severity `error` with certainty `certain` blocks delivery in the tiers listed; a `lead` never blocks. A rule with a fact ID is certain only for the package versions that fact lists in `assets/data/nativewind-support.json`; otherwise it is reported as a lead. RTL-only rules apply when the product has an RTL locale.
 
-77 rules.
+83 rules.
 
 ## tokens
 
@@ -915,6 +923,10 @@ Static rules run by `provenia.mjs lint`. Severity `error` with certainty `certai
 | `token-unknown-var` | web, rn | warn / lead | A CSS variable or theme key that no token source defines. | Define the token or fix the name. |  |  |
 | `token-parity` | web, rn | error / certain | The same token name has different values in two token sources. | Make one source authoritative and derive the other. |  |  |
 | `token-nearest` | web, rn | info / lead | Information attached to colour findings: the nearest existing token by OKLab difference of 5 or less. | Replace the literal with that token if it fits. |  |  |
+| `opt-tabular-nums-missing` | web, rn | warn / lead | A price, a numeric table cell, or a live counter/timer whose text and font styling are both literal in the same file, without tabular-nums. | Set font-variant-numeric: tabular-nums, the tabular-nums class, or fontVariant: ['tabular-nums']. |  |  |
+| `opt-dark-elevation-flat` | web, rn | warn / lead | In a dark context, an elevated surface token (surface/bg plus elevated, raised, overlay, 1 or 2) whose WCAG relative luminance is not above its base. Other names stay silent. | Lift the elevated surface above the base surface in dark mode. |  |  |
+| `opt-concentric-radius-drift` | web, rn | warn / lead | A direct child whose border radius, the parent's border radius, and the parent's uniform padding are all literals in the same file, and the inner radius is at least the outer or the outer is not the inner plus that padding. | Set the inner radius to the outer radius minus the padding between them. |  |  |
+| `opt-heading-wrap-balance` | web | warn / lead | An h1 or h2 whose own literal styles in the same file do not set text-wrap: balance. Missing or dynamic styles stay silent. | Set text-wrap: balance, or the text-balance class, on the heading. |  |  |
 
 ## rtl
 
@@ -977,7 +989,7 @@ Static rules run by `provenia.mjs lint`. Severity `error` with certainty `certai
 |---|---|---|---|---|---|---|
 | `rtl-rn-physical` (RTL) | rn | warn / lead | Physical left/right style keys in StyleSheet or inline styles. Certainty follows the installed React Native swap behaviour: lead when swap is on or unknown, error when off. | Use marginStart, paddingEnd, start, end, borderStartWidth, borderStartStartRadius. | RN-01 |  |
 | `rtl-rn-text-align-physical` (RTL) | rn | warn / lead | textAlign: left or right on text that can be Arabic. | Omit textAlign so auto follows the text direction; confirm on a device. |  |  |
-| `rtl-rn-directional-icon` (RTL) | rn | warn / lead | Directional icon names (chevron, arrow) in a file with no RTL handling. | Mirror direction-bearing icons with scaleX: -1 when I18nManager.isRTL. |  |  |
+| `rtl-rn-directional-icon` (RTL) | rn | warn / lead | Directional icon (chevron, arrow) with no isRTL or scaleX mirror on the icon or a wrapper; rtl: variants do not count. | Mirror direction-bearing icons with scaleX: -1 when I18nManager.isRTL. |  |  |
 | `rtl-rn-force-in-prod` (RTL) | rn | warn / certain | I18nManager.forceRTL called outside a __DEV__ block. | Keep forceRTL for development only. | RN-01 |  |
 | `rtl-rn-supports-false` (RTL) | rn | error / certain | supportsRTL: false in expo-localization options, or android:supportsRtl="false", while the product has an RTL locale. | Enable RTL support. | EX-01 |  |
 | `rtl-rn-fontweight-custom-family` (RTL) | rn | warn / certain | fontWeight combined with a custom fontFamily on Arabic text. | Load one family name per weight and set the weight through fontFamily. |  |  |
@@ -988,7 +1000,8 @@ Static rules run by `provenia.mjs lint`. Severity `error` with certainty `certai
 | Rule | Platforms | Severity / certainty | Catches | Fix | Fact | Credit |
 |---|---|---|---|---|---|---|
 | `nw-physical-class` (RTL) | rn | warn / lead | Physical NativeWind classes (ml-, mr-, pl-, pr-, left-, right-, rounded-l-, rounded-r-, border-l-, border-r-). Certainty follows the React Native swap behaviour, as rtl-rn-physical. | Use ms-, me-, ps-, pe-, start-, end-, rounded-s-, rounded-e-, border-s-, border-e-. | NW-01 |  |
-| `nw-text-start-unsupported` | rn | error / certain | text-start or text-end on native, where NativeWind drops them; or text-left/text-right on Arabic-capable text. | Remove the alignment class, or position the container with self-start or items-start. | NW-04 |  |
+| `nw-text-start-unsupported` | rn | error / certain | text-start or text-end on native, where NativeWind drops them (NW-04). | Remove the alignment class, or position the container with self-start or items-start. | NW-04 |  |
+| `nw-text-align-physical` (RTL) | rn | warn / lead | text-left or text-right on Arabic-capable native text: valid on native, but it forces one side and ignores the text direction. | Omit the alignment class so textAlign auto follows the text; confirm on a device. | NW-04 |  |
 | `nw-rtl-variant-native` (RTL) | rn | warn / lead | rtl: or ltr: variant classes on native, which are unreliable. | Prefer logical classes; use a variant only for decoration with a device mirror check. | NW-05 |  |
 | `nw-start-end-inset-newarch` | rn | warn / lead | start-*/end-* inset classes when the New Architecture is off or unknown. | Enable the New Architecture or use a different positioning approach. | NW-02 |  |
 | `nw-border-inline-physical-v4` (RTL) | rn | warn / lead | border-s-*/border-e-* on NativeWind 4, where the shorthand maps to physical sides. | Check on a device in RTL, or set start/end border styles directly. | NW-03 |  |
@@ -1018,6 +1031,7 @@ Static rules run by `provenia.mjs lint`. Severity `error` with certainty `certai
 | `mobile-tell-uniform-padding` | rn | warn / lead | One spacing value is 70 % or more of all spacing literals (mobile tell M-07). | Use a spacing scale with distinct roles. |  |  |
 | `mobile-tell-uniform-press-scale` | rn | warn / lead | Identical press-scale feedback on every pressable (mobile tell M-08). | Match feedback to the control. |  |  |
 | `mobile-tell-entrance-everywhere` | rn | warn / lead | Entrance animations on every list (mobile tell M-09). | Animate only meaningful changes. |  |  |
+| `mobile-continuous-corners` | rn | warn / lead | A StyleSheet or inline style with a literal borderRadius of 16 or more and no borderCurve: 'continuous', unless that radius is half a literal width or height. NativeWind scale classes are ignored; only a literal rounded-[Npx] is checked. | Set borderCurve: 'continuous' on rounded rectangles that are not capsules or circles. |  |  |
 
 ---
 

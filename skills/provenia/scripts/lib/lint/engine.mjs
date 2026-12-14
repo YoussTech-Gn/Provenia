@@ -19,8 +19,9 @@ import * as motion from "./rules/motion.mjs";
 import * as rnRtl from "./rules/rn-rtl.mjs";
 import * as nativewind from "./rules/nativewind.mjs";
 import * as mobile from "./rules/mobile.mjs";
+import * as optical from "./rules/optical.mjs";
 
-const RUNNERS = [tokens, rtl, slop, a11y, motion, rnRtl, nativewind, mobile];
+const RUNNERS = [tokens, rtl, slop, a11y, motion, rnRtl, nativewind, mobile, optical];
 const LINT_EXT = new Set([".css", ".scss", ".less", ".html", ".htm", ".jsx", ".tsx", ".js", ".ts", ".vue", ".svelte", ".astro", ".json"]);
 const SKIP_DIR = new Set(["node_modules", ".git", "dist", "build", ".next", ".expo", "coverage", ".provenia", "Pods"]);
 const DRIFT_EXT = new Set([".tsx", ".ts", ".css"]);
@@ -34,6 +35,24 @@ export function loadRules() {
   if (ruleCache) return ruleCache;
   ruleCache = JSON.parse(readFileSync(join(SKILL_DIR, "assets/rules/rules.json"), "utf8")).rules;
   return ruleCache;
+}
+
+export function loadFamilyMap() {
+  const data = JSON.parse(readFileSync(join(SKILL_DIR, "assets/rules/family-map.json"), "utf8"));
+  return Array.isArray(data.entries) ? data.entries : [];
+}
+
+// null means every catalog rule. visual-only keeps unmapped token, slop and nativewind rules,
+// every opt-* rule, and mobile-continuous-corners.
+export function ruleIdsForProfile(profile, rules = loadRules()) {
+  if (!profile || profile === "full") return null;
+  if (profile !== "visual-only") throw new UsageError("--profile must be full or visual-only");
+  const mapped = new Set(loadFamilyMap().map((entry) => entry.provenia));
+  return rules.filter((rule) => {
+    if (rule.id.startsWith("opt-") || rule.id === "mobile-continuous-corners") return true;
+    if (!["tokens", "slop", "nativewind"].includes(rule.category)) return false;
+    return !mapped.has(rule.id);
+  }).map((rule) => rule.id);
 }
 
 export function verifiedStack(over = {}) {
@@ -69,7 +88,10 @@ export function lintSources(files, opts = {}) {
   const rtlOn = opts.rtl ?? false;
   const tier = opts.tier ?? "lite";
   const allow = new Set(opts.allow ?? DEFAULT_ALLOW);
-  const only = opts.rules ? new Set(opts.rules) : null;
+  const profileIds = opts.profile ? ruleIdsForProfile(opts.profile) : null;
+  const selected = opts.rules ? new Set(opts.rules) : null;
+  const allowed = profileIds ? new Set(profileIds) : null;
+  const only = allowed ? (selected ? new Set([...selected].filter((id) => allowed.has(id))) : allowed) : selected;
   const platforms = opts.platforms ?? ["web", "rn"];
   const defined = collectTokens(files.map((f) => ({ ...f, tokenSource: isTokenSource(f.path, opts.tokenGlobs) })), opts.tokens ?? []);
   const tokenNames = new Set(defined.flatMap((t) => [t.name, t.name.replace(/^--/, "")]));
@@ -204,9 +226,14 @@ function driftLines(files) {
   return files.filter((f) => DRIFT_EXT.has(extname(f.path))).reduce((n, f) => n + f.source.split("\n").length, 0);
 }
 
+// Proof-ledger id for a token name (proof.schema.json entries[].id: ^[a-z0-9][a-z0-9.-]*$).
+export function ledgerId(name) {
+  return String(name).toLowerCase().replace(/^--/, "").replace(/[^a-z0-9.-]+/g, "-").replace(/^[-.]+|-+$/g, "");
+}
+
 function buildInventory(tokens, models) {
   return {
-    tokens: tokens.map((t) => ({ name: t.name, value: t.value, file: t.file, kind: t.kind })),
+    tokens: tokens.map((t) => ({ name: t.name, value: t.value, file: t.file, kind: t.kind, ledgerId: ledgerId(t.name) })),
     classes: models.flatMap((m) => m.classes.map((c) => ({
       name: c.raw, base: c.base, variants: c.variants, physical: c.physical, logical: c.logical,
       arbitrary: c.arbitrary, palette: c.palette, file: m.filename, line: c.line,
@@ -414,6 +441,7 @@ export async function execute(argv, flags, positionals) {
   if (flags.format && !["text", "json", "sarif"].includes(flags.format)) throw new UsageError("--format must be text, json or sarif");
   if (flags.rtl && !["auto", "on", "off"].includes(flags.rtl)) throw new UsageError("--rtl must be auto, on or off");
   if (flags.platform && !["auto", "web", "rn"].includes(flags.platform)) throw new UsageError("--platform must be auto, web or rn");
+  if (flags.profile && !["full", "visual-only"].includes(flags.profile)) throw new UsageError("--profile must be full or visual-only");
   const cwd = process.cwd();
   const absTargets = positionals.length ? positionals.map((p) => resolve(cwd, p)) : [cwd];
   const soleDir = absTargets.length === 1 && existsSync(absTargets[0]) && statSync(absTargets[0]).isDirectory();
@@ -439,6 +467,7 @@ export async function execute(argv, flags, positionals) {
     allow: config.lint?.allowLiterals ?? DEFAULT_ALLOW,
     platforms,
     rules: flags.rules ? flags.rules.split(",").map((s) => s.trim()).filter(Boolean) : null,
+    profile: flags.profile ?? "full",
     tokenGlobs,
     drift: config.lint?.drift,
   });
@@ -479,6 +508,11 @@ export async function execute(argv, flags, positionals) {
     blocking: findings.filter((f) => f.blocking).length,
   };
   env.inventory = result.inventory;
+  // Lite-tier G6 covers only tokens defined in the changed files; emitted only with --changed/--since.
+  if (flags.changed || flags.since) {
+    const changedFiles = new Set(files.map((f) => f.path));
+    env.inventory = { ...env.inventory, changed: [...new Set(result.inventory.tokens.filter((t) => changedFiles.has(t.file)).map((t) => t.ledgerId))] };
+  }
   env.findings = findings;
   addCheck(env, {
     id: "lint",

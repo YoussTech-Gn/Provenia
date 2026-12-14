@@ -262,16 +262,19 @@ function readTag(source, i, loc, jsx) {
     j = skipWs(source, j);
     let value = "";
     let kind = "boolean";
+    let valueIndex = null;
     if (source[j] === "=") {
       j = skipWs(source, j + 1);
       if (source[j] === "'" || source[j] === '"') {
         const s = readString(source, j);
+        valueIndex = j + 1;
         value = s.value;
         kind = "string";
         j = s.end;
       } else if (jsx && source[j] === "{") {
         const expr = readBraces(source, j);
         value = source.slice(j + 1, expr.end - 1);
+        valueIndex = j + 1;
         kind = "expr";
         j = expr.end;
       } else {
@@ -281,7 +284,7 @@ function readTag(source, i, loc, jsx) {
         j += value.length;
       }
     }
-    attrs.push({ name: name[0], value, kind, line: loc(nameAt).line, column: loc(nameAt).column, index: nameAt });
+    attrs.push({ name: name[0], value, kind, line: loc(nameAt).line, column: loc(nameAt).column, index: nameAt, valueIndex });
   }
   return { tag, attrs, selfClosing, end: j, index: i };
 }
@@ -333,6 +336,7 @@ function finishElement(parsed, parent, loc) {
     waiver,
     isolated,
     selfClosing: parsed.selfClosing,
+    parentIndex: parent.index ?? null,
     text: "",
     childTags: [],
     classes: [],
@@ -362,7 +366,9 @@ function absorbElement(el, model, loc) {
     const trimmed = style.value.trim();
     if (trimmed.startsWith("{")) {
       try {
-        const obj = parseObject(trimmed, 0, loc);
+        // Offsets inside `trimmed` are relative to the attribute value: shift them to file positions.
+        const base = (style.valueIndex ?? 0) + (style.value.length - style.value.trimStart().length);
+        const obj = parseObject(trimmed, 0, style.valueIndex == null ? loc : shiftLoc(loc, base));
         const properties = flattenProps(obj.props);
         model.styleObjects.push({ origin: "inline", line: style.line, column: style.column, group: el.index, properties });
       } catch { /* dynamic style */ }
@@ -698,6 +704,8 @@ function flattenProps(props, acc = []) {
   for (const p of props) {
     if (p.kind === "object" && p.props) flattenProps(p.props, acc);
     else if (p.kind === "array" && p.items) {
+      // Keep the array (fontVariant: ['tabular-nums']) and still flatten object items.
+      acc.push(p);
       for (const item of p.items) if (item.props) flattenProps(item.props, acc);
     } else acc.push(p);
   }

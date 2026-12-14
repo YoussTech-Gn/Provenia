@@ -1,0 +1,3 @@
+#!/bin/sh
+# SYNTHETIC adb shim. This never calls an Android device.
+exec "$PROVENIA_TEST_NODE" "$PROVENIA_TEST_ADB" "$@"

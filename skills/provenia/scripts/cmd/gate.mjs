@@ -3,15 +3,16 @@
 // line, `PROVENIA GATE: <STATE> (pass n, fail n, skipped n, waived n)[ surfaces: ...]`.
 // Exit 0 / 10 / 11 for the three states, 2 usage, 4 internal error.
 import { writeFileSync, mkdtempSync, readFileSync, existsSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { parseArgs, UsageError } from "../lib/args.mjs";
-import { loadProject } from "../lib/project.mjs";
+import { loadProject, counted } from "../lib/project.mjs";
 import { evaluate } from "../lib/gate.mjs";
 import { GATE_EXIT, VERSION, SCHEMA_VERSION } from "../lib/envelope.mjs";
 import { sha256, stableStringify } from "../lib/hash.mjs";
+import { addNativeChecks } from "../lib/render/native-evidence.mjs";
 
 const router = fileURLToPath(new URL("../provenia.mjs", import.meta.url));
 
@@ -20,12 +21,22 @@ export function gateLine(result) {
   let line = `PROVENIA GATE: ${result.state} (pass ${c.pass}, fail ${c.fail}, skipped ${c.skipped}, waived ${c.waived})`;
   const names = Object.keys(result.surfaces);
   if (names.some((n) => n === "android" || n === "ios")) line += " surfaces: " + names.map((n) => `${n}=${result.surfaces[n].state}`).join(" ");
+  if (result.motion) line += ` motion=${result.motion}`; // only when config.motion.required (G21)
   return line;
 }
 
 // Re-run a deterministic producer from its recorded argv and compare measurements and checks.
 export function makeReverifier(project) {
   return (entry) => {
+    if (entry.env.tool === "provenia render" && ["android", "ios"].includes(entry.env.surface)) {
+      if (entry.env.surface !== "android" || entry.env.controller !== "adb" || !Array.isArray(entry.env.deviceCommands)) {
+        return { status: "unavailable", reason: "no offline native artifacts in this envelope" };
+      }
+      const again = { ...entry.env, checks: [] };
+      addNativeChecks(again, dirname(join(project.dir, entry.rel)), project.config);
+      const same = stableStringify(again.checks) === stableStringify(entry.env.checks) && !entry.env.measurements.length;
+      return { status: same ? "same" : "different" };
+    }
     const [cmd, ...rest] = entry.env.run?.argv ?? [];
     if (!existsSync(join(fileURLToPath(new URL("..", import.meta.url)), "cmd", `${cmd}.mjs`))) return { status: "unavailable", reason: `${cmd} not in this build` };
     const out = join(mkdtempSync(join(tmpdir(), "provenia-reverify-")), "out.json");
@@ -44,7 +55,7 @@ export function runGate(root, { reverify = false, strict = false, now = new Date
   const result = evaluate(project, { strict, reverify: reverify ? makeReverifier(project) : null });
   const counts = { pass: 0, fail: 0, skipped: 0, waived: 0 };
   // counts are recomputed here from fresh envelopes so they match what the gate used
-  const results = project.envelopes.filter((e) => e.fresh).flatMap((e) => e.env.checks);
+  const results = project.envelopes.filter(counted).flatMap((e) => e.env.checks);
   for (const c of results) {
     if (c.status === "PASS" || c.status === "NOT_APPLICABLE") counts.pass++;
     else if (c.status === "SKIPPED") counts.skipped++;
@@ -57,7 +68,9 @@ export function runGate(root, { reverify = false, strict = false, now = new Date
     schema_version: SCHEMA_VERSION, tool: "provenia gate", version: VERSION,
     generatedAt: now.toISOString().replace(/\.\d{3}Z$/, "Z"),
     state: result.state, rules: result.rules, counts, fixes: result.fixes, surfaces: result.surfaces,
+    ...(result.motion ? { motion: result.motion } : {}),
     warnings: result.warnings, findings: result.findings,
+    superseded: project.envelopes.filter((e) => e.superseded).map((e) => ({ rel: e.rel, by: e.supersededBy })),
   };
   out.line = gateLine(out);
   out.stateHash = sha256(stableStringify({ rules: out.rules, inputs: project.envelopes.map((e) => [e.rel, e.fresh]) }));

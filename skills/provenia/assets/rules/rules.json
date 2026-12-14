@@ -177,6 +177,73 @@
       "status": "implemented"
     },
     {
+      "id": "opt-tabular-nums-missing",
+      "category": "tokens",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "A price, a numeric table cell, or a live counter/timer whose text and font styling are both literal in the same file, without tabular-nums.",
+      "fix": "Set font-variant-numeric: tabular-nums, the tabular-nums class, or fontVariant: ['tabular-nums'].",
+      "credit": null,
+      "status": "implemented"
+    },
+    {
+      "id": "opt-dark-elevation-flat",
+      "category": "tokens",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "In a dark context, an elevated surface token (surface/bg plus elevated, raised, overlay, 1 or 2) whose WCAG relative luminance is not above its base. Other names stay silent.",
+      "fix": "Lift the elevated surface above the base surface in dark mode.",
+      "credit": null,
+      "status": "implemented"
+    },
+    {
+      "id": "opt-concentric-radius-drift",
+      "category": "tokens",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "A direct child whose border radius, the parent's border radius, and the parent's uniform padding are all literals in the same file, and the inner radius is at least the outer or the outer is not the inner plus that padding.",
+      "fix": "Set the inner radius to the outer radius minus the padding between them.",
+      "credit": null,
+      "status": "implemented"
+    },
+    {
+      "id": "opt-heading-wrap-balance",
+      "category": "tokens",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "An h1 or h2 whose own literal styles in the same file do not set text-wrap: balance. Missing or dynamic styles stay silent.",
+      "fix": "Set text-wrap: balance, or the text-balance class, on the heading.",
+      "credit": null,
+      "status": "implemented"
+    },
+    {
       "id": "rtl-physical-margin-padding",
       "category": "rtl",
       "severity": "error",
@@ -848,7 +915,7 @@
       "rtlOnly": true,
       "blockingInTiers": [],
       "needsFact": null,
-      "summary": "Directional icon names (chevron, arrow) in a file with no RTL handling.",
+      "summary": "Directional icon (chevron, arrow) with no isRTL or scaleX mirror on the icon or a wrapper; rtl: variants do not count.",
       "fix": "Mirror direction-bearing icons with scaleX: -1 when I18nManager.isRTL.",
       "credit": null,
       "status": "implemented"
@@ -950,8 +1017,24 @@
         "full"
       ],
       "needsFact": "NW-04",
-      "summary": "text-start or text-end on native, where NativeWind drops them; or text-left/text-right on Arabic-capable text.",
+      "summary": "text-start or text-end on native, where NativeWind drops them (NW-04).",
       "fix": "Remove the alignment class, or position the container with self-start or items-start.",
+      "credit": null,
+      "status": "implemented"
+    },
+    {
+      "id": "nw-text-align-physical",
+      "category": "nativewind",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [],
+      "needsFact": "NW-04",
+      "summary": "text-left or text-right on Arabic-capable native text: valid on native, but it forces one side and ignores the text direction.",
+      "fix": "Omit the alignment class so textAlign auto follows the text; confirm on a device.",
       "credit": null,
       "status": "implemented"
     },
@@ -1339,6 +1422,22 @@
       "needsFact": null,
       "summary": "Entrance animations on every list (mobile tell M-09).",
       "fix": "Animate only meaningful changes.",
+      "credit": null,
+      "status": "implemented"
+    },
+    {
+      "id": "mobile-continuous-corners",
+      "category": "mobile",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "A StyleSheet or inline style with a literal borderRadius of 16 or more and no borderCurve: 'continuous', unless that radius is half a literal width or height. NativeWind scale classes are ignored; only a literal rounded-[Npx] is checked.",
+      "fix": "Set borderCurve: 'continuous' on rounded rectangles that are not capsules or circles.",
       "credit": null,
       "status": "implemented"
     }

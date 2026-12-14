@@ -13,6 +13,7 @@ export async function main(argv) {
     rules: { type: "string" },
     rtl: { type: "string" },
     platform: { type: "string" },
+    profile: { type: "string" },
     root: { type: "string" },
   });
   return execute(argv, flags, positionals);

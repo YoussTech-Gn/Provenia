@@ -2,7 +2,13 @@
 import { hasArabic } from "../util.mjs";
 import { rnPhysical } from "../values.mjs";
 
-const ICONS = ["chevron-right", "chevron-left", "arrow-left", "arrow-right", "arrow-back", "arrow-forward", "ChevronRight", "ChevronLeft", "ArrowLeft", "ArrowRight"];
+const ICONS = ["chevron-right", "chevron-left", "chevron-forward", "chevron-back", "arrow-left", "arrow-right", "arrow-back", "arrow-forward",
+  "ChevronRight", "ChevronLeft", "ChevronForward", "ChevronBack", "ArrowLeft", "ArrowRight"];
+const ICON_TAGS = new Set(ICONS.filter((n) => /^[A-Z]/.test(n)));
+const ICON_NAMES = new Set(ICONS.filter((n) => /^[a-z]/.test(n)));
+const NAME_ATTRS = new Set(["name", "icon", "iconName"]);
+// Mirror evidence on the icon or an ancestor. `rtl:` variants never count (NW-05: unreliable on native).
+const MIRROR = /scaleX\s*:\s*(-\s*1|[A-Za-z_$][\w$.]*\s*\?)|\bisRTL\b|I18nManager\s*\.\s*isRTL|(?:^|\s)-?scale-x-(?:\[-1\]|\[?-1)/;
 
 export function run(model, ctx) {
   const findings = [];
@@ -21,16 +27,22 @@ export function run(model, ctx) {
       }
     }
   }
-  const mirrorProof = /isRTL|I18nManager|rtl:|scaleX:\s*-1|scaleX:\s*-\s*1/.test(model.source);
-  if (!mirrorProof) {
-    for (const name of ICONS) {
-      const re = new RegExp(`(?:<|["'\`])${name}(?:[\\s/>"'\`]|$)`);
-      if (re.test(model.source)) {
-        const line = lineOf(model.source, name);
-        findings.push({ ruleId: "rtl-rn-directional-icon", line, column: 1, message: `${name} is not mirrored with isRTL or scaleX`, snippet: name });
-        break;
+  const byIndex = new Map(model.elements.map((el) => [el.index, el]));
+  const mirrored = (el) => {
+    for (let cur = el, guard = 0; cur && guard < 64; cur = byIndex.get(cur.parentIndex), guard++) {
+      for (const a of cur.attrs) {
+        const value = a.name === "className" || a.name === "class" ? String(a.value).split(/\s+/).filter((c) => !/^(rtl|ltr):/.test(c)).join(" ") : String(a.value);
+        if (MIRROR.test(value)) return true;
       }
+      if ((cur.boundStyle ?? []).some((p) => p.key === "scaleX" || /scaleX/.test(String(p.raw ?? p.value ?? "")))) return true;
     }
+    return false;
+  };
+  for (const el of model.elements) {
+    const named = el.attrs.find((a) => NAME_ATTRS.has(a.name) && a.kind === "string" && ICON_NAMES.has(a.value));
+    const name = ICON_TAGS.has(el.tag) ? el.tag : named?.value;
+    if (!name || mirrored(el)) continue;
+    findings.push({ ruleId: "rtl-rn-directional-icon", line: el.line, column: el.column, message: `${name} is not mirrored with isRTL or scaleX on the icon or a wrapper`, snippet: name });
   }
   const force = /I18nManager\s*\.\s*forceRTL\s*\(/.exec(model.source);
   if (force) {
