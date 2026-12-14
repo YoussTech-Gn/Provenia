@@ -204,9 +204,14 @@ function driftLines(files) {
   return files.filter((f) => DRIFT_EXT.has(extname(f.path))).reduce((n, f) => n + f.source.split("\n").length, 0);
 }
 
+// Proof-ledger id for a token name (proof.schema.json entries[].id: ^[a-z0-9][a-z0-9.-]*$).
+export function ledgerId(name) {
+  return String(name).toLowerCase().replace(/^--/, "").replace(/[^a-z0-9.-]+/g, "-").replace(/^[-.]+|-+$/g, "");
+}
+
 function buildInventory(tokens, models) {
   return {
-    tokens: tokens.map((t) => ({ name: t.name, value: t.value, file: t.file, kind: t.kind })),
+    tokens: tokens.map((t) => ({ name: t.name, value: t.value, file: t.file, kind: t.kind, ledgerId: ledgerId(t.name) })),
     classes: models.flatMap((m) => m.classes.map((c) => ({
       name: c.raw, base: c.base, variants: c.variants, physical: c.physical, logical: c.logical,
       arbitrary: c.arbitrary, palette: c.palette, file: m.filename, line: c.line,
@@ -479,6 +484,11 @@ export async function execute(argv, flags, positionals) {
     blocking: findings.filter((f) => f.blocking).length,
   };
   env.inventory = result.inventory;
+  // Lite-tier G6 covers only tokens defined in the changed files; emitted only with --changed/--since.
+  if (flags.changed || flags.since) {
+    const changedFiles = new Set(files.map((f) => f.path));
+    env.inventory = { ...env.inventory, changed: [...new Set(result.inventory.tokens.filter((t) => changedFiles.has(t.file)).map((t) => t.ledgerId))] };
+  }
   env.findings = findings;
   addCheck(env, {
     id: "lint",

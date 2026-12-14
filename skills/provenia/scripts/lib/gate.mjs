@@ -3,6 +3,7 @@
 import { DELIVERY, NATIVE_SURFACES } from "./envelope.mjs";
 import { requiredChecks, getAdapter } from "./adapters/index.mjs";
 import { counted } from "./project.mjs";
+import { ledgerId } from "./lint/engine.mjs";
 
 export const ALLOWED_PRODUCERS = ["provenia measure-image", "provenia extract-url", "provenia render", "provenia contrast"];
 export const DETERMINISTIC = ["provenia measure-image", "provenia contrast", "provenia lint"];
@@ -174,9 +175,12 @@ export function evaluate(project, { strict = false, reverify = null } = {}) {
     const inv = lint?.env.inventory;
     if (!inv) rules.push({ id: "G6", outcome: "not-applicable", findings: ["no lint token inventory; covered by G7"] });
     else {
-      const tokens = tier === "full" ? inv.tokens ?? [] : inv.changed ?? inv.tokens ?? [];
-      const missing = tokens.filter((t) => !byId.has(t));
-      if (missing.length) { findings.push({ rule: "G6", id: "ledger-coverage", message: `no ledger entry for ${missing.join(", ")}` }); capAll("UNVERIFIED_DRAFT", "G6", `ledger-coverage: ${missing.length} token(s)`); fixes.push(`ledger-coverage: add proof.json entries for ${missing.join(", ")}`); }
+      // Tokens are strings (older/synthetic) or lint objects {name, file, ledgerId}.
+      const asToken = (t) => typeof t === "string" ? { id: t, label: t } : { id: t.ledgerId ?? ledgerId(t.name), label: `${t.name}${t.file ? ` (${t.file})` : ""}` };
+      const tokens = (tier === "full" ? inv.tokens ?? [] : inv.changed ?? inv.tokens ?? []).map(asToken);
+      const missing = tokens.filter((t) => !byId.has(t.id));
+      const describe = (t) => t.id === t.label ? `"${t.id}"` : `"${t.id}" for token ${t.label}`;
+      if (missing.length) { findings.push({ rule: "G6", id: "ledger-coverage", message: `no ledger entry for ${missing.map((t) => t.id).join(", ")}` }); capAll("UNVERIFIED_DRAFT", "G6", `ledger-coverage: ${missing.length} token(s)`); fixes.push(...missing.map((t) => `ledger-coverage: add an entry with id ${describe(t)} to proof.json`)); }
       else rules.push({ id: "G6", outcome: "pass" });
     }
   } else rules.push({ id: "G6", outcome: "not-applicable" });

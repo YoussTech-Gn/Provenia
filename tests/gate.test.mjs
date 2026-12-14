@@ -201,3 +201,21 @@ test("P0-2: gate accepts the envelope the real contrast command writes", () => {
   assert.doesNotMatch(after.stdout, /run or record contrast/);
   makeProjects(dir);
 });
+
+// P0-3: G6 with the object inventory the real lint command emits.
+test("P0-3: G6 reads object tokens by ledger id and names both ids in the fix", () => {
+  makeProjects(dir);
+  const objects = [{ name: "--color-accent", value: "#1F6F5C", file: "src/tokens.css", kind: "css-var", ledgerId: "color-accent" }, { name: "--space-md", value: "16px", file: "src/tokens.css", kind: "css-var", ledgerId: "space-md" }];
+  edit("verified", ".provenia/runs/l1/lint.json", (e) => { e.inventory = { tokens: objects }; return e; });
+  edit("verified", ".provenia/proof.json", (p) => { p.entries.push({ ...p.entries[1], id: "color-accent", usedBy: [] }); return p; });
+  const r = gate("verified");
+  assert.equal(r.status, 10);
+  assert.match(r.stdout, /add an entry with id "space-md" for token --space-md \(src\/tokens\.css\)/);
+  assert.doesNotMatch(r.stdout, /object Object/);
+  edit("verified", ".provenia/proof.json", (p) => { p.entries.push({ ...p.entries[1], id: "space-md", usedBy: [] }); return p; });
+  assert.equal(gate("verified").status, 0);
+  // Tokens without ledgerId (older lint output) are mapped the same way.
+  edit("verified", ".provenia/runs/l1/lint.json", (e) => { e.inventory.tokens.forEach((t) => delete t.ledgerId); return e; });
+  assert.equal(gate("verified").status, 0);
+  makeProjects(dir);
+});
