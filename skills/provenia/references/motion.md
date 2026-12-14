@@ -1,8 +1,8 @@
 # Motion (C2, full text)
 
-The shared numbers (curves, duration bands, sibling offsets) also appear in SKILL.md under `## C2. Motion`, where Kinetia reads them. If the two ever differ, SKILL.md wins and this file is corrected.
+The shared numbers (curves, duration bands, sibling offsets) also appear in SKILL.md under `## C2. Motion`, where Kinetia reads them; that is the only heading with that name, so this file uses a different one. If the two ever differ, SKILL.md wins and this file is corrected.
 
-## C2. Motion
+## Motion rules (full text of C2)
 
 - Give every animation a purpose: feedback, continuity, spatial explanation, state change, or an appropriate rare moment of delight. Remove purposeless motion.
 - Match perceived weight, distance, and timing. Preserve continuity where feasible. Never use `scale(0)` as a default entrance; choose an origin consistent with the interaction, or no movement.

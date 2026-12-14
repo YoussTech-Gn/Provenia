@@ -79,6 +79,8 @@ for (const [where, v] of [["CHANGELOG top release", clTop], ["CITATION.cff", cff
 if (read(join(refs, "rule-catalog.md")) !== renderRules()) fail(7, "references/rule-catalog.md differs from gen_rule_docs.mjs output");
 // 8 portable build
 if (!existsSync(portablePath) || read(portablePath) !== renderPortable()) fail(8, "portable/PROVENIA.md differs from build_portable.mjs output");
+// 8b exactly one "## C2. Motion" heading in the portable build (Kinetia parses the first one it finds)
+if (existsSync(portablePath)) { const n = (read(portablePath).match(/^## C2\. Motion\b/gm) ?? []).length; if (n !== 1) fail(8, `portable/PROVENIA.md has ${n} "## C2. Motion" headings; expected exactly 1`); }
 // 9 credits = sources.json
 const sources = JSON.parse(read(join(root, "docs/sources.json"))).sources;
 const credits = read(join(root, "CREDITS.md"));
