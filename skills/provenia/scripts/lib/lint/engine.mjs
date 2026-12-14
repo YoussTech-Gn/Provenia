@@ -37,6 +37,24 @@ export function loadRules() {
   return ruleCache;
 }
 
+export function loadFamilyMap() {
+  const data = JSON.parse(readFileSync(join(SKILL_DIR, "assets/rules/family-map.json"), "utf8"));
+  return Array.isArray(data.entries) ? data.entries : [];
+}
+
+// null means every catalog rule. visual-only keeps unmapped token, slop and nativewind rules,
+// every opt-* rule, and mobile-continuous-corners.
+export function ruleIdsForProfile(profile, rules = loadRules()) {
+  if (!profile || profile === "full") return null;
+  if (profile !== "visual-only") throw new UsageError("--profile must be full or visual-only");
+  const mapped = new Set(loadFamilyMap().map((entry) => entry.provenia));
+  return rules.filter((rule) => {
+    if (rule.id.startsWith("opt-") || rule.id === "mobile-continuous-corners") return true;
+    if (!["tokens", "slop", "nativewind"].includes(rule.category)) return false;
+    return !mapped.has(rule.id);
+  }).map((rule) => rule.id);
+}
+
 export function verifiedStack(over = {}) {
   const nw = over.nativewind ?? "4.2.7";
   const rn = over.rn ?? "0.89.0";
@@ -70,7 +88,10 @@ export function lintSources(files, opts = {}) {
   const rtlOn = opts.rtl ?? false;
   const tier = opts.tier ?? "lite";
   const allow = new Set(opts.allow ?? DEFAULT_ALLOW);
-  const only = opts.rules ? new Set(opts.rules) : null;
+  const profileIds = opts.profile ? ruleIdsForProfile(opts.profile) : null;
+  const selected = opts.rules ? new Set(opts.rules) : null;
+  const allowed = profileIds ? new Set(profileIds) : null;
+  const only = allowed ? (selected ? new Set([...selected].filter((id) => allowed.has(id))) : allowed) : selected;
   const platforms = opts.platforms ?? ["web", "rn"];
   const defined = collectTokens(files.map((f) => ({ ...f, tokenSource: isTokenSource(f.path, opts.tokenGlobs) })), opts.tokens ?? []);
   const tokenNames = new Set(defined.flatMap((t) => [t.name, t.name.replace(/^--/, "")]));
@@ -420,6 +441,7 @@ export async function execute(argv, flags, positionals) {
   if (flags.format && !["text", "json", "sarif"].includes(flags.format)) throw new UsageError("--format must be text, json or sarif");
   if (flags.rtl && !["auto", "on", "off"].includes(flags.rtl)) throw new UsageError("--rtl must be auto, on or off");
   if (flags.platform && !["auto", "web", "rn"].includes(flags.platform)) throw new UsageError("--platform must be auto, web or rn");
+  if (flags.profile && !["full", "visual-only"].includes(flags.profile)) throw new UsageError("--profile must be full or visual-only");
   const cwd = process.cwd();
   const absTargets = positionals.length ? positionals.map((p) => resolve(cwd, p)) : [cwd];
   const soleDir = absTargets.length === 1 && existsSync(absTargets[0]) && statSync(absTargets[0]).isDirectory();
@@ -445,6 +467,7 @@ export async function execute(argv, flags, positionals) {
     allow: config.lint?.allowLiterals ?? DEFAULT_ALLOW,
     platforms,
     rules: flags.rules ? flags.rules.split(",").map((s) => s.trim()).filter(Boolean) : null,
+    profile: flags.profile ?? "full",
     tokenGlobs,
     drift: config.lint?.drift,
   });

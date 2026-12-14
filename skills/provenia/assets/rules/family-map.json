@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0",
+  "lumeni": {
+    "repository": "YoussTech-Gn/lumeni",
+    "commit": "6961cd8",
+    "contract": "docs/CONTRACTS.md"
+  },
+  "note": "Provenia lint rules that check the same condition as a Lumeni rule, compared from Lumeni docs/CONTRACTS.md and the rule modules at 6961cd8. lint --profile visual-only skips mapped rules in the tokens, slop and nativewind categories. Unmapped rules still run. A project that does not install Lumeni keeps the default full profile, which runs every rule.",
+  "entries": [
+    {
+      "provenia": "a11y-viewport-zoom-blocked",
+      "lumeni": "web:viewport-zoom-blocked",
+      "relation": "same",
+      "note": "Both flag a viewport meta that sets maximum-scale=1 or user-scalable=no."
+    },
+    {
+      "provenia": "a11y-icon-button-name",
+      "lumeni": "web:icon-only-name",
+      "relation": "overlap",
+      "note": "Both flag a control with no accessible name. Provenia checks button and Pressable; Lumeni checks button and anchor with no visible text."
+    },
+    {
+      "provenia": "mobile-touchable-legacy",
+      "lumeni": "rn:touchable-opacity",
+      "relation": "overlap",
+      "note": "Provenia flags every Touchable* element. Lumeni flags a TouchableOpacity import."
+    },
+    {
+      "provenia": "mobile-font-scaling-disabled",
+      "lumeni": "rn:font-scaling-disabled",
+      "relation": "same",
+      "note": "Both flag allowFontScaling={false} and maxFontSizeMultiplier below 1.3. Provenia also flags Text.defaultProps.allowFontScaling = false."
+    },
+    {
+      "provenia": "mobile-alert-routine",
+      "lumeni": "rn:alert-success",
+      "relation": "overlap",
+      "note": "Provenia flags every Alert.alert. Lumeni flags an alert whose text announces success."
+    },
+    {
+      "provenia": "mobile-keyboard-unmanaged",
+      "lumeni": "rn:keyboard-avoiding-behavior",
+      "relation": "overlap",
+      "note": "Both are keyboard checks. Provenia flags a TextInput with no keyboard handling in the file. Lumeni flags a KeyboardAvoidingView that has no behavior prop."
+    },
+    {
+      "provenia": "mobile-keyboard-unmanaged",
+      "lumeni": "rn:textinput-no-keyboard-handling",
+      "relation": "overlap",
+      "note": "Both flag a TextInput with no keyboard handling. Lumeni also looks at ancestor app layouts. Provenia also accepts automaticallyAdjustKeyboardInsets and keyboardShouldPersistTaps."
+    },
+    {
+      "provenia": "rtl-tailwind-physical",
+      "lumeni": "web:tailwind-physical",
+      "relation": "overlap",
+      "note": "Both flag physical Tailwind utilities (ml/mr, pl/pr, left/right, text-left/right, rounded-l/r, border-l/r). Provenia also flags float-left and float-right, and only when RTL is on."
+    },
+    {
+      "provenia": "rtl-latin-punct",
+      "lumeni": "copy:ar-latin-punct",
+      "relation": "overlap",
+      "note": "Both flag a Latin comma, semicolon or question mark next to Arabic. Provenia scans UI text nodes. Lumeni scans locale message files and requires letters on both sides of a comma or semicolon."
+    },
+    {
+      "provenia": "rtl-mixed-digits",
+      "lumeni": "copy:ar-mixed-digits",
+      "relation": "overlap",
+      "note": "Both flag mixed digit systems. Provenia flags ASCII digits with either Arabic-Indic or Eastern Arabic-Indic in one text node. Lumeni flags ASCII with Arabic-Indic, or Arabic-Indic with Eastern Arabic-Indic, and does not flag ASCII with Eastern Arabic-Indic alone."
+    },
+    {
+      "provenia": "rtl-rn-directional-icon",
+      "lumeni": "rn:directional-icon",
+      "relation": "overlap",
+      "note": "Both flag a directional chevron or arrow with no RTL mirror. Provenia checks the icon and its wrappers and ignores an rtl: variant. Lumeni looks for an Icon component and for scaleX or I18nManager.isRTL anywhere in the file."
+    },
+    {
+      "provenia": "rtl-rn-physical",
+      "lumeni": "rn:physical-style",
+      "relation": "overlap",
+      "note": "Both flag physical left/right margin, padding, border and position keys in a React Native style. Lumeni's rule also includes textAlign, which Provenia reports separately."
+    },
+    {
+      "provenia": "rtl-rn-text-align-physical",
+      "lumeni": "rn:physical-style",
+      "relation": "overlap",
+      "note": "Provenia flags textAlign left or right on Arabic-capable text. That is the textAlign half of Lumeni's physical-style rule."
+    },
+    {
+      "provenia": "rtl-physical-margin-padding",
+      "lumeni": "web:physical-css",
+      "relation": "overlap",
+      "note": "Both flag margin-left/right and padding-left/right in CSS when the project is RTL."
+    },
+    {
+      "provenia": "rtl-physical-border",
+      "lumeni": "web:physical-css",
+      "relation": "overlap",
+      "note": "Both flag a physical border-left or border-right in CSS when the project is RTL."
+    },
+    {
+      "provenia": "rtl-physical-inset",
+      "lumeni": "web:physical-css",
+      "relation": "overlap",
+      "note": "Both flag the left or right CSS property when the project is RTL."
+    },
+    {
+      "provenia": "rtl-text-align-physical",
+      "lumeni": "web:physical-css",
+      "relation": "overlap",
+      "note": "Both flag text-align: left or right in CSS when the project is RTL."
+    },
+    {
+      "provenia": "token-hardcoded-color",
+      "lumeni": "style:hardcoded-color",
+      "relation": "overlap",
+      "note": "Both flag a colour literal outside token files. Lumeni skips React Native and Expo stacks and only colour or background properties. Provenia flags colour literals on web and React Native."
+    },
+    {
+      "provenia": "token-hardcoded-color",
+      "lumeni": "rn:hardcoded-color",
+      "relation": "overlap",
+      "note": "Both flag a hardcoded native colour. Lumeni only flags white and black (#fff, #ffffff, #000, #000000, white). Provenia flags any colour literal outside the token sources."
+    },
+    {
+      "provenia": "motion-reduced-missing",
+      "lumeni": "web:reduced-motion",
+      "relation": "overlap",
+      "note": "Both flag motion with no reduced-motion handling. Lumeni looks at CSS animation and transition. Provenia also counts React Native animation calls."
+    },
+    {
+      "provenia": "rtl-arabic-letter-spacing",
+      "lumeni": "web:arabic-letterspacing",
+      "relation": "overlap",
+      "note": "Both flag letter-spacing on Arabic. Lumeni uses a tracking- class or a [lang=ar] rule when Arabic is a project locale. Provenia flags letter-spacing when the file contains Arabic characters."
+    },
+    {
+      "provenia": "mobile-pressable-no-name",
+      "lumeni": "rn:icon-only-label",
+      "relation": "overlap",
+      "note": "Both flag a pressable with no accessible name and no text. Lumeni includes Touchable* and a title attribute. Provenia checks Pressable and Button that contain an icon."
+    },
+    {
+      "provenia": "mobile-touch-target-static",
+      "lumeni": "rn:touch-target-hitslop",
+      "relation": "overlap",
+      "note": "Both flag a small pressable with no hitSlop. Lumeni reads an inline width or height under 44. Provenia also reads size classes and uses 44 pt and 48 dp."
+    },
+    {
+      "provenia": "rtl-rn-force-in-prod",
+      "lumeni": "rn:force-rtl-no-reload",
+      "relation": "overlap",
+      "note": "Both look at I18nManager.forceRTL. Provenia flags a call outside __DEV__. Lumeni flags forceRTL or allowRTL with no reload or restart in the file."
+    },
+    {
+      "provenia": "mobile-safearea-magic-padding",
+      "lumeni": "rn:hardcoded-safe-area",
+      "relation": "overlap",
+      "note": "Both flag a screen root that uses a hardcoded top inset instead of a safe-area API. Provenia matches a fixed set of padding values. Lumeni matches paddingTop or marginTop of 20 or more, and a header hidden with no safe-area handler."
+    },
+    {
+      "provenia": "nw-physical-class",
+      "lumeni": "web:tailwind-physical",
+      "relation": "overlap",
+      "note": "Lumeni's Tailwind check reads className on any JSX element, including React Native. Provenia reports the same physical utilities as a NativeWind rule."
+    },
+    {
+      "provenia": "nw-text-align-physical",
+      "lumeni": "web:tailwind-physical",
+      "relation": "overlap",
+      "note": "Both flag text-left and text-right classes. Lumeni flags them in an RTL-capable project. Provenia flags them on Arabic-capable native text."
+    }
+  ]
+}
