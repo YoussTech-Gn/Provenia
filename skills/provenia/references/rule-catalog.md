@@ -81,7 +81,7 @@ Static rules run by `provenia.mjs lint`. Severity `error` with certainty `certai
 |---|---|---|---|---|---|---|
 | `rtl-rn-physical` (RTL) | rn | warn / lead | Physical left/right style keys in StyleSheet or inline styles. Certainty follows the installed React Native swap behaviour: lead when swap is on or unknown, error when off. | Use marginStart, paddingEnd, start, end, borderStartWidth, borderStartStartRadius. | RN-01 |  |
 | `rtl-rn-text-align-physical` (RTL) | rn | warn / lead | textAlign: left or right on text that can be Arabic. | Omit textAlign so auto follows the text direction; confirm on a device. |  |  |
-| `rtl-rn-directional-icon` (RTL) | rn | warn / lead | Directional icon names (chevron, arrow) in a file with no RTL handling. | Mirror direction-bearing icons with scaleX: -1 when I18nManager.isRTL. |  |  |
+| `rtl-rn-directional-icon` (RTL) | rn | warn / lead | Directional icon (chevron, arrow) with no isRTL or scaleX mirror on the icon or a wrapper; rtl: variants do not count. | Mirror direction-bearing icons with scaleX: -1 when I18nManager.isRTL. |  |  |
 | `rtl-rn-force-in-prod` (RTL) | rn | warn / certain | I18nManager.forceRTL called outside a __DEV__ block. | Keep forceRTL for development only. | RN-01 |  |
 | `rtl-rn-supports-false` (RTL) | rn | error / certain | supportsRTL: false in expo-localization options, or android:supportsRtl="false", while the product has an RTL locale. | Enable RTL support. | EX-01 |  |
 | `rtl-rn-fontweight-custom-family` (RTL) | rn | warn / certain | fontWeight combined with a custom fontFamily on Arabic text. | Load one family name per weight and set the weight through fontFamily. |  |  |

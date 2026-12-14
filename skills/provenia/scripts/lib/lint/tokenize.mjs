@@ -333,6 +333,7 @@ function finishElement(parsed, parent, loc) {
     waiver,
     isolated,
     selfClosing: parsed.selfClosing,
+    parentIndex: parent.index ?? null,
     text: "",
     childTags: [],
     classes: [],

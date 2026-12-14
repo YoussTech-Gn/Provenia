@@ -848,7 +848,7 @@
       "rtlOnly": true,
       "blockingInTiers": [],
       "needsFact": null,
-      "summary": "Directional icon names (chevron, arrow) in a file with no RTL handling.",
+      "summary": "Directional icon (chevron, arrow) with no isRTL or scaleX mirror on the icon or a wrapper; rtl: variants do not count.",
       "fix": "Mirror direction-bearing icons with scaleX: -1 when I18nManager.isRTL.",
       "credit": null,
       "status": "implemented"

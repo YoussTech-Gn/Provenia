@@ -34,3 +34,37 @@ test("I18nManager stubs report off and unknown", () => {
   assert.equal(inferSwap(off).swapInRtl, "off");
   assert.equal(inferSwap(absent).swapInRtl, "unknown");
 });
+
+// P0-4: the directional-icon rule is decided per element, never by a file-wide mention.
+const iconHits = (source) => lintSources([{ path: "A.tsx", source }], casesFor("rtl-rn-directional-icon").opts).findings.filter((f) => f.ruleId === "rtl-rn-directional-icon");
+
+test("P0-4: an unrelated rtl: class in the file does not silence the icon rule", () => {
+  const src = 'import { ChevronRight } from "lucide-react-native";\nexport function S(){return (\n  <View className="rtl:p-2">\n    <ChevronRight/>\n  </View>\n)}';
+  const hits = iconHits(src);
+  assert.equal(hits.length, 1);
+  assert.equal(hits[0].line, 4, "reports the usage line, not the import");
+});
+
+test("P0-4: scaleX on the icon or on a wrapper is mirror evidence", () => {
+  assert.equal(iconHits("export function S(){return <ChevronRight style={{transform:[{scaleX: isRTL ? -1 : 1}]}}/>}").length, 0);
+  assert.equal(iconHits("export function S(){return <View style={{transform:[{scaleX:-1}]}}><ChevronRight/></View>}").length, 0);
+  assert.equal(iconHits("export function S(){return <ChevronRight className=\"rtl:-scale-x-100\"/>}").length, 1, "rtl: never counts as proof");
+});
+
+test("P0-4: a file-level isRTL mention far from the icon does not count", () => {
+  const src = "const isRTL = I18nManager.isRTL;\nexport function S(){return <ChevronRight/>}";
+  assert.equal(iconHits(src).length, 1);
+});
+
+test("P0-4: Ionicons chevron-forward is flagged on its own line", () => {
+  const src = 'import { Ionicons } from "@expo/vector-icons";\n\nexport function S(){return (\n  <Ionicons name="chevron-forward" size={20}/>\n)}';
+  const hits = iconHits(src);
+  assert.equal(hits.length, 1);
+  assert.equal(hits[0].line, 4);
+  assert.equal(hits[0].column, 3);
+});
+
+test("P0-4: two unmirrored icons are two findings", () => {
+  const src = "export function S(){return (<View>\n<ChevronRight/>\n<ArrowLeft/>\n</View>)}";
+  assert.deepEqual(iconHits(src).map((f) => f.line), [2, 3]);
+});
