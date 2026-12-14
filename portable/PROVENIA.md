@@ -489,7 +489,7 @@ Each line is a condition a reviewer or the linter can observe, followed by the r
 - Safe areas come from `react-native-safe-area-context`, navigation headers, or `contentInsetAdjustmentBehavior="automatic"` on scroll views, never from fixed top or bottom padding: notches and system bars differ per device.
 - Screen titles live in the navigation header, not in a hand-placed `Text`: the platform header handles back navigation, large titles and accessibility.
 - Spacing between siblings uses `gap` rather than margins on each child: one value to change, no doubled edges.
-- Rounded rectangles that are not capsules use continuous corners (`borderCurve: 'continuous'`) where the platform supports them, so radii look native on iOS.
+- Rounded rectangles that are not capsules use continuous corners (`borderCurve: 'continuous'`) where the platform supports them, so radii look native on iOS (`mobile-continuous-corners`).
 - Shadows use the `boxShadow` style where the installed React Native supports it; the legacy shadow props and `elevation` are reported as leads (check whether `boxShadow` needs the New Architecture on the installed version).
 - Numbers that change in place (counters, prices, timers) use tabular figures so they do not jitter (`opt-tabular-nums-missing`).
 - Values a user may need to copy (codes, IDs, error text) are selectable.
@@ -904,7 +904,7 @@ Optional Claude Code and Cursor stop hooks that run `gate` are planned for 4.1. 
 
 Static rules run by `provenia.mjs lint`. Severity `error` with certainty `certain` blocks delivery in the tiers listed; a `lead` never blocks. A rule with a fact ID is certain only for the package versions that fact lists in `assets/data/nativewind-support.json`; otherwise it is reported as a lead. RTL-only rules apply when the product has an RTL locale.
 
-79 rules.
+80 rules.
 
 ## tokens
 
@@ -1024,6 +1024,7 @@ Static rules run by `provenia.mjs lint`. Severity `error` with certainty `certai
 | `mobile-tell-uniform-padding` | rn | warn / lead | One spacing value is 70 % or more of all spacing literals (mobile tell M-07). | Use a spacing scale with distinct roles. |  |  |
 | `mobile-tell-uniform-press-scale` | rn | warn / lead | Identical press-scale feedback on every pressable (mobile tell M-08). | Match feedback to the control. |  |  |
 | `mobile-tell-entrance-everywhere` | rn | warn / lead | Entrance animations on every list (mobile tell M-09). | Animate only meaningful changes. |  |  |
+| `mobile-continuous-corners` | rn | warn / lead | A StyleSheet or inline style with a literal borderRadius of 16 or more and no borderCurve: 'continuous', unless that radius is half a literal width or height. NativeWind scale classes are ignored; only a literal rounded-[Npx] is checked. | Set borderCurve: 'continuous' on rounded rectangles that are not capsules or circles. |  |  |
 
 ---
 

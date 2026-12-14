@@ -1374,6 +1374,22 @@
       "fix": "Animate only meaningful changes.",
       "credit": null,
       "status": "implemented"
+    },
+    {
+      "id": "mobile-continuous-corners",
+      "category": "mobile",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "A StyleSheet or inline style with a literal borderRadius of 16 or more and no borderCurve: 'continuous', unless that radius is half a literal width or height. NativeWind scale classes are ignored; only a literal rounded-[Npx] is checked.",
+      "fix": "Set borderCurve: 'continuous' on rounded rectangles that are not capsules or circles.",
+      "credit": null,
+      "status": "implemented"
     }
   ]
 }

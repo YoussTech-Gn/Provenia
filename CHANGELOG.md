@@ -31,6 +31,7 @@ Work toward 4.1.0 (branch, not released).
 - `provenia motion --from <kinetia-report.json>` and gate rule G21 (`config.motion`), contract `motion-evidence/1` with Kinetia.
 - CI workflow (`.github/workflows/ci.yml`).
 - Lead rule `opt-tabular-nums-missing`: a literal price, numeric table cell, or live counter/timer without tabular figures.
+- Lead rule `mobile-continuous-corners`: a literal React Native radius of 16 or more without `borderCurve: 'continuous'`, skipping capsules and circles. NativeWind scale classes are not treated as known radii; only `rounded-[Npx]` is.
 
 ## [4.0.0] - 2026-12-12
 

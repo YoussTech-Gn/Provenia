@@ -95,6 +95,7 @@ const CASES = {
   "mobile-tell-uniform-padding": one("A.tsx", "import {StyleSheet} from \"react-native\";\nconst s=StyleSheet.create({a:{padding:16},b:{padding:16},c:{margin:16},d:{gap:16},e:{padding:16}});", rn),
   "mobile-tell-uniform-press-scale": one("A.tsx", "export function S(){return <View><Pressable className=\"active:scale-95\"/><Pressable className=\"active:scale-95\"/></View>}", rn),
   "mobile-tell-entrance-everywhere": one("A.tsx", "export function S(){return <View><FlatList entering={FadeIn}/><FlatList entering={FadeIn}/></View>}", rn),
+  "mobile-continuous-corners": one("A.tsx", "import {StyleSheet,View} from \"react-native\";\nconst s=StyleSheet.create({c:{borderRadius:20}});\nexport function S(){return <View style={s.c}/>}", rn),
 };
 
 export function casesFor(id) {
