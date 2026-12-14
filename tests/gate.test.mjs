@@ -127,7 +127,7 @@ test("value comparison tolerances", () => {
   assert.ok(!valuesMatch(16, 16.6));
 });
 
-test("--hook is reserved for 4.1", () => {
+test("an unknown --hook name is a usage error", () => {
   assert.equal(gate("verified", "--hook", "claude-code").status, 2);
 });
 

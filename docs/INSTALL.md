@@ -88,6 +88,17 @@ Report what you measured, designed, implemented, verified, or could not verify.
 
 You never edit `SKILL.md` when you switch agents or products. The brief changes; the workflow stays.
 
+## Optional gate hooks
+
+Provenia does not install a hook. If you want the agent to keep working when the gate is not verified, copy one snippet and replace `<skill>` with the path of the installed skill folder.
+
+| Client | Snippet in this repository | Where you paste it |
+|---|---|---|
+| Claude Code | `skills/provenia/assets/hooks/claude-settings.json` | Your Claude Code settings, under `hooks.Stop` |
+| Cursor | `skills/provenia/assets/hooks/cursor-hooks.json` | `.cursor/hooks.json` in the project, which you create |
+
+The Claude snippet is a `Stop` command. It blocks by printing a JSON `decision` of `block` and a `reason`, then exits 0. When Claude is already continuing because a stop hook blocked (`stop_hook_active`), the command exits without blocking. The Cursor snippet is a `stop` hook (`"version": 1`) that prints `followup_message`. It stops after `loop_count` reaches 5, the default `loop_limit` read from the Cursor hooks page on 2026-12-14. Neither command writes into your settings.
+
 ## Capabilities decide what can be finished
 
 | Available capabilities | Appropriate work |

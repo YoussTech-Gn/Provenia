@@ -108,12 +108,13 @@ Recorded for follow-up only. None of these is a fact entry and no rule depends o
 
 ## 4.1 research (read 2026-12-14)
 
-Full notes, with a status for each item: [research/2026-12-facts-4.1.md](research/2026-12-facts-4.1.md). A research pass (Gemini) answered first, and the lead re-read the rows marked "lead". Rows marked "reported" were not re-read and are not fact entries.
+Full notes, with a status for each item: [research/2026-12-facts-4.1.md](research/2026-12-facts-4.1.md). A research pass (Gemini) answered first, and the lead re-read the rows marked "lead". Rows marked "reported" were not re-read by the lead and are not fact entries. The Cursor hooks row added while shipping the adapter was re-read from `https://cursor.com/docs/hooks` and is a fact entry (section A2).
 
 | Source | Commit / version | License (as found) | Read by | Used for |
 |---|---|---|---|---|
 | `https://code.claude.com/docs/en/hooks` and `hooks-guide` | page as of 2026-12-14 | proprietary docs | lead | P1-4 Claude `Stop` hook: `decision`/`reason`, exit 2, `stop_hook_active`, 8-continuation cap, settings shape, 600 s timeout |
 | `https://cursor.com/docs/hooks`, `/docs/reference/third-party-hooks` | page as of 2026-12-14 | proprietary docs | reported (host blocked for lead) | P1-4 Cursor `stop` hook: `followup_message`, `loop_count`, `loop_limit` 5, `.cursor/hooks.json` |
+| `https://cursor.com/docs/hooks` | page as of 2026-12-14, re-read while shipping the adapter | proprietary docs | this change | Cursor `stop` hook verified: `followup_message`, `loop_count` from 0, `loop_limit` default 5, `.cursor/hooks.json` with `"version": 1` |
 | `https://registry.npmjs.org/-/package/<pkg>/dist-tags` | 2026-12-14 | n/a | lead | dist-tags for nativewind, react-native-css(-interop), expo, react-native, tailwindcss, expo-localization |
 | npm registry package documents | nativewind 5.0.0-rc.2 and 4.2.7, react-native-css 4.0.0-rc.1, react-native-css-interop 0.2.7 | MIT | lead | peer dependency ranges |
 | expo/expo `packages/expo/bundledNativeModules.json` | branch `sdk-58` | MIT | lead | Expo 58 pins react-native 0.88.2 |

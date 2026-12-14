@@ -74,4 +74,4 @@ threshold=0.61
 
 The threshold is 0.61, between the unrelated score 0.4136253419952606 and the recoloured score 0.8053098590642039. Identical is 1, so it fails the guard. The recoloured layout is above 0.61, so it fails too. The unrelated layout is below 0.61, so it passes. No live-page clone comparison was used to choose the threshold.
 
-`render --target android` is available separately. It was exercised on a physical API 37 phone and its integration tests use synthetic adb responses; Arabic and RTL capture on a device has not been run. Gate hooks and the eval scenarios are planned for a later release.
+`render --target android` is available separately. It was exercised on a physical API 37 phone and its integration tests use synthetic adb responses; Arabic and RTL capture on a device has not been run. Eval scenarios are planned for a later release. `gate --hook claude` and `gate --hook cursor` are available and stay off unless you copy a snippet from `skills/provenia/assets/hooks/`.

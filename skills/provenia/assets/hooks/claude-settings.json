@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node <skill>/scripts/provenia.mjs gate --hook claude",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}

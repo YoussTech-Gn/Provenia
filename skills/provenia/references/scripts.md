@@ -39,3 +39,5 @@ For Android, run `render --target android --root <project>` with the app already
 ## The gate line
 
 `gate` prints as its last line `PROVENIA GATE: <STATE> (pass <n>, fail <n>, skipped <n>, waived <n>)`, followed by ` surfaces: web=… android=… ios=…` when native surfaces are configured, and by ` motion=PASS|FAIL|NOT_TESTED` when `config.motion.required` is true (rule G21). Superseded runs (an older run of the same command, surface, target and `--scope`) are not counted and are listed in `gate.json` under `superseded`. Quote that line verbatim in the handoff.
+
+`gate --hook claude` and `gate --hook cursor` read JSON on stdin and exit 0. They ask the agent to continue only when the state is not `VERIFIED_FOR_REVIEW`, and that request includes the gate line. They print nothing when `.provenia/` is missing, the tier is `spec-only`, or the project is already verified. They do not edit the user's settings. Snippets are in `assets/hooks/`.

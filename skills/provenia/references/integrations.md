@@ -27,4 +27,10 @@ If such a skill disagrees with Provenia about evidence or verification, Provenia
 
 ## Optional hooks
 
-Optional Claude Code and Cursor stop hooks that run `gate` are planned for a later release. They will be installed only when the user asks; Provenia never requires them.
+`gate --hook claude` and `gate --hook cursor` are output adapters. They are off unless you copy a snippet into your own settings. Provenia does not write Claude settings, Cursor settings, or `.cursor/`.
+
+Both read JSON from stdin. When the gate state is not `VERIFIED_FOR_REVIEW`, the adapter asks the agent to continue and includes the first three fixes plus the `PROVENIA GATE:` line. There is no output, and the exit code is 0, when `.provenia/` is missing, when the tier is `spec-only`, or when the state is already `VERIFIED_FOR_REVIEW`.
+
+Claude Code: copy `assets/hooks/claude-settings.json` into your Claude settings and replace `<skill>` with the installed skill path. The shape is a `Stop` command hook. `Stop` takes no matcher. The snippet sets the command timeout to 600 seconds, which is the default. If stdin has `stop_hook_active: true`, the adapter exits without blocking, because Claude is already continuing from an earlier block. Blocking prints `{"decision":"block","reason":"…"}` and exits 0. Claude Code itself stops honouring a stop hook after 8 consecutive blocks (`CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` changes that cap).
+
+Cursor: copy `assets/hooks/cursor-hooks.json` to `.cursor/hooks.json` yourself. The file requires `"version": 1`. The `stop` command prints `{"followup_message":"…"}`. Stdin carries `loop_count`, which starts at 0. The adapter sends no follow-up when `loop_count` is 5 or more, matching the default `loop_limit` of 5. This contract was read from `https://cursor.com/docs/hooks` on 2026-12-14.
