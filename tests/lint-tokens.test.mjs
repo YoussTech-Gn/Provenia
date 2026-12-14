@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { lintSources } from "../skills/provenia/scripts/lib/lint/engine.mjs";
 import { deltaE } from "../skills/provenia/scripts/lib/lint/color.mjs";
+import { parseColor, relativeLuminance } from "../skills/provenia/scripts/lib/color.mjs";
 import { casesFor } from "./helpers/lint-cases.mjs";
 import { testCategory } from "./helpers/lint-category.mjs";
 
@@ -56,6 +57,51 @@ test("opt-tabular-nums-missing flags static prices, numeric cells and live digit
   assert.equal(rn.length, 1);
   assert.equal(rn[0].certainty, "lead");
   assert.equal(rn[0].blocking, false);
+});
+
+function darkElevation(path, source) {
+  return lintSources([{ path, source }], casesFor("token-hardcoded-color").opts).findings.filter((f) => f.ruleId === "opt-dark-elevation-flat");
+}
+
+test("opt-dark-elevation-flat flags an elevated surface that is not lighter than its base", () => {
+  const hits = darkElevation("a.css", ".dark{--surface:#111111;--surface-elevated:#0a0a0a}");
+  assert.equal(hits.length, 1);
+  assert.equal(hits[0].certainty, "lead");
+  assert.equal(hits[0].severity, "warn");
+  assert.equal(hits[0].blocking, false);
+  const base = Math.round(relativeLuminance(parseColor("#111111")) * 10000) / 10000;
+  const elev = Math.round(relativeLuminance(parseColor("#0a0a0a")) * 10000) / 10000;
+  assert.ok(elev <= base);
+  assert.match(hits[0].message, new RegExp(String(base)));
+  assert.match(hits[0].message, new RegExp(String(elev)));
+  const media = darkElevation("a.css", "@media (prefers-color-scheme: dark){.card{--bg:#111111;--bg-1:#111111}}");
+  assert.equal(media.length, 1);
+  const theme = darkElevation("a.css", "[data-theme=\"dark\"]{--surface:#101010;--surface-raised:#101010}");
+  assert.equal(theme.length, 1);
+  const named = darkElevation("dark.tokens.css", ":root{--surface:#111111;--surface-elevated:#111111}");
+  assert.equal(named.length, 1);
+  const object = darkElevation("tokens.ts", "export const dark = { surface: \"#111111\", \"surface-elevated\": \"#0a0a0a\" };");
+  assert.equal(object.length, 1);
+  const json = darkElevation("tokens.json", "{\"dark\":{\"surface\":\"#111111\",\"surface-elevated\":\"#0a0a0a\"}}");
+  assert.equal(json.length, 1);
+  const preferred = darkElevation("a.css", ".dark{--surface:#222222;--surface-base:#000000;--surface-elevated:#111111}");
+  assert.equal(preferred.length, 1);
+  const baseOnly = darkElevation("a.css", ".dark{--surface-base:#222222;--surface-overlay:#111111}");
+  assert.equal(baseOnly.length, 1);
+});
+
+test("opt-dark-elevation-flat stays quiet outside a dark context and for unknown names", () => {
+  const quiet = [
+    ["a.css", ".dark{--surface:#111111;--surface-elevated:#222222}"],
+    ["a.css", ":root{--surface:#ffffff;--surface-elevated:#ffffff}"],
+    ["a.css", "@media (prefers-color-scheme: light){.card{--surface:#111111;--surface-elevated:#0a0a0a}}"],
+    ["a.css", ".dark{--card:#111111;--card-elevated:#0a0a0a}"],
+    ["a.css", ".dark{--surface:var(--ink);--surface-elevated:#0a0a0a}"],
+    ["a.css", ".dark{--bg:#111111;--bg-2:#333333}"],
+    ["tokens.json", "{\"light\":{\"surface\":\"#ffffff\",\"surface-elevated\":\"#ffffff\"}}"],
+    ["tokens.ts", "export const light = { surface: \"#111111\", \"surface-elevated\": \"#0a0a0a\" };"],
+  ];
+  for (const [path, source] of quiet) assert.equal(darkElevation(path, source).length, 0, source);
 });
 
 test("opt-tabular-nums-missing stays quiet when figures are tabular, dynamic, or not a changing number", () => {

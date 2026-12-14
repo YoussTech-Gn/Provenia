@@ -32,6 +32,7 @@ Work toward 4.1.0 (branch, not released).
 - CI workflow (`.github/workflows/ci.yml`).
 - Lead rule `opt-tabular-nums-missing`: a literal price, numeric table cell, or live counter/timer without tabular figures.
 - Lead rule `mobile-continuous-corners`: a literal React Native radius of 16 or more without `borderCurve: 'continuous'`, skipping capsules and circles. NativeWind scale classes are not treated as known radii; only `rounded-[Npx]` is.
+- Lead rule `opt-dark-elevation-flat`: in a dark token context, `surface`/`bg` elevated, raised, overlay, 1 or 2 colours that are not lighter than the base. Other names are ignored.
 
 ## [4.0.0] - 2026-12-12
 

@@ -194,6 +194,23 @@
       "status": "implemented"
     },
     {
+      "id": "opt-dark-elevation-flat",
+      "category": "tokens",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "In a dark context, an elevated surface token (surface/bg plus elevated, raised, overlay, 1 or 2) whose WCAG relative luminance is not above its base. Other names stay silent.",
+      "fix": "Lift the elevated surface above the base surface in dark mode.",
+      "credit": null,
+      "status": "implemented"
+    },
+    {
       "id": "rtl-physical-margin-padding",
       "category": "rtl",
       "severity": "error",

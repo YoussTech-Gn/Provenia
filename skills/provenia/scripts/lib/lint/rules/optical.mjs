@@ -1,5 +1,11 @@
 // Optical-craft leads. A finding requires literal text and literal styling in the same file.
 // Anything dynamic, or styled only by a class this file does not define, stays silent.
+// Dark elevation pairs only these names, same prefix: base `surface` or `surface-base`
+// (prefer `surface` when both exist) and `bg` or `bg-base`, against `elevated`, `raised`,
+// `overlay`, `1` and `2`. Any other name stays silent. Literal colours only.
+import { parseColor, relativeLuminance } from "../../color.mjs";
+import { parseObject } from "../tokenize.mjs";
+import { locator } from "../util.mjs";
 
 const CURRENCY = "USD|EUR|GBP|SAR|AED|EGP|QAR|MAD";
 const SYMBOL = "[$€£¥₹₩₪₫฿₽]";
@@ -8,8 +14,11 @@ const NUMERIC = /^[+-]?(?:\d{1,3}(?:[ \u00A0,]\d{3})+|\d+)(?:[.,]\d+)?%?$/;
 const UTILITY = /^(?:tabular-nums|proportional-nums|lining-nums|oldstyle-nums|text-balance|flex|grid|block|inline|inline-block|hidden|absolute|relative|fixed|sticky|contents|sr-only)$|^[a-z][\w-]*-[\w[\]().%/]+$/;
 const FONT_KEY = /^(?:fontVariant|font-variant|fontVariantNumeric|font-variant-numeric)$/;
 
+const SURFACE_PREFIX = ["surface", "bg"];
+const ELEVATED_SUFFIX = ["elevated", "raised", "overlay", "1", "2"];
+
 export function run(model) {
-  return tabularFindings(model);
+  return [...tabularFindings(model), ...elevationFindings(model)];
 }
 
 function tabularFindings(model) {
@@ -198,4 +207,134 @@ function fullText(el, own) {
   const parts = [directText(el, own)];
   for (const child of el.children ?? []) parts.push(fullText(child, own));
   return parts.filter(Boolean).join(" ").trim();
+}
+
+function elevationFindings(model) {
+  const findings = [];
+  for (const group of elevationGroups(model)) {
+    for (const pair of elevationPairs(group)) {
+      const baseName = pair.base.name.replace(/^--/, "");
+      const elevName = pair.elev.name.replace(/^--/, "");
+      findings.push({
+        ruleId: "opt-dark-elevation-flat",
+        line: pair.elev.line,
+        column: pair.elev.column,
+        message: `${elevName} luminance ${pair.elevLum} is not above ${baseName} luminance ${pair.baseLum}`,
+        snippet: elevName,
+      });
+    }
+  }
+  return findings;
+}
+
+function elevationGroups(model) {
+  const named = fileNamedDark(model.filename);
+  const groups = named ? cssGroups(model, true) : cssGroups(model, false);
+  if (named && model.config && typeof model.config === "object") groups.push(objectTokens(model.config, 1));
+  else groups.push(...jsonDark(model));
+  groups.push(...jsDarkObjects(model));
+  return groups.filter((group) => group.length);
+}
+
+function cssGroups(model, wholeFile) {
+  const groups = new Map();
+  for (const decl of model.declarations) {
+    if (!String(decl.property).startsWith("--")) continue;
+    const key = wholeFile ? "file" : darkSelectorKey(decl);
+    if (!key) continue;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push({ name: decl.property, value: decl.value, line: decl.line, column: decl.column });
+  }
+  return [...groups.values()];
+}
+
+function darkSelectorKey(decl) {
+  const at = (decl.at ?? []).join(" ");
+  const sel = decl.selector ?? "";
+  const media = /prefers-color-scheme\s*:\s*dark/.test(at);
+  const classDark = /(^|[\s>+~,])\.dark(?=$|[\s.#:[>+~,])/.test(sel);
+  const dataDark = /\[data-theme\s*=\s*["']?dark["']?\]/.test(sel);
+  if (!media && !classDark && !dataDark) return null;
+  return `${at}|${sel}`;
+}
+
+function jsonDark(model) {
+  if (!model.filename.endsWith(".json") || !model.config || typeof model.config !== "object" || Array.isArray(model.config)) return [];
+  if (fileNamedDark(model.filename)) return [];
+  const dark = model.config.dark;
+  if (!dark || typeof dark !== "object" || Array.isArray(dark)) return [];
+  return [objectTokens(dark, lineOf(model.source, "\"dark\"") || lineOf(model.source, "dark"))];
+}
+
+function objectTokens(obj, line) {
+  const tokens = [];
+  for (const [name, value] of Object.entries(obj)) {
+    if (typeof value === "string" || typeof value === "number") tokens.push({ name, value: String(value), line, column: 1 });
+  }
+  return tokens;
+}
+
+function jsDarkObjects(model) {
+  if (!/\.(tsx?|jsx?|mjs|cjs)$/.test(model.filename)) return [];
+  const source = model.masked;
+  const loc = locator(model.source);
+  const groups = [];
+  const re = /\bdark\b\s*(?:=|:)\s*\{/g;
+  let match;
+  while ((match = re.exec(source))) {
+    const brace = match.index + match[0].lastIndexOf("{");
+    let obj;
+    try { obj = parseObject(source, brace, loc); } catch { continue; }
+    const tokens = [];
+    for (const prop of obj.props ?? []) {
+      if (prop.dynamic || prop.kind !== "string") continue;
+      tokens.push({ name: prop.key, value: prop.value, line: prop.line, column: prop.column });
+    }
+    if (tokens.length) groups.push(tokens);
+    re.lastIndex = obj.end ?? re.lastIndex;
+  }
+  return groups;
+}
+
+function fileNamedDark(path) {
+  const base = String(path).split(/[/\\]/).pop() ?? "";
+  const stem = base.replace(/\.[^.]+$/, "");
+  return /(^|[._-])dark([._-]|$)/i.test(stem);
+}
+
+function elevationPairs(tokens) {
+  const byName = new Map();
+  for (const token of tokens) {
+    const name = token.name.replace(/^--/, "").toLowerCase();
+    if (!byName.has(name)) byName.set(name, token);
+  }
+  const pairs = [];
+  for (const prefix of SURFACE_PREFIX) {
+    const base = byName.get(prefix) ?? byName.get(`${prefix}-base`);
+    if (!base) continue;
+    const baseLum = luminanceOf(base.value);
+    if (baseLum == null) continue;
+    for (const suffix of ELEVATED_SUFFIX) {
+      const elev = byName.get(`${prefix}-${suffix}`);
+      if (!elev) continue;
+      const elevLum = luminanceOf(elev.value);
+      if (elevLum == null) continue;
+      if (elevLum <= baseLum) pairs.push({ base, elev, baseLum, elevLum });
+    }
+  }
+  return pairs;
+}
+
+function luminanceOf(value) {
+  try {
+    return Math.round(relativeLuminance(parseColor(String(value).trim())) * 10000) / 10000;
+  } catch {
+    return null;
+  }
+}
+
+function lineOf(source, needle) {
+  const at = source.indexOf(needle);
+  if (at < 0) return 1;
+  return source.slice(0, at).split("\n").length;
 }
