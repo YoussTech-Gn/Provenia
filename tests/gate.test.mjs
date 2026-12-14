@@ -6,11 +6,12 @@ import { dirname } from "node:path";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { makeProjects, contrastRun, envelope } from "./fixtures/projects/make-projects.mjs";
 import { runGate } from "../skills/provenia/scripts/cmd/gate.mjs";
 import { colorDelta, valuesMatch } from "../skills/provenia/scripts/lib/gate.mjs";
 
-const cli = new URL("../skills/provenia/scripts/provenia.mjs", import.meta.url).pathname;
+const cli = fileURLToPath(new URL("../skills/provenia/scripts/provenia.mjs", import.meta.url));
 let dir;
 before(() => { dir = mkdtempSync(join(tmpdir(), "prov-gate-")); makeProjects(dir); });
 const gate = (name, ...args) => spawnSync(process.execPath, [cli, "gate", "--root", join(dir, name), ...args], { encoding: "utf8" });
