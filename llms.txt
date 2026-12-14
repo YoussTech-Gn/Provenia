@@ -8,24 +8,24 @@ The skill classifies each design value as measured, inferred, derived, designed,
 
 ## Start
 
-- [Install](https://github.com/YoussTech-Gn/Provenia/blob/Master/docs/INSTALL.md): Paths and commands for each assistant, and the starter prompt.
-- [README](https://github.com/YoussTech-Gn/Provenia/blob/Master/README.md): What Provenia does, how to start, and the limits of the file.
-- [Skill instructions](https://github.com/YoussTech-Gn/Provenia/blob/Master/skills/provenia/SKILL.md): Entry file with the non-negotiables, pipeline and routing table. Read it, then the references it names.
-- [Single-file build](https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/portable/PROVENIA.md): SKILL.md and every reference in one plain-text file, for a chat that accepts one file.
-- [Raw skill file](https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/skills/provenia/SKILL.md): Plain text, including the YAML frontmatter, for an agent that can fetch a URL.
+- [Install](https://github.com/YoussTech-Gn/Provenia/blob/main/docs/INSTALL.md): Paths and commands for each assistant, and the starter prompt.
+- [README](https://github.com/YoussTech-Gn/Provenia/blob/main/README.md): What Provenia does, how to start, and the limits of the file.
+- [Skill instructions](https://github.com/YoussTech-Gn/Provenia/blob/main/skills/provenia/SKILL.md): Entry file with the non-negotiables, pipeline and routing table. Read it, then the references it names.
+- [Single-file build](https://raw.githubusercontent.com/YoussTech-Gn/Provenia/main/portable/PROVENIA.md): SKILL.md and every reference in one plain-text file, for a chat that accepts one file.
+- [Raw skill file](https://raw.githubusercontent.com/YoussTech-Gn/Provenia/main/skills/provenia/SKILL.md): Plain text, including the YAML frontmatter, for an agent that can fetch a URL.
 
 ## Use
 
-- [Example prompts](https://github.com/YoussTech-Gn/Provenia/blob/Master/examples/README.md): Briefs to paste after the skill is loaded. Prompts only. This repository has no sample designs.
-- [AGENTS.md](https://github.com/YoussTech-Gn/Provenia/blob/Master/AGENTS.md): How a coding agent working inside this repository should use the skill and change the repo.
+- [Example prompts](https://github.com/YoussTech-Gn/Provenia/blob/main/examples/README.md): Briefs to paste after the skill is loaded. Prompts only. This repository has no sample designs.
+- [AGENTS.md](https://github.com/YoussTech-Gn/Provenia/blob/main/AGENTS.md): How a coding agent working inside this repository should use the skill and change the repo.
 
 ## Optional
 
-- [Changelog](https://github.com/YoussTech-Gn/Provenia/blob/Master/CHANGELOG.md): 3.2.0 is the first version in git history. Earlier drafts are not stored here.
-- [Credits](https://github.com/YoussTech-Gn/Provenia/blob/Master/CREDITS.md): Projects whose ideas shaped Provenia.
-- [Contributing](https://github.com/YoussTech-Gn/Provenia/blob/Master/CONTRIBUTING.md): How to propose a change to the skill or the docs.
-- [Code of conduct](https://github.com/YoussTech-Gn/Provenia/blob/Master/CODE_OF_CONDUCT.md): Short form of Contributor Covenant 2.1.
-- [Security](https://github.com/YoussTech-Gn/Provenia/blob/Master/SECURITY.md): How to report a problem in the instruction file privately.
-- [Citation](https://github.com/YoussTech-Gn/Provenia/blob/Master/CITATION.cff): Citation metadata for the current release.
-- [License](https://github.com/YoussTech-Gn/Provenia/blob/Master/LICENSE): MIT, copyright YoussTech.
-- [Sharing copy](https://github.com/YoussTech-Gn/Provenia/blob/Master/docs/SHARING.md): Draft posts and the GitHub settings the maintainer still sets by hand.
+- [Changelog](https://github.com/YoussTech-Gn/Provenia/blob/main/CHANGELOG.md): 3.2.0 is the first version in git history. Earlier drafts are not stored here.
+- [Credits](https://github.com/YoussTech-Gn/Provenia/blob/main/CREDITS.md): Projects whose ideas shaped Provenia.
+- [Contributing](https://github.com/YoussTech-Gn/Provenia/blob/main/CONTRIBUTING.md): How to propose a change to the skill or the docs.
+- [Code of conduct](https://github.com/YoussTech-Gn/Provenia/blob/main/CODE_OF_CONDUCT.md): Short form of Contributor Covenant 2.1.
+- [Security](https://github.com/YoussTech-Gn/Provenia/blob/main/SECURITY.md): How to report a problem in the instruction file privately.
+- [Citation](https://github.com/YoussTech-Gn/Provenia/blob/main/CITATION.cff): Citation metadata for the current release.
+- [License](https://github.com/YoussTech-Gn/Provenia/blob/main/LICENSE): MIT, copyright YoussTech.
+- [Sharing copy](https://github.com/YoussTech-Gn/Provenia/blob/main/docs/SHARING.md): Draft posts and the GitHub settings the maintainer still sets by hand.

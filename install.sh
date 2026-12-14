@@ -1,11 +1,11 @@
 #!/bin/sh
 # Install the Provenia skill into the current project.
-#   curl -fsSL https://raw.githubusercontent.com/YoussTech-Gn/Provenia/Master/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/YoussTech-Gn/Provenia/main/install.sh | sh
 # Add "-s -- --global" after "sh" to install for your whole machine instead.
 # It downloads one archive from GitHub, copies the skills/provenia folder, and changes nothing else.
 set -eu
 
-REF="${PROVENIA_REF:-Master}"
+REF="${PROVENIA_REF:-main}"
 URL="https://codeload.github.com/YoussTech-Gn/Provenia/tar.gz/$REF"
 
 if [ "${1:-}" = "--global" ]; then BASE="$HOME"; else BASE="."; fi
