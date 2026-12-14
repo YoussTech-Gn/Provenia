@@ -2,6 +2,7 @@ import { existsSync, readFileSync, mkdirSync, writeFileSync, statSync } from "no
 import { resolve, dirname, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { parseArgs, UsageError } from "../lib/args.mjs";
+import { fontOffenders } from "../lib/render/font-aliases.mjs";
 import { createEnvelope, addCheck, addMeasurement, skipAll, writeEnvelope, exitCodeFor, EXIT } from "../lib/envelope.mjs";
 import { sha256 } from "../lib/hash.mjs";
 import { validate, loadSchema } from "../lib/schema.mjs";
@@ -70,7 +71,10 @@ async function fontChecks(session, nodes, env, context) {
       if (!named.length || !fonts.some((font) => font.glyphCount > 0)) {
         addCheck(env, { id: "render-font-fallback", status: "SKIPPED", reason: !named.length ? "generic-font-family" : "no-rendered-glyphs", evidence }); continue;
       }
-      const offenders = fonts.filter((font) => font.glyphCount > 0 && !declared.includes(font.familyName.toLowerCase()));
+      if (node.authorFont === false) {
+        addCheck(env, { id: "render-font-fallback", status: "SKIPPED", reason: "no-author-font", evidence }); continue;
+      }
+      const offenders = fontOffenders(declared, fonts);
       const certainty = node.arabic && node.mixed ? "lead" : "certain";
       addCheck(env, { id: "render-font-fallback", status: offenders.length ? "FAIL" : "PASS", blocking: certainty === "certain", certainty, evidence: { ...evidence, offenders } });
     } catch (error) {

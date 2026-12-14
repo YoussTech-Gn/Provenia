@@ -255,3 +255,40 @@ test("real browser: boot determinism, console, targets, focus, images, contrast 
   assert.ok(!errors.some((e) => e.text.includes("boot clock or random was not fixed")));
   assert.ok(env.checks.filter((c) => c.certainty === "lead").every((c) => !c.blocking));
 });
+
+// P0-7: metric-compatible substitutes and pages without an author font are not font fallbacks.
+test("P0-7: font aliases: Arimo/Liberation Sans satisfy Arial, a missing declared font still offends", async () => {
+  const { fontOffenders, aliasesOf } = await import("../skills/provenia/scripts/lib/render/font-aliases.mjs");
+  assert.ok(aliasesOf("Arial").includes("arimo"));
+  assert.ok(aliasesOf("times new roman").includes("liberation serif"));
+  const glyphs = (...names) => names.map((familyName) => ({ familyName, glyphCount: 10 }));
+  assert.deepEqual(fontOffenders(["arial", "sans-serif"], glyphs("Liberation Sans")), []);
+  assert.deepEqual(fontOffenders(["helvetica"], glyphs("Arimo")), []);
+  assert.deepEqual(fontOffenders(["courier new"], glyphs("Cousine")), []);
+  assert.deepEqual(fontOffenders(["cairo"], glyphs("DejaVu Sans")).map((f) => f.familyName), ["DejaVu Sans"]);
+  assert.deepEqual(fontOffenders(["arial"], [{ familyName: "Tinos", glyphCount: 3 }]).map((f) => f.familyName), ["Tinos"]);
+});
+
+const fcMatch = (family) => { const r = spawnSync("fc-match", ["-f", "%{family}", family], { encoding: "utf8" }); return r.status === 0 ? r.stdout : ""; };
+
+test("P0-7: real browser: Arial rendered as its metric-compatible substitute does not FAIL", { timeout: 120000 }, (t) => {
+  if (resolveBackend().backend === "none") { t.skip("no-browser"); return; }
+  if (!/Arimo|Liberation Sans/.test(fcMatch("Arial"))) { t.skip("fc-match Arial does not resolve to Arimo or Liberation Sans here"); return; }
+  const dir = temporary(t);
+  writeFileSync(join(dir, "index.html"), '<!doctype html><html lang="en"><body style="font-family: Arial, sans-serif"><p>Plain Latin text for the font probe.</p></body></html>');
+  const result = run(join(dir, "index.html"), join(dir, "out"), "--breakpoints", "off");
+  const env = JSON.parse(result.stdout);
+  const font = env.checks.filter((c) => c.id === "render-font-fallback");
+  assert.ok(font.length);
+  assert.ok(font.every((c) => c.status === "PASS"), JSON.stringify(font.map((c) => [c.status, c.evidence.offenders])));
+});
+
+test("P0-7: real browser: a page with no author font is SKIPPED no-author-font, not FAIL", { timeout: 120000 }, (t) => {
+  if (resolveBackend().backend === "none") { t.skip("no-browser"); return; }
+  const dir = temporary(t);
+  const result = run(fixture("good-rtl") + "/index.html", dir, "--rtl", "on", "--breakpoints", "off");
+  const env = JSON.parse(result.stdout);
+  const font = env.checks.filter((c) => c.id === "render-font-fallback");
+  assert.ok(font.length);
+  assert.ok(font.every((c) => c.status === "SKIPPED" && c.reason === "no-author-font"), JSON.stringify(font.map((c) => [c.status, c.reason])));
+});

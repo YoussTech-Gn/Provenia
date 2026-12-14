@@ -112,7 +112,17 @@ export function layoutProbe(options = {}) {
   const arabic = /[\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff\ufb50-\ufdff\ufe70-\ufeff]/u;
   const arabicLetters = (text) => [...text].filter((c) => arabic.test(c) && /\p{L}/u.test(c));
   const textElements = visible.filter((el) => ownText(el));
-  const fontNodes = textElements.map((el) => ({ selector: selector(el), family: style(el).fontFamily, arabic: arabicLetters(ownText(el)).length > 0, mixed: /[A-Za-z]/.test(ownText(el)) }));
+  // The UA default family (what font-family computes to with no author rule): `all: initial` on a
+  // probe element. A text element whose family equals it has no author-set font.
+  let uaFamily = null;
+  if (doc.body && typeof doc.createElement === "function") {
+    const probe = doc.createElement("span");
+    probe.style.setProperty("all", "initial");
+    doc.body.append(probe);
+    uaFamily = style(probe).fontFamily;
+    probe.remove();
+  }
+  const fontNodes = textElements.map((el) => ({ selector: selector(el), family: style(el).fontFamily, authorFont: uaFamily == null ? null : style(el).fontFamily !== uaFamily, arabic: arabicLetters(ownText(el)).length > 0, mixed: /[A-Za-z]/.test(ownText(el)) }));
   if (options.rtl) {
     const arabicElements = textElements.filter((el) => arabicLetters(ownText(el)).length);
     add("render-rtl-ltr-leak", arabicElements.filter((el) => style(el).direction === "ltr").map((el) => ({ selector: selector(el), direction: style(el).direction })));
