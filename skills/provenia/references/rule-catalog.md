@@ -4,7 +4,7 @@
 
 Static rules run by `provenia.mjs lint`. Severity `error` with certainty `certain` blocks delivery in the tiers listed; a `lead` never blocks. A rule with a fact ID is certain only for the package versions that fact lists in `assets/data/nativewind-support.json`; otherwise it is reported as a lead. RTL-only rules apply when the product has an RTL locale.
 
-78 rules.
+79 rules.
 
 ## tokens
 
@@ -19,6 +19,7 @@ Static rules run by `provenia.mjs lint`. Severity `error` with certainty `certai
 | `token-unknown-var` | web, rn | warn / lead | A CSS variable or theme key that no token source defines. | Define the token or fix the name. |  |  |
 | `token-parity` | web, rn | error / certain | The same token name has different values in two token sources. | Make one source authoritative and derive the other. |  |  |
 | `token-nearest` | web, rn | info / lead | Information attached to colour findings: the nearest existing token by OKLab difference of 5 or less. | Replace the literal with that token if it fits. |  |  |
+| `opt-tabular-nums-missing` | web, rn | warn / lead | A price, a numeric table cell, or a live counter/timer whose text and font styling are both literal in the same file, without tabular-nums. | Set font-variant-numeric: tabular-nums, the tabular-nums class, or fontVariant: ['tabular-nums']. |  |  |
 
 ## rtl
 

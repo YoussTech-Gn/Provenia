@@ -177,6 +177,23 @@
       "status": "implemented"
     },
     {
+      "id": "opt-tabular-nums-missing",
+      "category": "tokens",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "A price, a numeric table cell, or a live counter/timer whose text and font styling are both literal in the same file, without tabular-nums.",
+      "fix": "Set font-variant-numeric: tabular-nums, the tabular-nums class, or fontVariant: ['tabular-nums'].",
+      "credit": null,
+      "status": "implemented"
+    },
+    {
       "id": "rtl-physical-margin-padding",
       "category": "rtl",
       "severity": "error",

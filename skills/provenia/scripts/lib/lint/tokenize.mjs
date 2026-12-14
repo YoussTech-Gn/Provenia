@@ -704,6 +704,8 @@ function flattenProps(props, acc = []) {
   for (const p of props) {
     if (p.kind === "object" && p.props) flattenProps(p.props, acc);
     else if (p.kind === "array" && p.items) {
+      // Keep the array (fontVariant: ['tabular-nums']) and still flatten object items.
+      acc.push(p);
       for (const item of p.items) if (item.props) flattenProps(item.props, acc);
     } else acc.push(p);
   }

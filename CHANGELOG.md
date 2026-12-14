@@ -30,6 +30,7 @@ Work toward 4.1.0 (branch, not released).
 
 - `provenia motion --from <kinetia-report.json>` and gate rule G21 (`config.motion`), contract `motion-evidence/1` with Kinetia.
 - CI workflow (`.github/workflows/ci.yml`).
+- Lead rule `opt-tabular-nums-missing`: a literal price, numeric table cell, or live counter/timer without tabular figures.
 
 ## [4.0.0] - 2026-12-12
 

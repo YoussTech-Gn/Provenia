@@ -19,8 +19,9 @@ import * as motion from "./rules/motion.mjs";
 import * as rnRtl from "./rules/rn-rtl.mjs";
 import * as nativewind from "./rules/nativewind.mjs";
 import * as mobile from "./rules/mobile.mjs";
+import * as optical from "./rules/optical.mjs";
 
-const RUNNERS = [tokens, rtl, slop, a11y, motion, rnRtl, nativewind, mobile];
+const RUNNERS = [tokens, rtl, slop, a11y, motion, rnRtl, nativewind, mobile, optical];
 const LINT_EXT = new Set([".css", ".scss", ".less", ".html", ".htm", ".jsx", ".tsx", ".js", ".ts", ".vue", ".svelte", ".astro", ".json"]);
 const SKIP_DIR = new Set(["node_modules", ".git", "dist", "build", ".next", ".expo", "coverage", ".provenia", "Pods"]);
 const DRIFT_EXT = new Set([".tsx", ".ts", ".css"]);
