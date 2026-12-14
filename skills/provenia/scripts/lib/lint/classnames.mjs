@@ -70,8 +70,10 @@ function isWebPhysical(base) {
     || base === "float-left" || base === "float-right";
 }
 
+// text-left/right are not "physical → logical" on native: NW-04 says left/right are valid textAlign
+// values there and start/end are dropped, so they get their own rule (nw-text-align-physical).
 function isNwPhysical(base) {
-  return isWebPhysical(base) || /^scroll-(ml|mr|pl|pr)-/.test(base);
+  return (isWebPhysical(base) && base !== "text-left" && base !== "text-right") || /^scroll-(ml|mr|pl|pr)-/.test(base);
 }
 
 function isPhysical(base) {

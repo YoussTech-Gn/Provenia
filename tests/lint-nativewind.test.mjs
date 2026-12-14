@@ -45,3 +45,27 @@ test("a dark: partner satisfies nw-color-no-dark-pair", () => {
   );
   assert.equal(result.findings.some((f) => f.ruleId === "nw-color-no-dark-pair"), false);
 });
+
+// P0-6: NW-04 — on native, left/right are valid textAlign values and start/end are dropped.
+const nwIds = (source, platform = "rn") => lintSources([{ path: platform === "rn" ? "A.tsx" : "a.html", source }],
+  platform === "rn" ? casesFor("nw-text-start-unsupported").opts : casesFor("rtl-tailwind-physical").opts).findings;
+
+test("P0-6: text-left on Arabic native text is one nw-text-align-physical lead, no → text-start advice", () => {
+  const f = nwIds('export function S(){return <Text className="text-left">مرحبا</Text>}');
+  assert.deepEqual(f.filter((x) => x.ruleId.startsWith("nw-")).map((x) => x.ruleId), ["nw-text-align-physical"]);
+  assert.equal(f.some((x) => /text-start/.test(x.message)), false);
+  const hit = f.find((x) => x.ruleId === "nw-text-align-physical");
+  assert.equal(hit.certainty, "lead"); assert.equal(hit.blocking, false); assert.equal(hit.factId, "NW-04");
+});
+
+test("P0-6: text-start on native is only nw-text-start-unsupported", () => {
+  const f = nwIds('export function S(){return <Text className="text-start">مرحبا</Text>}');
+  assert.deepEqual(f.filter((x) => x.ruleId.startsWith("nw-")).map((x) => x.ruleId), ["nw-text-start-unsupported"]);
+});
+
+test("P0-6: text-left in a web file still suggests text-start", () => {
+  const f = nwIds('<p class="text-left">مرحبا</p>', "web");
+  assert.ok(f.some((x) => x.ruleId === "rtl-tailwind-physical" && /text-left → text-start/.test(x.message)), f.map((x) => x.ruleId).join(","));
+  assert.equal(classify("text-left").replacement, "text-start");
+  assert.equal(classify("text-left").nwPhysical, false);
+});

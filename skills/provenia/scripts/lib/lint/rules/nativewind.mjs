@@ -12,8 +12,11 @@ export function run(model, ctx) {
   }
   for (const item of model.classes) {
     if (item.nwPhysical) findings.push(hit("nw-physical-class", item, `${item.base} → ${item.replacement}`, item.raw));
-    if (item.base === "text-start" || item.base === "text-end" || (arabic && (item.base === "text-left" || item.base === "text-right"))) {
+    if (item.base === "text-start" || item.base === "text-end") {
       findings.push(hit("nw-text-start-unsupported", item, `${item.base} is dropped on native; remove it or use self-start / items-start`, item.raw));
+    }
+    if (arabic && (item.base === "text-left" || item.base === "text-right")) {
+      findings.push(hit("nw-text-align-physical", item, `${item.base}: textAlign is forced to the ${item.base.slice(5)} and ignores the text direction; omit it so auto follows the text`, item.raw));
     }
     if (item.variants.includes("rtl") || item.variants.includes("ltr")) {
       findings.push(hit("nw-rtl-variant-native", item, `${item.variants.includes("rtl") ? "rtl:" : "ltr:"} is unreliable on native`, item.raw));

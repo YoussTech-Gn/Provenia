@@ -4,7 +4,7 @@
 
 Static rules run by `provenia.mjs lint`. Severity `error` with certainty `certain` blocks delivery in the tiers listed; a `lead` never blocks. A rule with a fact ID is certain only for the package versions that fact lists in `assets/data/nativewind-support.json`; otherwise it is reported as a lead. RTL-only rules apply when the product has an RTL locale.
 
-77 rules.
+78 rules.
 
 ## tokens
 
@@ -92,7 +92,8 @@ Static rules run by `provenia.mjs lint`. Severity `error` with certainty `certai
 | Rule | Platforms | Severity / certainty | Catches | Fix | Fact | Credit |
 |---|---|---|---|---|---|---|
 | `nw-physical-class` (RTL) | rn | warn / lead | Physical NativeWind classes (ml-, mr-, pl-, pr-, left-, right-, rounded-l-, rounded-r-, border-l-, border-r-). Certainty follows the React Native swap behaviour, as rtl-rn-physical. | Use ms-, me-, ps-, pe-, start-, end-, rounded-s-, rounded-e-, border-s-, border-e-. | NW-01 |  |
-| `nw-text-start-unsupported` | rn | error / certain | text-start or text-end on native, where NativeWind drops them; or text-left/text-right on Arabic-capable text. | Remove the alignment class, or position the container with self-start or items-start. | NW-04 |  |
+| `nw-text-start-unsupported` | rn | error / certain | text-start or text-end on native, where NativeWind drops them (NW-04). | Remove the alignment class, or position the container with self-start or items-start. | NW-04 |  |
+| `nw-text-align-physical` (RTL) | rn | warn / lead | text-left or text-right on Arabic-capable native text: valid on native, but it forces one side and ignores the text direction. | Omit the alignment class so textAlign auto follows the text; confirm on a device. | NW-04 |  |
 | `nw-rtl-variant-native` (RTL) | rn | warn / lead | rtl: or ltr: variant classes on native, which are unreliable. | Prefer logical classes; use a variant only for decoration with a device mirror check. | NW-05 |  |
 | `nw-start-end-inset-newarch` | rn | warn / lead | start-*/end-* inset classes when the New Architecture is off or unknown. | Enable the New Architecture or use a different positioning approach. | NW-02 |  |
 | `nw-border-inline-physical-v4` (RTL) | rn | warn / lead | border-s-*/border-e-* on NativeWind 4, where the shorthand maps to physical sides. | Check on a device in RTL, or set start/end border styles directly. | NW-03 |  |

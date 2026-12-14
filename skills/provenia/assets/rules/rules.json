@@ -950,8 +950,24 @@
         "full"
       ],
       "needsFact": "NW-04",
-      "summary": "text-start or text-end on native, where NativeWind drops them; or text-left/text-right on Arabic-capable text.",
+      "summary": "text-start or text-end on native, where NativeWind drops them (NW-04).",
       "fix": "Remove the alignment class, or position the container with self-start or items-start.",
+      "credit": null,
+      "status": "implemented"
+    },
+    {
+      "id": "nw-text-align-physical",
+      "category": "nativewind",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "rn"
+      ],
+      "rtlOnly": true,
+      "blockingInTiers": [],
+      "needsFact": "NW-04",
+      "summary": "text-left or text-right on Arabic-capable native text: valid on native, but it forces one side and ignores the text direction.",
+      "fix": "Omit the alignment class so textAlign auto follows the text; confirm on a device.",
       "credit": null,
       "status": "implemented"
     },

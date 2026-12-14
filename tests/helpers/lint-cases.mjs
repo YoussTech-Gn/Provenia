@@ -69,6 +69,7 @@ const CASES = {
   "rtl-rn-font-gate": one("A.tsx", "export function S(){ useFonts({ Cairo }); return null }", rn),
   "nw-physical-class": one("A.tsx", "export function S(){return <View className=\"ml-4\"/>}", rn),
   "nw-text-start-unsupported": one("A.tsx", "export function S(){return <Text className=\"text-start\">مرحبا</Text>}", rn),
+  "nw-text-align-physical": one("A.tsx", "export function S(){return <Text className=\"text-left\">مرحبا</Text>}", rn),
   "nw-rtl-variant-native": one("A.tsx", "export function S(){return <View className=\"rtl:flex-row\"/>}", rn),
   "nw-start-end-inset-newarch": one("A.tsx", "export function S(){return <View className=\"start-2\"/>}", rn),
   "nw-border-inline-physical-v4": one("A.tsx", "export function S(){return <View className=\"border-s-2\"/>}", rn),

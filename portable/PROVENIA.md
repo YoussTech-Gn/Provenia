@@ -635,7 +635,7 @@ Each rule names the static or rendered check that backs it. "Reviewer" means no 
 | AR-12 | Use Arabic punctuation (`،` `؛` `؟`) in Arabic sentences | `rtl-latin-punct` |
 | AR-13 | No tatweel or justification stretching unless a reference shows it | `rtl-tatweel` |
 | AR-14 | Test real Arabic strings with long words and diacritics; never reversed Latin or Latin placeholders | `slop-placeholder-proof`, reviewer |
-| AR-15 | NativeWind: use logical classes `ms-` `me-` `ps-` `pe-` (and `start-`/`end-` insets only on the New Architecture, fact NW-02). Do not use `text-start`/`text-end`: they are dropped on native (NW-04); omit the alignment so `textAlign: "auto"` follows the text, or position the container with `self-start`/`items-start`. On NativeWind 4, `border-s-*`/`border-e-*` map to physical sides (NW-03), so check them on a device | `nw-physical-class`, `nw-text-start-unsupported`, `nw-start-end-inset-newarch`, `nw-border-inline-physical-v4` |
+| AR-15 | NativeWind: use logical classes `ms-` `me-` `ps-` `pe-` (and `start-`/`end-` insets only on the New Architecture, fact NW-02). Do not use `text-start`/`text-end`: they are dropped on native (NW-04); omit the alignment so `textAlign: "auto"` follows the text, or position the container with `self-start`/`items-start`. `text-left`/`text-right` are valid on native but force one side, so they are flagged as a lead on Arabic text. On NativeWind 4, `border-s-*`/`border-e-*` map to physical sides (NW-03), so check them on a device | `nw-physical-class`, `nw-text-start-unsupported`, `nw-text-align-physical`, `nw-start-end-inset-newarch`, `nw-border-inline-physical-v4` |
 | AR-16 | Direction is a platform setting: keep RTL support on (`expo-localization` plugin `supportsRTL`, default true, or `android:supportsRtl`), declare the Arabic locale in `supportedLocales` for per-app language, read `I18nManager.isRTL` instead of assuming it, and never call `forceRTL` outside development (`allowRTL`/`forceRTL` take effect after an app restart) | `rtl-rn-supports-false`, `rtl-rn-force-in-prod`, `mobile-rtl-not-applied` |
 | AR-17 | React Native's `left`/`right` styles swap in RTL today (`doLeftAndRightSwapInRTL` defaults to true), and an open RFC (react-native #59404) would remove the swap. Write `start`/`end` styles so the result is the same either way. `doctor` reads the installed React Native and reports the swap as an inferred or measured fact; never hard-code either behaviour | `rtl-rn-physical` (version-aware) |
 | AR-18 | Mirror direction-bearing icons on native (chevrons, back arrows, progress) with `I18nManager.isRTL ? { transform: [{ scaleX: -1 }] } : undefined`; do not mirror logos, media controls, clocks or checkmarks | `rtl-rn-directional-icon`, `mobile-rtl-mirror` |
@@ -900,7 +900,7 @@ Optional Claude Code and Cursor stop hooks that run `gate` are planned for 4.1. 
 
 Static rules run by `provenia.mjs lint`. Severity `error` with certainty `certain` blocks delivery in the tiers listed; a `lead` never blocks. A rule with a fact ID is certain only for the package versions that fact lists in `assets/data/nativewind-support.json`; otherwise it is reported as a lead. RTL-only rules apply when the product has an RTL locale.
 
-77 rules.
+78 rules.
 
 ## tokens
 
@@ -988,7 +988,8 @@ Static rules run by `provenia.mjs lint`. Severity `error` with certainty `certai
 | Rule | Platforms | Severity / certainty | Catches | Fix | Fact | Credit |
 |---|---|---|---|---|---|---|
 | `nw-physical-class` (RTL) | rn | warn / lead | Physical NativeWind classes (ml-, mr-, pl-, pr-, left-, right-, rounded-l-, rounded-r-, border-l-, border-r-). Certainty follows the React Native swap behaviour, as rtl-rn-physical. | Use ms-, me-, ps-, pe-, start-, end-, rounded-s-, rounded-e-, border-s-, border-e-. | NW-01 |  |
-| `nw-text-start-unsupported` | rn | error / certain | text-start or text-end on native, where NativeWind drops them; or text-left/text-right on Arabic-capable text. | Remove the alignment class, or position the container with self-start or items-start. | NW-04 |  |
+| `nw-text-start-unsupported` | rn | error / certain | text-start or text-end on native, where NativeWind drops them (NW-04). | Remove the alignment class, or position the container with self-start or items-start. | NW-04 |  |
+| `nw-text-align-physical` (RTL) | rn | warn / lead | text-left or text-right on Arabic-capable native text: valid on native, but it forces one side and ignores the text direction. | Omit the alignment class so textAlign auto follows the text; confirm on a device. | NW-04 |  |
 | `nw-rtl-variant-native` (RTL) | rn | warn / lead | rtl: or ltr: variant classes on native, which are unreliable. | Prefer logical classes; use a variant only for decoration with a device mirror check. | NW-05 |  |
 | `nw-start-end-inset-newarch` | rn | warn / lead | start-*/end-* inset classes when the New Architecture is off or unknown. | Enable the New Architecture or use a different positioning approach. | NW-02 |  |
 | `nw-border-inline-physical-v4` (RTL) | rn | warn / lead | border-s-*/border-e-* on NativeWind 4, where the shorthand maps to physical sides. | Check on a device in RTL, or set start/end border styles directly. | NW-03 |  |
