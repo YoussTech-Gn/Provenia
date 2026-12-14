@@ -99,3 +99,20 @@ Recorded for follow-up only. None of these is a fact entry and no rule depends o
 | Hermes `Intl.NumberFormat` numbering system ignored on Apple, honoured on Android | Hermes PR and Java source | Android `NumberFormat.java` at `942bdab` exists and handles `numberingSystem`/`nu` (re-read); the iOS claim and PR #2397 NOT_RUN; no on-device test |
 | `writingDirection` on `Text` documented as iOS only | RN `text-style-props` docs | NOT_RUN |
 | No NativeWind doc names Expo SDK 58/59 or RN 0.89+ | installation page, `rc-compatibility.md` | Consistent with NW-06; not re-read |
+
+## 4.1 research (read 2026-12-14)
+
+Full notes, with a status for each item: [research/2026-12-facts-4.1.md](research/2026-12-facts-4.1.md). A research pass (Gemini) answered first, and the lead re-read the rows marked "lead". Rows marked "reported" were not re-read and are not fact entries.
+
+| Source | Commit / version | License (as found) | Read by | Used for |
+|---|---|---|---|---|
+| `https://code.claude.com/docs/en/hooks` and `hooks-guide` | page as of 2026-12-14 | proprietary docs | lead | P1-4 Claude `Stop` hook: `decision`/`reason`, exit 2, `stop_hook_active`, 8-continuation cap, settings shape, 600 s timeout |
+| `https://cursor.com/docs/hooks`, `/docs/reference/third-party-hooks` | page as of 2026-12-14 | proprietary docs | reported (host blocked for lead) | P1-4 Cursor `stop` hook: `followup_message`, `loop_count`, `loop_limit` 5, `.cursor/hooks.json` |
+| `https://registry.npmjs.org/-/package/<pkg>/dist-tags` | 2026-12-14 | n/a | lead | dist-tags for nativewind, react-native-css(-interop), expo, react-native, tailwindcss, expo-localization |
+| npm registry package documents | nativewind 5.0.0-rc.2 and 4.2.7, react-native-css 4.0.0-rc.1, react-native-css-interop 0.2.7 | MIT | lead | peer dependency ranges |
+| expo/expo `packages/expo/bundledNativeModules.json` | branch `sdk-58` | MIT | lead | Expo 58 pins react-native 0.88.2 |
+| `react-native-css-interop-0.2.7.tgz`, `src/css-to-rn/parseDeclaration.ts` | sha1 `c6e8d8f` | MIT | lead | NW-04: `textAlign` allows auto/left/right/center/justify only |
+| `react-native-css-4.0.0-rc.1.tgz`, `src/compiler/declarations.ts` | sha1 `ab73265` | MIT | lead | NW-04 in the v5 RC: same allowed set |
+| github.com/nativewind/nativewind and react-native-css releases pages | page as of 2026-12-14 | MIT | reported | RC pair notes; RN 0.88 shim mention |
+| AOSP `LocaleManagerShellCommand.java` | `12f5992e4df6` | Apache-2.0 | reported | P1-1 `cmd locale set-app-locales` |
+| developer.android.com `tools/adb`, `training/tv/accessibility` | page as of 2026-12-14 | CC-BY 2.5 / Apache-2.0 | reported | P1-1 `screencap -p`, `font_scale` |
