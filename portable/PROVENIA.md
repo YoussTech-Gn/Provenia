@@ -762,7 +762,7 @@ Mobile limits:
 
 ## Surfaces
 
-Every measurement and check names the surface it came from: `web`, `rn-web`, `android` or `ios`. `android` and `ios` are native. A claim about a native platform is supported only by evidence from that platform. `rn-web` evidence never satisfies a native requirement; a mobile deliverable verified only in Expo Web stays `UNVERIFIED_DRAFT` for that platform.
+Every measurement and check names the surface it came from: `web`, `rn-web`, `android` or `ios`. `android` and `ios` are native. A claim about a native platform is supported only by evidence from that platform. `render --target rn-web` audits an Expo Web URL or static export. G19 keeps native platforms at `UNVERIFIED_DRAFT` when the available render evidence is from Expo Web alone.
 
 Android device evidence comes from `render --target android`. Its integration tests use synthetic adb responses and real-device acceptance is pending. `gate --reverify` recomputes Android checks from saved, hashed artifacts offline. iOS needs a separate device workflow or a recorded user scope decision.
 
@@ -846,7 +846,7 @@ Commands are listed with the release that ships them. A command that is not pres
 | `report` | Writes `.provenia/report.md` with the proof table and check results | 4.0.0 (available) |
 | `render --target web` | Browser render audit at several widths and RTL checks | 4.0.0 (available) |
 | `motion --from <report.json>` | Imports a Kinetia motion report (`interrupt_probe`, `analyze_recording`, `slop_check`) as lead, non-blocking `motion-*` checks; `--surface`, `--source <file>` (edits make it stale), `--scope` | 4.1 (available) |
-| `render --target rn-web` | Browser render of a React Native web build, clone guard | 4.1 (planned) |
+| `render --target rn-web` | Browser audit of a React Native web build. Native checks remain `NOT_TESTED`. | 4.1 (available) |
 | `extract-url` | Computed styles of a live or built reference | 4.1 (planned) |
 | `render --compare-ref` | Clone guard against a reference | 4.1 (planned) |
 | `render --target android` | Native evidence through `adb` with settings restored. Integration tested against synthetic adb; real-device acceptance pending. | 4.1 (available) |

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, writeFileSync, readFileSync, mkdirSync, symlinkSync, rmSync } from "node:fs";
+import { copyFileSync, mkdtempSync, writeFileSync, readFileSync, mkdirSync, symlinkSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,6 +13,7 @@ import { layoutProbe, compareMirror } from "../skills/provenia/scripts/lib/rende
 import { CHECKS, RTL_CHECKS, deterministicBootstrap } from "../skills/provenia/scripts/cmd/render.mjs";
 import { validate, loadSchema } from "../skills/provenia/scripts/lib/schema.mjs";
 import { sha256 } from "../skills/provenia/scripts/lib/hash.mjs";
+import { makeProjects } from "./fixtures/projects/make-projects.mjs";
 import { runInNewContext } from "node:vm";
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -20,6 +21,46 @@ const cli = join(repo, "skills/provenia/scripts/provenia.mjs");
 const fixture = (name) => join(repo, "tests/fixtures/web", name);
 const temporary = (t) => { const dir = mkdtempSync(join(tmpdir(), "provenia-render-test-")); t.after(() => rmSync(dir, { recursive: true, force: true })); return dir; };
 const run = (target, dir, ...args) => spawnSync(process.execPath, [cli, "render", target, "--out", dir, "--json", ...args], { cwd: repo, encoding: "utf8", timeout: 120000 });
+
+const rnWebLimit = "Web rendering of the same code; native checks NOT_TESTED";
+test("rn-web labels the web fixture and leaves Android unverified under G19", (t) => {
+  const dir = temporary(t);
+  makeProjects(dir);
+  const root = join(dir, "mobile-rnweb-only");
+  rmSync(join(root, ".provenia/runs/w1/render-rnweb.json"));
+  const exportDir = join(root, "dist");
+  mkdirSync(exportDir);
+  copyFileSync(join(fixture("render-rtl-good"), "index.html"), join(exportDir, "index.html"));
+  const backend = resolveBackend("auto").backend;
+  const args = [cli, "render", exportDir, "--target", "rn-web", "--root", root, "--backend", backend, "--json"];
+  const render = spawnSync(process.execPath, args, { cwd: repo, encoding: "utf8", timeout: 120000 });
+  assert.ok((backend === "none" ? [3] : [0, 1]).includes(render.status), render.stderr);
+  const env = JSON.parse(render.stdout);
+  assert.deepEqual(validate(env, loadSchema("envelope")), []);
+  assert.equal(env.surface, "rn-web");
+  assert.ok(env.limits.length && env.limits.every((limit) => limit.includes(rnWebLimit)));
+  assert.ok(env.checks.length && env.checks.every(({ id }) => id.startsWith("render-")));
+  if (backend !== "none") {
+    assert.ok(env.checks.some(({ status }) => status === "PASS"));
+    const blocking = env.checks.some(({ status, blocking }) => status === "FAIL" && blocking);
+    assert.equal(render.status, blocking ? 1 : 0);
+  }
+
+  const gate = spawnSync(process.execPath, [cli, "gate", "--root", root], { encoding: "utf8" });
+  assert.equal(gate.status, 10, gate.stderr);
+  assert.match(gate.stdout, /android=UNVERIFIED_DRAFT/);
+  const details = JSON.parse(readFileSync(join(root, ".provenia/gate.json"), "utf8"));
+  assert.ok(details.rules.some(({ id, outcome, surface }) => id === "G19" && outcome === "fail" && surface === "android"));
+});
+
+test("rn-web accepts an Expo web server URL and preserves no-browser reporting", (t) => {
+  const render = run("http://localhost:8081/", temporary(t), "--target", "rn-web", "--backend", "none");
+  assert.equal(render.status, 3, render.stderr);
+  const env = JSON.parse(render.stdout);
+  assert.equal(env.surface, "rn-web");
+  assert.ok(env.checks.every(({ status, reason }) => status === "SKIPPED" && reason === "no-browser"));
+  assert.ok(env.limits.every((limit) => limit.includes(rnWebLimit)));
+});
 
 test("backend selection honors priority and explicit choices without launching", () => {
   const calls = [];
@@ -134,9 +175,9 @@ test("backend none always writes a valid web envelope, every check skipped, exit
   assert.deepEqual(JSON.parse(readFileSync(join(dir, "render.json"), "utf8")), env);
 });
 
-test("render rejects deferred targets and malformed flags as usage errors", (t) => {
+test("render rejects unknown targets and malformed flags as usage errors", (t) => {
   const dir = temporary(t);
-  for (const args of [["--target", "rn-web"], ["--compare-ref", "R1"], ["--widths", "0"], ["--height", "0"], ["--state", "bad=no-query-prefix"], ["--backend", "invalid"]]) {
+  for (const args of [["--target", "unknown"], ["--compare-ref", "R1"], ["--widths", "0"], ["--height", "0"], ["--state", "bad=no-query-prefix"], ["--backend", "invalid"]]) {
     assert.equal(run(fixture("overflow-320"), dir, ...args).status, 2, args.join(" "));
   }
 });

@@ -19,7 +19,7 @@ Commands are listed with the release that ships them. A command that is not pres
 | `report` | Writes `.provenia/report.md` with the proof table and check results | 4.0.0 (available) |
 | `render --target web` | Browser render audit at several widths and RTL checks | 4.0.0 (available) |
 | `motion --from <report.json>` | Imports a Kinetia motion report (`interrupt_probe`, `analyze_recording`, `slop_check`) as lead, non-blocking `motion-*` checks; `--surface`, `--source <file>` (edits make it stale), `--scope` | 4.1 (available) |
-| `render --target rn-web` | Browser render of a React Native web build, clone guard | 4.1 (planned) |
+| `render --target rn-web` | Browser audit of a React Native web build. Native checks remain `NOT_TESTED`. | 4.1 (available) |
 | `extract-url` | Computed styles of a live or built reference | 4.1 (planned) |
 | `render --compare-ref` | Clone guard against a reference | 4.1 (planned) |
 | `render --target android` | Native evidence through `adb` with settings restored. Integration tested against synthetic adb; real-device acceptance pending. | 4.1 (available) |

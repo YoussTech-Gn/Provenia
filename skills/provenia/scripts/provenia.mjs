@@ -13,7 +13,7 @@ export const COMMANDS = {
   ref: "Register a reference (ref add <path|url> --id R1)",
   contrast: "WCAG contrast of colour pairs",
   "measure-image": "Measure colour, area share and rhythm in a reference image",
-  render: "Browser render audit (--target web) or Android adb audit (--target android; synthetic integration tests)",
+  render: "Browser audit (--target web or rn-web) or Android adb audit (--target android; synthetic integration tests)",
   lint: "Static token, RTL, anti-slop, accessibility, motion and React Native rules",
   gate: "Decide the delivery state from the proof ledger and run artifacts",
   report: "Write .provenia/report.md",
