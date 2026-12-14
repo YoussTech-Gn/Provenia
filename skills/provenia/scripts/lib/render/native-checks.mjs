@@ -11,6 +11,9 @@ const intersects = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] >
 const identifier = (node) => node.resourceId || node.text || node.contentDesc || node.bounds.join(",");
 const violations = (nodes) => nodes.length ? fail({ nodes: nodes.map(identifier) }) : pass();
 const arabic = (node) => /\p{Script=Arabic}/u.test(node.text);
+// Pixel tolerance for position comparisons: 1 dp, never under 2 px. Android rounds layout
+// positions to whole pixels, so a correctly mirrored or right-aligned element can be 1 px off.
+const tolerance = (screen) => Math.max(2, Math.round((screen.density > 0 ? screen.density : 160) / 160));
 
 export function parseInsets(output) {
   const bars = new Map();
@@ -114,10 +117,13 @@ function contrast(screen) {
     if (pixels) measured.push({ node: identifier(node), ratio: contrastRatio(pixels.foreground, pixels.background) });
     else unreadable.push(identifier(node));
   }
-  // The tree does not expose font size or weight. Use the normal-text WCAG AA ratio.
-  const below = measured.filter(({ ratio }) => ratio < 4.5);
+  // The tree does not expose font size or weight. Below 3:1 fails at any size (WCAG AA large
+  // text). Between 3:1 and 4.5:1 the result depends on the size, so the check cannot decide.
+  const below = measured.filter(({ ratio }) => ratio < 3);
   if (below.length) return fail({ below });
   if (!measured.length || unreadable.length) return skip("text-colors-unresolved");
+  const undecided = measured.filter(({ ratio }) => ratio < 4.5);
+  if (undecided.length) return { status: "SKIPPED", reason: "text-size-unknown", evidence: { undecided } };
   return pass({ measured });
 }
 
@@ -138,14 +144,15 @@ function mirroredControls(screen, baseline) {
     return matching.length === 1 ? matching[0] : null;
   };
   const originals = interactive(baseline), current = interactive(screen), matched = [];
+  const slack = 2 * tolerance(baseline);
   for (const node of originals) {
     if (!node.resourceId || !unique(originals, node.resourceId)) continue;
     const next = unique(current, node.resourceId);
     if (!next) continue;
     const [left, , right] = node.bounds, [rtlLeft, , rtlRight] = next.bounds;
     const ltrCenter = left + right, rtlCenter = rtlLeft + rtlRight;
-    if (ltrCenter === baseline.width) continue;
-    matched.push({ id: node.resourceId, mirrored: ltrCenter === 2 * baseline.width - rtlCenter });
+    if (Math.abs(ltrCenter - baseline.width) <= slack) continue;
+    matched.push({ id: node.resourceId, mirrored: Math.abs(ltrCenter - (2 * baseline.width - rtlCenter)) <= slack });
   }
   return matched;
 }
@@ -165,7 +172,10 @@ function rtlMirror(screen, baseline) {
 
 function rtlInkEdge(screen) {
   const samples = labels(screen).filter(arabic).map((node) => ({ node, pixels: sample(screen.image, node.bounds) }));
-  const bad = samples.filter(({ pixels }) => pixels && (pixels.rightGap === 0 || pixels.rightGap > pixels.leftGap));
+  // Fail only when the ink sits clearly nearer the left edge. Ink touching the right edge is
+  // normal for a wrap-content view, and centred text has equal gaps within the tolerance.
+  const slack = tolerance(screen);
+  const bad = samples.filter(({ pixels }) => pixels && pixels.rightGap - pixels.leftGap > slack);
   if (bad.length) return violations(bad.map(({ node }) => node));
   return samples.length && samples.every(({ pixels }) => pixels) ? pass() : skip("arabic-ink-unresolved");
 }

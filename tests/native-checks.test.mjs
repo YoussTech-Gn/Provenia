@@ -7,10 +7,10 @@ import { checks, parseInsets } from "../skills/provenia/scripts/lib/render/nativ
 const xml = readFileSync(new URL("./fixtures/android/tree.xml", import.meta.url), "utf8");
 const bars = "InsetsSource: type=statusBars frame=[0,0][200,20] visible=true\nInsetsSource: type=navigationBars frame=[0,140][200,160] visible=true";
 const width = 200, height = 160;
-function image({ rtl = false, dark = false, foreground = dark ? 255 : 0, inkEdge = false } = {}) {
+function image({ rtl = false, dark = false, foreground = dark ? 255 : 0, inkEdge = false, span = null } = {}) {
   const data = Buffer.alloc(width * height * 4, 255);
   if (dark) for (let i = 0; i < data.length; i += 4) data.fill(0, i, i + 3);
-  const x1 = rtl ? 147 : 20, x2 = rtl ? (inkEdge ? 190 : 183) : 47;
+  const [x1, x2] = span ?? [rtl ? 147 : 20, rtl ? (inkEdge ? 190 : 183) : 47];
   for (let y = 54; y < 65; y++) {
     for (let x = x1; x < x2; x++) data.fill(foreground, (y * width + x) * 4, (y * width + x) * 4 + 3);
   }
@@ -55,7 +55,7 @@ for (const [id, pass, fail] of [
       tree.match(/<node package="com.example.fixture" resource-id="label"[^>]+\/>/)[0].replace('resource-id="label"', `resource-id="label-${i}"`)).join("") + "</hierarchy>");
     return [screen(repeated(rtlTree), image({ rtl: true })), screen(repeated(xml))];
   }, () => [rtlScreen(), { ...baseline(), nodes: rtlScreen().nodes }]],
-  ["mobile-rtl-ink-edge", () => [rtlScreen()], () => [screen(rtlTree, image({ rtl: true, inkEdge: true }))]],
+  ["mobile-rtl-ink-edge", () => [rtlScreen()], () => [screen(rtlTree, image({ rtl: true, span: [133, 160] }))]],
 ]) {
   test(`${id} evaluates positive and negative synthetic evidence`, () => {
     assert.equal(audit(id, ...pass()), "PASS");
@@ -67,4 +67,18 @@ test("unreadable safe area, unsampled ink and unchanged font geometry stay SKIPP
   assert.equal(audit("mobile-safe-area", { ...baseline(), insets: null }), "SKIPPED");
   assert.equal(audit("mobile-contrast-light", screen(xml, image({ foreground: 255 }))), "SKIPPED");
   assert.equal(audit("mobile-font-scale-overflow", baseline(), baseline()), "SKIPPED");
+});
+
+test("position checks allow 1 dp (min 2 px) of rounding; contrast between 3:1 and 4.5:1 is undecided", () => {
+  // Arabic ink touching the right edge of a wrap-content view, or centred, is right for RTL.
+  assert.equal(audit("mobile-rtl-ink-edge", screen(rtlTree, image({ rtl: true, inkEdge: true }))), "PASS");
+  assert.equal(audit("mobile-rtl-ink-edge", screen(rtlTree, image({ rtl: true, span: [145, 176] }))), "PASS");
+  // A mirror that is 1 px off still counts; 10 px off does not.
+  const shifted = (dx) => screen(rtlTree.replaceAll("[130,30][190,90]", `[${130 + dx},30][${190 + dx},90]`), image({ rtl: true }));
+  assert.equal(audit("mobile-rtl-not-applied", shifted(-1), baseline()), "PASS");
+  assert.equal(audit("mobile-rtl-not-applied", shifted(-10), baseline()), "FAIL");
+  // About 3.9:1 depends on text size, which the tree does not give.
+  const mid = checks["mobile-contrast-light"](screen(xml, image({ foreground: 130 })));
+  assert.equal(mid.status, "SKIPPED");
+  assert.equal(mid.reason, "text-size-unknown");
 });
