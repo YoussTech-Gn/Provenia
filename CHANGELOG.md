@@ -18,6 +18,10 @@ Git history starts on 2026-12-01 with two commits: `dd9ddec` (usage guide) and `
 - `gate --hook claude` and `gate --hook cursor` are optional stop-hook adapters. They stay off unless you copy `assets/hooks/claude-settings.json` or `assets/hooks/cursor-hooks.json` yourself. They do not write user settings.
 - Eval scenarios E7 (`evals/04-arabic-wallet-expo.md`) and E8 (`evals/05-rnweb-honesty.md`) are pass criteria only. They were not run.
 
+### Removed
+
+- Development notes that are not for people who use the skill: `docs/CORE_MEASUREMENT.md` and `docs/DOCTOR_INIT_REF.md` (task notes for `measure-image`, `contrast`, `doctor`, `init` and `ref`; the command table in `references/scripts.md` is the user-facing description) and `docs/upstream/kinetia-contract-provenia-4.patch` (an unapplied change proposed to another repository).
+
 ### Changed
 
 - The default branch is `main` (renamed from `Master`). Install commands, raw links, `llms.txt`, the CI trigger and the contributing guide use `main`. The manual install command in `docs/INSTALL.md` also names the archive folder `Provenia-Design-main`, which follows the repository name; the old `Provenia-Master` name no longer matched.
