@@ -30,6 +30,11 @@ Work toward 4.1.0 (branch, not released).
 
 - `provenia motion --from <kinetia-report.json>` and gate rule G21 (`config.motion`), contract `motion-evidence/1` with Kinetia.
 - CI workflow (`.github/workflows/ci.yml`).
+- Lead rule `opt-tabular-nums-missing`: a literal price, numeric table cell, or live counter/timer without tabular figures.
+- Lead rule `mobile-continuous-corners`: a literal React Native radius of 16 or more without `borderCurve: 'continuous'`, skipping capsules and circles. NativeWind scale classes are not treated as known radii; only `rounded-[Npx]` is.
+- Lead rule `opt-dark-elevation-flat`: in a dark token context, `surface`/`bg` elevated, raised, overlay, 1 or 2 colours that are not lighter than the base. Other names are ignored.
+- Lead rules `opt-concentric-radius-drift` and `opt-heading-wrap-balance`, only when the radii and padding, or the heading's own styles, are literals in the same file.
+- `assets/rules/family-map.json` pairs Provenia lint rules with Lumeni rules that check the same condition. `lint --profile visual-only` runs the unmapped token, anti-slop and NativeWind rules plus the `opt-*` rules and `mobile-continuous-corners`. The default profile remains `full`.
 
 ## [4.0.0] - 2026-12-12
 

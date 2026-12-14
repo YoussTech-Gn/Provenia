@@ -41,9 +41,9 @@ Each line is a condition a reviewer or the linter can observe, followed by the r
 - Safe areas come from `react-native-safe-area-context`, navigation headers, or `contentInsetAdjustmentBehavior="automatic"` on scroll views, never from fixed top or bottom padding: notches and system bars differ per device.
 - Screen titles live in the navigation header, not in a hand-placed `Text`: the platform header handles back navigation, large titles and accessibility.
 - Spacing between siblings uses `gap` rather than margins on each child: one value to change, no doubled edges.
-- Rounded rectangles that are not capsules use continuous corners (`borderCurve: 'continuous'`) where the platform supports them, so radii look native on iOS.
+- Rounded rectangles that are not capsules use continuous corners (`borderCurve: 'continuous'`) where the platform supports them, so radii look native on iOS (`mobile-continuous-corners`).
 - Shadows use the `boxShadow` style where the installed React Native supports it; the legacy shadow props and `elevation` are reported as leads (check whether `boxShadow` needs the New Architecture on the installed version).
-- Numbers that change in place (counters, prices, timers) use tabular figures so they do not jitter.
+- Numbers that change in place (counters, prices, timers) use tabular figures so they do not jitter (`opt-tabular-nums-missing`).
 - Values a user may need to copy (codes, IDs, error text) are selectable.
 - Screen size comes from `useWindowDimensions` and flex layout, not a one-time measurement that misses rotation and split screen.
 - Text respects the system font scale. `allowFontScaling={false}` is a blocking failure; a `maxFontSizeMultiplier` below 1.3 is a lead. Containers that hold text do not have fixed heights.

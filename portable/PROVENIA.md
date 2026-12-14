@@ -325,7 +325,7 @@ The four mode names follow Impeccable by Paul Bakaus (Apache-2.0); the definitio
 
 **Contrast:** For web text, evaluate applicable WCAG requirements: normally ≥4.5:1, or ≥3:1 for qualifying large text. Determine large-text eligibility from actual size/weight under the criterion; a heading is not automatically large text. Test relevant non-text controls and indicators too. These are standards-based targets, not inspection results. Calculate actual foreground/background pairs, including transparency and variable backgrounds. Do not infer whole-product conformance from a few pairs.
 
-**Typography:** Prefer a coherent family/weight set. Use reading measures appropriate to script, viewport, and content; 65–75 characters is a possible long-form Latin target, not a mobile requirement. Inspect headline wrapping. Use tabular numerals for aligned changing data where supported. Match Arabic/Latin fonts optically, verify shaping/diacritics, and allow appropriate line height. Do not apply Latin tracking rules blindly to Arabic. Use language-appropriate punctuation and nonbreaking units when useful.
+**Typography:** Prefer a coherent family/weight set. Use reading measures appropriate to script, viewport, and content; 65–75 characters is a possible long-form Latin target, not a mobile requirement. Inspect headline wrapping. Use tabular numerals for aligned changing data where supported (`opt-tabular-nums-missing`). Match Arabic/Latin fonts optically, verify shaping/diacritics, and allow appropriate line height. Do not apply Latin tracking rules blindly to Arabic. Use language-appropriate punctuation and nonbreaking units when useful.
 
 **Spacing, shape, depth:** Derive a consistent scale; 4 or 8 units are possible bases, not mandatory discoveries. Document optical exceptions. Use concentric radii where relevant, a small depth vocabulary, and coherent materials. Necessary boundaries must remain visible. Flat styles are valid; never force shadows or movement to claim life.
 
@@ -489,9 +489,9 @@ Each line is a condition a reviewer or the linter can observe, followed by the r
 - Safe areas come from `react-native-safe-area-context`, navigation headers, or `contentInsetAdjustmentBehavior="automatic"` on scroll views, never from fixed top or bottom padding: notches and system bars differ per device.
 - Screen titles live in the navigation header, not in a hand-placed `Text`: the platform header handles back navigation, large titles and accessibility.
 - Spacing between siblings uses `gap` rather than margins on each child: one value to change, no doubled edges.
-- Rounded rectangles that are not capsules use continuous corners (`borderCurve: 'continuous'`) where the platform supports them, so radii look native on iOS.
+- Rounded rectangles that are not capsules use continuous corners (`borderCurve: 'continuous'`) where the platform supports them, so radii look native on iOS (`mobile-continuous-corners`).
 - Shadows use the `boxShadow` style where the installed React Native supports it; the legacy shadow props and `elevation` are reported as leads (check whether `boxShadow` needs the New Architecture on the installed version).
-- Numbers that change in place (counters, prices, timers) use tabular figures so they do not jitter.
+- Numbers that change in place (counters, prices, timers) use tabular figures so they do not jitter (`opt-tabular-nums-missing`).
 - Values a user may need to copy (codes, IDs, error text) are selectable.
 - Screen size comes from `useWindowDimensions` and flex layout, not a one-time measurement that misses rotation and split screen.
 - Text respects the system font scale. `allowFontScaling={false}` is a blocking failure; a `maxFontSizeMultiplier` below 1.3 is a lead. Containers that hold text do not have fixed heights.
@@ -851,6 +851,8 @@ Commands are listed with the release that ships them. A command that is not pres
 | `render --compare-ref` | Clone guard against a reference | 4.1 (planned) |
 | `render --target android` | Native device evidence through `adb` with settings restored | 4.1 (planned) |
 
+`lint --profile visual-only` runs the token, anti-slop and NativeWind rules that are not mapped in `assets/rules/family-map.json`, plus the `opt-*` rules and `mobile-continuous-corners`, while the default profile `full` runs every rule.
+
 ## Exit codes
 
 `0` ran with no blocking failure; `1` ran with at least one blocking failure; `2` usage error; `3` a required capability is missing (no browser, no device), envelope written with checks `SKIPPED`; `4` internal error. `gate` exits `0` for `VERIFIED_FOR_REVIEW`, `10` for `UNVERIFIED_DRAFT`, `11` for `BLOCKED`.
@@ -873,7 +875,7 @@ Provenia works alone. When other tools are installed, use them as evidence produ
   - `provenia motion --from <kinetia-report.json>` imports `kinetia interrupt_probe`, `analyze_recording` or `slop_check` output. Each check becomes `motion-<id>` (underscores to hyphens) with its status unchanged, `certainty: lead`, never blocking, `reverifiable: false`. Kinetia's own `VERIFIED/PARTIAL/NOT_TESTED` words are never mapped to a delivery state.
   - Pass the animated source files with `--source`; editing them makes the imported evidence stale.
   - Gate rule G21 uses it only when `config.motion.required` is true: web needs `motion-reduced-motion` and `motion-interruption` PASS (plus `motion-direction` with RTL); Android needs `motion-still-runs` and `motion-capture-adequate` PASS from a recording. Missing or failing caps that surface at `UNVERIFIED_DRAFT`, never `BLOCKED`, and the gate line ends with `motion=PASS|FAIL|NOT_TESTED`. When not required, the report lists the checks for review only.
-- **Lumeni** (UX audit): whole-journey usability and accessibility review of a running product. Provenia audits contrast, targets and focus for its own output; Lumeni reviews journeys. Both use the same JSON envelope keys.
+- **Lumeni** (UX audit): whole-journey usability and accessibility review of a running product. Provenia audits contrast, targets and focus for its own output; Lumeni reviews journeys. Both use the same JSON envelope keys. `assets/rules/family-map.json` pairs each Provenia lint rule that checks the same condition as a Lumeni rule (read from Lumeni `docs/CONTRACTS.md` at `6961cd8`). `lint --profile visual-only` skips the mapped token, anti-slop and NativeWind rules so the two can run together without repeating those findings; without Lumeni, the default `full` profile still runs every rule.
 
 ## External evidence producers
 
@@ -904,7 +906,7 @@ Optional Claude Code and Cursor stop hooks that run `gate` are planned for 4.1. 
 
 Static rules run by `provenia.mjs lint`. Severity `error` with certainty `certain` blocks delivery in the tiers listed; a `lead` never blocks. A rule with a fact ID is certain only for the package versions that fact lists in `assets/data/nativewind-support.json`; otherwise it is reported as a lead. RTL-only rules apply when the product has an RTL locale.
 
-78 rules.
+83 rules.
 
 ## tokens
 
@@ -919,6 +921,10 @@ Static rules run by `provenia.mjs lint`. Severity `error` with certainty `certai
 | `token-unknown-var` | web, rn | warn / lead | A CSS variable or theme key that no token source defines. | Define the token or fix the name. |  |  |
 | `token-parity` | web, rn | error / certain | The same token name has different values in two token sources. | Make one source authoritative and derive the other. |  |  |
 | `token-nearest` | web, rn | info / lead | Information attached to colour findings: the nearest existing token by OKLab difference of 5 or less. | Replace the literal with that token if it fits. |  |  |
+| `opt-tabular-nums-missing` | web, rn | warn / lead | A price, a numeric table cell, or a live counter/timer whose text and font styling are both literal in the same file, without tabular-nums. | Set font-variant-numeric: tabular-nums, the tabular-nums class, or fontVariant: ['tabular-nums']. |  |  |
+| `opt-dark-elevation-flat` | web, rn | warn / lead | In a dark context, an elevated surface token (surface/bg plus elevated, raised, overlay, 1 or 2) whose WCAG relative luminance is not above its base. Other names stay silent. | Lift the elevated surface above the base surface in dark mode. |  |  |
+| `opt-concentric-radius-drift` | web, rn | warn / lead | A direct child whose border radius, the parent's border radius, and the parent's uniform padding are all literals in the same file, and the inner radius is at least the outer or the outer is not the inner plus that padding. | Set the inner radius to the outer radius minus the padding between them. |  |  |
+| `opt-heading-wrap-balance` | web | warn / lead | An h1 or h2 whose own literal styles in the same file do not set text-wrap: balance. Missing or dynamic styles stay silent. | Set text-wrap: balance, or the text-balance class, on the heading. |  |  |
 
 ## rtl
 
@@ -1023,6 +1029,7 @@ Static rules run by `provenia.mjs lint`. Severity `error` with certainty `certai
 | `mobile-tell-uniform-padding` | rn | warn / lead | One spacing value is 70 % or more of all spacing literals (mobile tell M-07). | Use a spacing scale with distinct roles. |  |  |
 | `mobile-tell-uniform-press-scale` | rn | warn / lead | Identical press-scale feedback on every pressable (mobile tell M-08). | Match feedback to the control. |  |  |
 | `mobile-tell-entrance-everywhere` | rn | warn / lead | Entrance animations on every list (mobile tell M-09). | Animate only meaningful changes. |  |  |
+| `mobile-continuous-corners` | rn | warn / lead | A StyleSheet or inline style with a literal borderRadius of 16 or more and no borderCurve: 'continuous', unless that radius is half a literal width or height. NativeWind scale classes are ignored; only a literal rounded-[Npx] is checked. | Set borderCurve: 'continuous' on rounded rectangles that are not capsules or circles. |  |  |
 
 ---
 

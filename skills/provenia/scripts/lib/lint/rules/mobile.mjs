@@ -75,7 +75,61 @@ export function run(model) {
   const lists = (model.source.match(/FlatList|SectionList|\.map\s*\(/g) ?? []).length;
   const entering = (model.source.match(/entering\s*=/g) ?? []).length;
   if (lists >= 2 && entering >= 2) findings.push({ ruleId: "mobile-tell-entrance-everywhere", line: lineOf(model.source, "entering"), column: 1, message: "entrance animation on every list", snippet: "entering" });
+  findings.push(...continuousCorners(model));
   return dedupe(findings);
+}
+
+// NativeWind scale classes (rounded-2xl and the rest) are not literals: the theme can
+// override them. Only rounded-[Npx] names a radius in the file.
+function continuousCorners(model) {
+  const findings = [];
+  for (const obj of model.styleObjects) {
+    const radiusProp = obj.properties.find((p) => p.key === "borderRadius");
+    const radius = literalRadius(radiusProp);
+    if (radius == null || radius < 16) continue;
+    const curve = obj.properties.find((p) => p.key === "borderCurve");
+    if (curve?.dynamic) continue;
+    if (curve && String(curve.value) === "continuous") continue;
+    const width = literalDim(obj.properties, "width");
+    const height = literalDim(obj.properties, "height");
+    if ((width != null && radius * 2 === width) || (height != null && radius * 2 === height)) continue;
+    findings.push(hit("mobile-continuous-corners", radiusProp, `borderRadius ${radius} has no borderCurve: 'continuous'`, String(radius)));
+  }
+  for (const el of model.elements) {
+    if (styleBindingDynamic(el)) continue;
+    const props = propsOf(el, model);
+    if (props.some((p) => p.key === "borderCurve" && p.dynamic)) continue;
+    if (props.some((p) => p.key === "borderCurve" && String(p.value) === "continuous")) continue;
+    for (const raw of el.classes) {
+      const match = /^rounded-\[(\d+(?:\.\d+)?)px\]$/.exec(raw.split(":").pop());
+      if (!match) continue;
+      const radius = Number(match[1]);
+      if (radius < 16) continue;
+      findings.push(hit("mobile-continuous-corners", el, `rounded-[${radius}px] has no borderCurve: 'continuous'`, `rounded-[${radius}px]`));
+    }
+  }
+  return findings;
+}
+
+function literalRadius(prop) {
+  if (!prop || prop.dynamic) return null;
+  if (prop.kind === "number" && Number.isFinite(prop.value)) return prop.value;
+  if (prop.kind === "string" && /^\d+(?:\.\d+)?$/.test(String(prop.value).trim())) return Number(prop.value);
+  return null;
+}
+
+function literalDim(props, key) {
+  const prop = props.find((p) => p.key === key);
+  return literalRadius(prop);
+}
+
+function styleBindingDynamic(el) {
+  const attr = el.attrs.find((a) => a.name === "style");
+  if (!attr || attr.kind !== "expr") return false;
+  const text = attr.value.trim();
+  if (text.startsWith("{")) return false;
+  if (/^(?:styles|s)\.[A-Za-z_][\w]*$/.test(text)) return false;
+  return true;
 }
 
 export function secondSystems(models, ctx) {

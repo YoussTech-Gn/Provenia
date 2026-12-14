@@ -24,6 +24,8 @@ Commands are listed with the release that ships them. A command that is not pres
 | `render --compare-ref` | Clone guard against a reference | 4.1 (planned) |
 | `render --target android` | Native device evidence through `adb` with settings restored | 4.1 (planned) |
 
+`lint --profile visual-only` runs the token, anti-slop and NativeWind rules that are not mapped in `assets/rules/family-map.json`, plus the `opt-*` rules and `mobile-continuous-corners`, while the default profile `full` runs every rule.
+
 ## Exit codes
 
 `0` ran with no blocking failure; `1` ran with at least one blocking failure; `2` usage error; `3` a required capability is missing (no browser, no device), envelope written with checks `SKIPPED`; `4` internal error. `gate` exits `0` for `VERIFIED_FOR_REVIEW`, `10` for `UNVERIFIED_DRAFT`, `11` for `BLOCKED`.
