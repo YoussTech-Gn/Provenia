@@ -43,6 +43,12 @@ export function renderReport(project, gate) {
   if (superseded.length) { L.push("Superseded runs (not counted)", "", "A newer run of the same producer, surface, target and scope replaces each of these:", ""); for (const e of superseded) L.push(`- ${e.rel} → ${e.supersededBy}`); L.push(""); }
   if (proof?.waivers?.length) { L.push("## Waivers", "", "| Check | Target | Approved by | Reason |", "|---|---|---|---|"); for (const w of proof.waivers) L.push(`| \`${w.check}\` | ${cell(w.target)} | ${w.approvedBy} | ${cell(w.reason)} |`); L.push(""); }
   if (config?.rtl) { L.push("## RTL components", "", "| Component | Surface | Status | Check |", "|---|---|---|---|"); for (const r of proof?.rtlComponents ?? []) L.push(`| ${cell(r.component)} | ${r.surface ?? "web"} | ${r.status} | ${cell(r.checkRef)} |`); L.push(""); }
+  const motionRuns = fresh.filter((e) => e.env.tool === "provenia motion");
+  if (motionRuns.length) {
+    L.push("## Motion evidence (imported from Kinetia)", "", config?.motion?.required ? "Required by config.motion (gate rule G21)." : "Shown for review only: config.motion.required is false, so these checks do not change the state.", "", "Provenia did not run these probes; each check is a lead and is not re-verified.", "", "| Check | Surface | Status | Producer | Run |", "|---|---|---|---|---|");
+    for (const e of motionRuns) for (const c of e.env.checks) L.push(`| \`${c.id}\` | ${c.surface ?? e.env.surface} | ${c.status}${c.reason ? ` (${cell(c.reason)})` : ""} | ${cell(`${e.env.producer?.tool ?? ""} ${e.env.producer?.version ?? ""}`.trim())} | ${e.rel} |`);
+    L.push("");
+  }
   const rnweb = fresh.filter((e) => e.env.surface === "rn-web");
   if (rnweb.length) L.push("## MEASURED(surface=rn-web)", "", "Web rendering of the same code; native checks NOT_TESTED.", "", ...rnweb.map((e) => `- ${e.rel}`), "");
   const limits = [...new Set(fresh.flatMap((e) => e.env.limits ?? []))];

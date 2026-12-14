@@ -6,7 +6,7 @@ import { requiredChecks, getAdapter } from "./adapters/index.mjs";
 import { counted } from "./project.mjs";
 import { ledgerId } from "./lint/engine.mjs";
 
-export const ALLOWED_PRODUCERS = ["provenia measure-image", "provenia extract-url", "provenia render", "provenia contrast"];
+export const ALLOWED_PRODUCERS = ["provenia measure-image", "provenia extract-url", "provenia render", "provenia contrast", "provenia motion"];
 export const DETERMINISTIC = ["provenia measure-image", "provenia contrast", "provenia lint"];
 const AGENT_UNWAIVABLE = new Set(["measured-unverifiable", "implemented-unresolved", "render-overflow-x", "render-target-wcag", "render-contrast-text", "schema"]);
 const RANK = { VERIFIED_FOR_REVIEW: 2, UNVERIFIED_DRAFT: 1, BLOCKED: 0 };
@@ -83,6 +83,7 @@ export function evaluate(project, { strict = false, reverify = null } = {}) {
   const { config, proof } = project;
   const tier = proof?.tier ?? config?.tier;
   let surfaceReq = null;
+  let motion = null; // G21 summary: PASS | FAIL | NOT_TESTED, or null when motion is not required
 
   // G1 schemas
   if (project.schemaErrors.length) {
@@ -128,6 +129,7 @@ export function evaluate(project, { strict = false, reverify = null } = {}) {
       }
     }
     for (const env of fresh.filter((x) => (config.externalProducers ?? []).includes(x.env.tool))) warnings.push(`${env.rel}: external producer, reverifiable: false`);
+    for (const env of fresh.filter((x) => x.env.tool === "provenia motion")) warnings.push(`${env.rel}: imported from Kinetia, not re-verified`);
     rules.push({ id: "G3", outcome: "pass" });
   } else rules.push({ id: "G3", outcome: "not-applicable" });
   if (g2.length) {
@@ -272,6 +274,36 @@ export function evaluate(project, { strict = false, reverify = null } = {}) {
       rules.push({ id: "G16", outcome: "pass", surface: p, findings: [`device kinds: ${[...new Set(freshNative.map((e) => e.env.device.kind))].join(", ")}`] });
     }
   }
+  // G21 motion evidence imported from Kinetia (`provenia motion`). Only when config.motion.required.
+  // A missing, SKIPPED or FAILed motion check caps the surface at UNVERIFIED_DRAFT, never BLOCKED.
+  const motionCfg = config.motion ?? {};
+  if (motionCfg.required) {
+    const inScope = Object.keys(surfaceReq).filter((s) => surfaceReq[s] === "required");
+    const targets = (motionCfg.surfaces ?? []).length ? motionCfg.surfaces.filter((s) => inScope.includes(s)) : inScope;
+    const states = [];
+    for (const s of targets) {
+      const ids = isNative(s) ? ["motion-still-runs", "motion-capture-adequate"] : ["motion-reduced-motion", "motion-interruption", ...(config.rtl ? ["motion-direction"] : [])];
+      const how = isNative(s) ? "`analyze_recording` on a screen recording" : "`interrupt_probe`";
+      const missing = [], failed = [];
+      for (const id of ids) {
+        const found = results.filter((c) => c.tool === "provenia motion" && c.id === id && c.surface === s);
+        const waivedFail = (c) => c.status === "FAIL" && waived(c) && !(isNative(s) && waived(c).approvedBy !== "user");
+        if (!found.length || found.every((c) => c.status === "SKIPPED")) missing.push(id);
+        else if (found.some((c) => c.status === "FAIL" && !waivedFail(c))) failed.push(id);
+        else if (!found.some((c) => c.status === "PASS" || waivedFail(c))) missing.push(id);
+      }
+      if (missing.length || failed.length) {
+        const parts = [...(missing.length ? [`missing or skipped: ${missing.join(", ")}`] : []), ...(failed.length ? [`FAIL: ${failed.join(", ")}`] : [])];
+        cap(s, "UNVERIFIED_DRAFT", "G21", `motion (${s}): ${parts.join("; ")}`);
+        findings.push({ rule: "G21", id: "motion-evidence", surface: s, message: parts.join("; ") });
+        fixes.push(`motion (${s}): run Kinetia ${how} then \`provenia motion --from <report.json>\` (${parts.join("; ")})`);
+      }
+      states.push(failed.length ? "FAIL" : missing.length ? "NOT_TESTED" : "PASS");
+    }
+    motion = states.includes("FAIL") ? "FAIL" : states.includes("NOT_TESTED") || !states.length ? "NOT_TESTED" : "PASS";
+    if (motion === "PASS") rules.push({ id: "G21", outcome: "pass" });
+  } else rules.push({ id: "G21", outcome: "not-applicable" });
+
   for (const e of project.envelopes.filter((x) => x.env.restore && x.env.restore.ok === false)) {
     warnings.push(`G20 ${e.rel}: device settings were not restored; restore them with: ${(e.env.restore.commands ?? ["see the envelope restore object"]).join(" && ")}`);
   }
@@ -290,7 +322,7 @@ export function evaluate(project, { strict = false, reverify = null } = {}) {
     }
     const states = Object.values(surfaceStates).map((x) => x.state).filter((x) => DELIVERY.includes(x));
     const state = states.length ? states.reduce(lower) : (caps["*"] ?? "UNVERIFIED_DRAFT");
-    return { state, rules, findings, fixes: [...new Set(fixes)], warnings, surfaces: surfaceStates };
+    return { state, rules, findings, fixes: [...new Set(fixes)], warnings, surfaces: surfaceStates, motion };
   }
 }
 
@@ -301,7 +333,7 @@ function validWaivers(waivers, findings, warnings) {
     const bad = (why) => { warnings.push(`waiver for ${w.check} ignored: ${why}`); findings.push({ rule: "G10", id: "waiver-invalid", message: `${w.check}: ${why}` }); };
     if ((w.reason ?? "").length < 20) { bad("reason shorter than 20 characters"); continue; }
     if (w.approvedBy === "agent") {
-      if (AGENT_UNWAIVABLE.has(w.check) || w.check.startsWith("mobile-")) { bad("only the user can waive this check"); continue; }
+      if (AGENT_UNWAIVABLE.has(w.check) || w.check.startsWith("mobile-") || (w.check.startsWith("motion-") && (!w.target || NATIVE_SURFACES.includes(w.target)))) { bad("only the user can waive this check"); continue; }
       if (++agentCount > 3) { bad("more than 3 agent waivers"); continue; }
     }
     valid.push(w);

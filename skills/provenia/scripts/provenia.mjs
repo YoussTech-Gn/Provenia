@@ -17,6 +17,7 @@ export const COMMANDS = {
   lint: "Static token, RTL, anti-slop, accessibility, motion and React Native rules",
   gate: "Decide the delivery state from the proof ledger and run artifacts",
   report: "Write .provenia/report.md",
+  motion: "Import a Kinetia motion report as gate evidence (--from report.json)",
 };
 
 function usage() {

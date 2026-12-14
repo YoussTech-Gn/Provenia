@@ -4,7 +4,10 @@ Provenia works alone. When other tools are installed, use them as evidence produ
 
 ## Family
 
-- **Kinetia** (motion): detailed motion implementation and verification (interruption, springs, Reanimated, reduced-motion and RTL probes). Kinetia reads the shared numbers in SKILL.md `## C2. Motion`; do not change them without updating Kinetia.
+- **Kinetia** (motion): detailed motion implementation and verification (interruption, springs, Reanimated, reduced-motion and RTL probes). Kinetia reads the shared numbers in SKILL.md `## C2. Motion`; do not change them without updating Kinetia. The two tools exchange JSON files only (contract `motion-evidence/1`), never code:
+  - `provenia motion --from <kinetia-report.json>` imports `kinetia interrupt_probe`, `analyze_recording` or `slop_check` output. Each check becomes `motion-<id>` (underscores to hyphens) with its status unchanged, `certainty: lead`, never blocking, `reverifiable: false`. Kinetia's own `VERIFIED/PARTIAL/NOT_TESTED` words are never mapped to a delivery state.
+  - Pass the animated source files with `--source`; editing them makes the imported evidence stale.
+  - Gate rule G21 uses it only when `config.motion.required` is true: web needs `motion-reduced-motion` and `motion-interruption` PASS (plus `motion-direction` with RTL); Android needs `motion-still-runs` and `motion-capture-adequate` PASS from a recording. Missing or failing caps that surface at `UNVERIFIED_DRAFT`, never `BLOCKED`, and the gate line ends with `motion=PASS|FAIL|NOT_TESTED`. When not required, the report lists the checks for review only.
 - **Lumeni** (UX audit): whole-journey usability and accessibility review of a running product. Provenia audits contrast, targets and focus for its own output; Lumeni reviews journeys. Both use the same JSON envelope keys.
 
 ## External evidence producers

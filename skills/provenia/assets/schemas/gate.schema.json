@@ -168,6 +168,14 @@
           }
         }
       }
+    },
+    "motion": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "NOT_TESTED"
+      ],
+      "description": "G21 summary, present only when config.motion.required is true."
     }
   }
 }

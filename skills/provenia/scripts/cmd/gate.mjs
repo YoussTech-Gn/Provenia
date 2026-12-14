@@ -20,6 +20,7 @@ export function gateLine(result) {
   let line = `PROVENIA GATE: ${result.state} (pass ${c.pass}, fail ${c.fail}, skipped ${c.skipped}, waived ${c.waived})`;
   const names = Object.keys(result.surfaces);
   if (names.some((n) => n === "android" || n === "ios")) line += " surfaces: " + names.map((n) => `${n}=${result.surfaces[n].state}`).join(" ");
+  if (result.motion) line += ` motion=${result.motion}`; // only when config.motion.required (G21)
   return line;
 }
 
@@ -57,6 +58,7 @@ export function runGate(root, { reverify = false, strict = false, now = new Date
     schema_version: SCHEMA_VERSION, tool: "provenia gate", version: VERSION,
     generatedAt: now.toISOString().replace(/\.\d{3}Z$/, "Z"),
     state: result.state, rules: result.rules, counts, fixes: result.fixes, surfaces: result.surfaces,
+    ...(result.motion ? { motion: result.motion } : {}),
     warnings: result.warnings, findings: result.findings,
     superseded: project.envelopes.filter((e) => e.superseded).map((e) => ({ rel: e.rel, by: e.supersededBy })),
   };

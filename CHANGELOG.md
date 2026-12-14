@@ -11,7 +11,25 @@ Git history starts on 2026-12-01 with two commits: `dd9ddec` (usage guide) and `
 
 ## [Unreleased]
 
-Nothing yet.
+Work toward 4.1.0 (branch, not released).
+
+### Fixed
+
+- `gate` counts only the newest run per producer (tool, surface, target, `run.scope`, device); older runs are listed as superseded in `gate.json` and `report.md` instead of blocking forever.
+- `contrast` writes the aggregate `contrast` check the web surface requires, prints one line per pair, and accepts `--scope`.
+- G6 ledger coverage reads the token objects `lint` really emits; tokens carry a `ledgerId` that satisfies the proof schema.
+- `rtl-rn-directional-icon` checks each icon element and its wrappers, reports the usage line, and knows Ionicons `chevron-forward/back`.
+- Inline `style={{…}}` findings report their real line and column.
+- NativeWind `text-left`/`text-right` follow fact NW-04: new lead rule `nw-text-align-physical`; `nw-text-start-unsupported` covers only `text-start`/`text-end`.
+- `render-font-fallback` accepts metric-compatible substitutes (Arimo, Tinos, Liberation, Carlito, Caladea) and skips text with no author font.
+- `render-arabic-typography` measures `line-height: normal` instead of skipping it.
+- The NativeWind Expo / React Native ceiling is data in fact NW-06 (`verifiedCeiling`), not constants in code.
+- `portable/PROVENIA.md` has a single `## C2. Motion` heading (checked by `check_repo`).
+
+### Added
+
+- `provenia motion --from <kinetia-report.json>` and gate rule G21 (`config.motion`), contract `motion-evidence/1` with Kinetia.
+- CI workflow (`.github/workflows/ci.yml`).
 
 ## [4.0.0] - 2026-12-12
 
