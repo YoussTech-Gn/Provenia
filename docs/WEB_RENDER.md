@@ -43,4 +43,35 @@ Browser-independent tests always cover backend selection, CDP transport, the ser
 
 `render --target rn-web` runs the same browser audit for an Expo Web URL or static export directory. It records browser checks on the `rn-web` surface. Native checks remain `NOT_TESTED`. G19 keeps Android at `UNVERIFIED_DRAFT` when only Expo Web render evidence is available.
 
-`render --target android` is available separately. It was exercised on a physical API 37 phone and its integration tests use synthetic adb responses; Arabic and RTL capture on a device has not been run. Extract-url, clone comparison, hooks and evals are planned for a later release.
+## extract-url
+
+`extract-url <url|file>` reads computed colours, font families, sizes, line heights, spacing and radii. Each measurement is `class: MEASURED` and `surface: web`. The envelope target is the URL with the query and hash removed. The run input is the saved HTML snapshot (`snapshot.html` beside the envelope) and its SHA-256. The command does not write `refs.json`. A URL that contains a username or password is a usage error and is not requested. With no browser, `extract-computed-styles` is `SKIPPED` (`no-browser`) and the process exits 3, the same reporting `render --target web` uses.
+
+```sh
+node skills/provenia/scripts/provenia.mjs extract-url tests/fixtures/web/extract-styles --breakpoints off --json
+```
+
+The browser test for that fixture was run on this machine with the installed Chrome. It checked that every measurement was `MEASURED` on `web`, that the six kinds were present, and that the snapshot hash matched the file. It did not record a separate numeric score.
+
+## Clone guard
+
+`render --compare-ref <id>` loads the PNG registered by `ref add`, renders the page at that reference's width (`cssWidth` when it is an integer CSS pixel width, otherwise the PNG pixel width), and compares the viewport screenshot with the PNG. The check id is `render-reference-clone`, `certainty: certain`. It is a blocking `FAIL` when the similarity exceeds the threshold. A missing reference, a non-PNG, or a file whose bytes no longer match `refs.json` is a usage error. No browser skips the check with `no-browser`.
+
+The similarity is `0.35 * palette + 0.65 * hash`. The palette term is `exp(-mean OKLab Delta E / 20)` between k-means families (`k=6`, seed 1, at most 20,000 sampled pixels). The hash term is `1` minus the Hamming distance of an 8×8 average hash of relative luminance, divided by 64. Pixels that are not fully opaque are composited on white before either term. The palette of an unrelated pair can be closer than a recolour, because neutral grays sit nearer a card's cream and white than a hue shift does. The hash is what separates the same layout from a different one. The threshold uses the combined score.
+
+The three pairs under `tests/fixtures/clone/` are SYNTHETIC. `tests/fixtures/clone/make-pairs.mjs` draws them and says so in its header. They are not screenshots. The measured scores below are the stdout of:
+
+```sh
+node tests/fixtures/clone/make-pairs.mjs
+```
+
+```text
+identical similarity=1 palette=1 hash=1
+recolour similarity=0.8053098590642039 palette=0.44374245446915417 hash=1
+unrelated similarity=0.4136253419952606 palette=0.6594652628436017 hash=0.28125
+threshold=0.61
+```
+
+The threshold is 0.61, between the unrelated score 0.4136253419952606 and the recoloured score 0.8053098590642039. Identical is 1, so it fails the guard. The recoloured layout is above 0.61, so it fails too. The unrelated layout is below 0.61, so it passes. No live-page clone comparison was used to choose the threshold.
+
+`render --target android` is available separately. It was exercised on a physical API 37 phone and its integration tests use synthetic adb responses; Arabic and RTL capture on a device has not been run. Gate hooks and the eval scenarios are planned for a later release.

@@ -6,10 +6,12 @@ import { fontOffenders } from "../lib/render/font-aliases.mjs";
 import { createEnvelope, addCheck, addMeasurement, skipAll, writeEnvelope, exitCodeFor, EXIT } from "../lib/envelope.mjs";
 import { renderAndroid } from "../lib/render/android.mjs";
 import { sha256 } from "../lib/hash.mjs";
+import { decodePng } from "../lib/png.mjs";
 import { validate, loadSchema } from "../lib/schema.mjs";
 import { resolveBackend, launchBrowser } from "../lib/browser.mjs";
 import { evaluate } from "../lib/cdp.mjs";
 import { serveLocal } from "../lib/render/server.mjs";
+import { CLONE_CHECK, loadCompareReference, referenceCloneCheck } from "../lib/render/clone.mjs";
 import { resolveWidths, stylesheetMedia } from "../lib/render/widths.mjs";
 import { layoutProbe, mirrorBoxes, compareMirror, focusSnapshot } from "../lib/render/probes.mjs";
 
@@ -133,10 +135,11 @@ export async function main(argv) {
   const { flags, positionals } = parseArgs(argv, {
     target: { type: "string", default: "web" }, root: { type: "string" }, widths: { type: "string" }, serial: { type: "string" },
     breakpoints: { type: "string", default: "auto" }, height: { type: "string", default: "900" },
-    rtl: { type: "string", default: "auto" }, state: { type: "string", multiple: true },
+    rtl: { type: "string", default: "auto" },     state: { type: "string", multiple: true },
     "focus-walk": { type: "string", default: "30" }, deterministic: { type: "boolean", default: false },
-    backend: { type: "string", default: "auto" },
+    backend: { type: "string", default: "auto" }, "compare-ref": { type: "string" },
   });
+  if (flags["compare-ref"] !== undefined && !["web", "rn-web"].includes(flags.target)) throw new UsageError("--compare-ref applies to web and rn-web renders");
   if (flags.target === "ios") throw new UsageError("render --target ios needs macOS + simctl; record a scope decision");
   if (flags.target === "android") return renderAndroid(argv, flags, positionals);
   if (!["web", "rn-web"].includes(flags.target)) throw new UsageError("render target must be web, rn-web, android or ios");
@@ -166,6 +169,7 @@ export async function main(argv) {
     if (!match || states.some((s) => s.name === match[1])) throw new UsageError("state must be a unique name=<query-or-hash>, starting with ? or #");
     states.push({ name: match[1], suffix: match[2] });
   }
+  const compare = flags["compare-ref"] === undefined ? null : loadCompareReference(root, flags["compare-ref"]);
   const resolution = resolveBackend(flags.backend);
   const nativeLimit = "Web rendering of the same code; native checks NOT_TESTED";
   const env = createEnvelope({ tool: "render", target, surface: flags.target, argv, backend: resolution.backend,
@@ -186,7 +190,7 @@ export async function main(argv) {
   };
   const rtlConfigured = flags.rtl === "on" || (flags.rtl === "auto" && config.rtl);
   if (resolution.backend === "none") {
-    skipAll(env, [...CHECKS, ...RTL_CHECKS], "no-browser"); emit(); return EXIT.NO_CAPABILITY;
+    skipAll(env, [...CHECKS, ...RTL_CHECKS, ...(compare ? [CLONE_CHECK] : [])], "no-browser"); emit(); return EXIT.NO_CAPABILITY;
   }
   let server, browser;
   const cleanup = async () => { try { await browser?.close(); } finally { await server?.close(); } };
@@ -223,6 +227,7 @@ export async function main(argv) {
       await load(location);
       await freeze(session);
     };
+    let compared = false;
     for (const state of states) {
       const stateUrl = new URL(url);
       if (state.suffix.startsWith("?")) { const [search, hash] = state.suffix.split("#"); stateUrl.search = search; stateUrl.hash = hash ?? ""; }
@@ -253,6 +258,10 @@ export async function main(argv) {
           const name = `${width}${full ? "-full" : ""}.png`;
           writeFileSync(join(shotsDir, name), bytes);
           addMeasurement(env, { kind: "screenshot", value: { path: `shots/${state.name === "initial" ? "" : `${state.name}/`}${name}`, sha256: sha256(bytes), width: dimensions?.width ?? width, height: dimensions?.height ?? height, viewportWidth: width, fullPage: full, state: state.name }, unit: "png", class: "MEASURED", method: "Chromium Page.captureScreenshot, device scale factor 1" });
+          if (compare && state.name === "initial" && !full && width === compare.width) {
+            addCheck(env, referenceCloneCheck(compare.image, decodePng(bytes), { refId: compare.id, width }));
+            compared = true;
+          }
         }
         await focusChecks(session, focusWalk, env, context);
         if (rtl) {
@@ -274,11 +283,18 @@ export async function main(argv) {
         addCheck(env, { id: "render-console-errors", status: consoleErrors.length ? "FAIL" : "PASS", blocking: true, evidence: { ...context, errors: [...consoleErrors] } });
       }
     }
+    if (compare && !compared) {
+      await session.send("Emulation.setDeviceMetricsOverride", { width: compare.width, height, deviceScaleFactor: 1, mobile: false });
+      await navigate(url);
+      const { data: png } = await session.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
+      addCheck(env, referenceCloneCheck(compare.image, decodePng(Buffer.from(png, "base64")), { refId: compare.id, width: compare.width }));
+    }
     if (server) env.run.inputs = [...server.inputs.values()].sort((a, b) => a.path.localeCompare(b.path));
     emit(); return exitCodeFor(env);
   } catch (error) {
     env.limits.push(`Run interrupted: ${error.message}`);
     for (const id of [...CHECKS, ...RTL_CHECKS]) addCheck(env, { id, status: "SKIPPED", reason: "render-interrupted", evidence: { detail: error.message } });
+    if (compare && !env.checks.some((check) => check.id === CLONE_CHECK)) addCheck(env, { id: CLONE_CHECK, status: "SKIPPED", reason: "render-interrupted", evidence: { detail: error.message } });
     emit(); throw error;
   } finally {
     process.off("SIGINT", sigint); process.off("SIGTERM", sigterm);

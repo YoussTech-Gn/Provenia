@@ -76,8 +76,10 @@ timestamps and run IDs are outside that determinism guarantee. The documented
   image adapter. A non-PNG input writes `format-needs-browser` and exits 3,
   including when `--backend none` is selected. This is not a browser decode test.
 - Interlaced and 16-bit PNG support is not supported.
-- Browser rendering, mobile/device checks, hooks, evals and clone comparison are
-  not part of these commands (browser rendering lives in `render`; device checks live in `render --target android`).
+- These commands do not render a page, run a gate hook, or compare a screenshot
+  with a reference. Browser rendering and the clone guard (`render --compare-ref`)
+  are in `docs/WEB_RENDER.md`. `extract-url` reads computed styles. Device checks
+  live in `render --target android`.
 
 ## Reproduction
 
