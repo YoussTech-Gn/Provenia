@@ -2,8 +2,9 @@
 // Decides VERIFIED_FOR_REVIEW / UNVERIFIED_DRAFT / BLOCKED from .provenia/ and prints, as its last
 // line, `PROVENIA GATE: <STATE> (pass n, fail n, skipped n, waived n)[ surfaces: ...]`.
 // Exit 0 / 10 / 11 for the three states, 2 usage, 4 internal error.
+// --hook claude|cursor reads JSON on stdin and prints a stop-hook decision. It never writes settings.
 import { writeFileSync, mkdtempSync, readFileSync, existsSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -15,6 +16,43 @@ import { sha256, stableStringify } from "../lib/hash.mjs";
 import { addNativeChecks } from "../lib/render/native-evidence.mjs";
 
 const router = fileURLToPath(new URL("../provenia.mjs", import.meta.url));
+
+const HOOKS = new Set(["claude", "cursor"]);
+const CURSOR_LOOP_LIMIT = 5;
+
+export function continueReason(out) {
+  const lines = ["The Provenia gate is not VERIFIED_FOR_REVIEW. Continue the work."];
+  for (const [index, fix] of out.fixes.slice(0, 3).entries()) lines.push(`${index + 1}. ${fix}`);
+  lines.push(out.line);
+  return lines.join("\n");
+}
+
+async function readHookInput() {
+  if (process.stdin.isTTY) return {};
+  const chunks = [];
+  for await (const chunk of process.stdin) chunks.push(chunk);
+  const text = Buffer.concat(chunks).toString("utf8").trim();
+  if (!text) return {};
+  try { return JSON.parse(text); }
+  catch { throw new UsageError("hook input must be JSON"); }
+}
+
+// Adapters over runGate(). They print a decision and never write Claude or Cursor settings.
+async function runHook(flags) {
+  const input = await readHookInput();
+  if (flags.hook === "claude" && input.stop_hook_active === true) return 0;
+  if (flags.hook === "cursor" && typeof input.loop_count === "number" && input.loop_count >= CURSOR_LOOP_LIMIT) return 0;
+  const root = resolve(flags.root);
+  if (!existsSync(join(root, ".provenia"))) return 0;
+  if (loadProject(root).config?.tier === "spec-only") return 0;
+  const { project, out } = runGate(root, { reverify: flags.reverify, strict: flags.strict });
+  if (existsSync(project.dir)) writeFileSync(join(project.dir, "gate.json"), stableStringify(out) + "\n");
+  if (out.state === "VERIFIED_FOR_REVIEW") return 0;
+  const reason = continueReason(out);
+  const payload = flags.hook === "claude" ? { decision: "block", reason } : { followup_message: reason };
+  process.stdout.write(JSON.stringify(payload) + "\n");
+  return 0;
+}
 
 export function gateLine(result) {
   const c = result.counts;
@@ -79,7 +117,8 @@ export function runGate(root, { reverify = false, strict = false, now = new Date
 
 export async function main(argv) {
   const { flags } = parseArgs(argv, { root: { type: "string", default: "." }, reverify: { type: "boolean", default: false }, strict: { type: "boolean", default: false }, hook: { type: "string" } }, { allowPositionals: false });
-  if (flags.hook) throw new UsageError("--hook is not available yet (planned)");
+  if (flags.hook !== undefined && !HOOKS.has(flags.hook)) throw new UsageError("--hook must be claude or cursor");
+  if (flags.hook) return runHook(flags);
   const { project, out } = runGate(flags.root, { reverify: flags.reverify, strict: flags.strict });
   if (existsSync(project.dir)) writeFileSync(join(project.dir, "gate.json"), stableStringify(out) + "\n");
   if (flags.json) process.stdout.write(stableStringify(out) + "\n");

@@ -847,9 +847,13 @@ Commands are listed with the release that ships them. A command that is not pres
 | `render --target web` | Browser render audit at several widths and RTL checks | 4.0.0 (available) |
 | `motion --from <report.json>` | Imports a Kinetia motion report (`interrupt_probe`, `analyze_recording`, `slop_check`) as lead, non-blocking `motion-*` checks; `--surface`, `--source <file>` (edits make it stale), `--scope` | 4.1 (available) |
 | `render --target rn-web` | Browser audit of a React Native web build. Native checks remain `NOT_TESTED`. | 4.1 (available) |
-| `extract-url` | Computed styles of a live or built reference | planned |
-| `render --compare-ref` | Clone guard against a reference | planned |
+| `extract-url` | Computed colours, fonts, sizes, line heights, spacing and radii from a URL or local file. Does not register a reference. | available |
+| `render --compare-ref <id>` | Clone guard against a reference PNG registered with `ref add` | available |
 | `render --target android` | Native evidence through `adb` with settings restored. Exercised on a physical API 37 phone and covered by synthetic adb tests. | 4.1 (available) |
+
+`extract-url <url|file>` reads computed styles in a browser at the same widths as `render`. Every measurement is `MEASURED` with `surface: web`. The stored target drops the URL query and hash. The run hashes the saved HTML snapshot. A URL with credentials is a usage error and is not fetched. No browser skips `extract-computed-styles` with reason `no-browser` and exits 3. `ref add` remains the only way to register a reference.
+
+`render --compare-ref <id>` compares the viewport at the reference width with the PNG from `ref add`. The width is the reference `cssWidth` when that is an integer, otherwise the PNG's pixel width. Check `render-reference-clone` is a `FAIL` lead (`certainty: lead`, never blocking) when the similarity exceeds the threshold: it points a reviewer at a possible copy and does not prove one. A missing reference is a usage error. No browser skips that check with `no-browser`. The threshold and the three synthetic scores are in the [web render note](../../../docs/WEB_RENDER.md).
 
 For Android, run `render --target android --root <project>` with the app already installed and the package and screen links configured in `.provenia/config.json`. Use `--serial <id>` when several devices are connected. The default envelope is `.provenia/native/<run-id>/render-android.json`.
 
@@ -862,6 +866,8 @@ For Android, run `render --target android --root <project>` with the app already
 ## The gate line
 
 `gate` prints as its last line `PROVENIA GATE: <STATE> (pass <n>, fail <n>, skipped <n>, waived <n>)`, followed by ` surfaces: web=… android=… ios=…` when native surfaces are configured, and by ` motion=PASS|FAIL|NOT_TESTED` when `config.motion.required` is true (rule G21). Superseded runs (an older run of the same command, surface, target and `--scope`) are not counted and are listed in `gate.json` under `superseded`. Quote that line verbatim in the handoff.
+
+`gate --hook claude` and `gate --hook cursor` read JSON on stdin and exit 0. They ask the agent to continue only when the state is not `VERIFIED_FOR_REVIEW`, and that request includes the gate line. They print nothing when `.provenia/` is missing, the tier is `spec-only`, or the project is already verified. They do not edit the user's settings. Snippets are in `assets/hooks/`.
 
 ---
 
@@ -896,7 +902,13 @@ If such a skill disagrees with Provenia about evidence or verification, Provenia
 
 ## Optional hooks
 
-Optional Claude Code and Cursor stop hooks that run `gate` are planned for a later release. They will be installed only when the user asks; Provenia never requires them.
+`gate --hook claude` and `gate --hook cursor` are output adapters. They are off unless you copy a snippet into your own settings. Provenia does not write Claude settings, Cursor settings, or `.cursor/`.
+
+Both read JSON from stdin. When the gate state is not `VERIFIED_FOR_REVIEW`, the adapter asks the agent to continue and includes the first three fixes plus the `PROVENIA GATE:` line. There is no output, and the exit code is 0, when `.provenia/` is missing, when the tier is `spec-only`, or when the state is already `VERIFIED_FOR_REVIEW`.
+
+Claude Code: copy `assets/hooks/claude-settings.json` into your Claude settings and replace `<skill>` with the installed skill path. The shape is a `Stop` command hook. `Stop` takes no matcher. The snippet sets the command timeout to 600 seconds, which is the default. If stdin has `stop_hook_active: true`, the adapter exits without blocking, because Claude is already continuing from an earlier block. Blocking prints `{"decision":"block","reason":"…"}` and exits 0. Claude Code itself stops honouring a stop hook after 8 consecutive blocks (`CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` changes that cap).
+
+Cursor: copy `assets/hooks/cursor-hooks.json` to `.cursor/hooks.json` yourself. The file requires `"version": 1`. The `stop` command prints `{"followup_message":"…"}`. Stdin carries `loop_count`, which starts at 0. The adapter sends no follow-up when `loop_count` is 5 or more, matching the default `loop_limit` of 5. This contract was read from `https://cursor.com/docs/hooks` on 2026-12-14.
 
 ---
 

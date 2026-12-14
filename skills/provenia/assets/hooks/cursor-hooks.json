@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "stop": [
+      {
+        "command": "node <skill>/scripts/provenia.mjs gate --hook cursor",
+        "loop_limit": 5
+      }
+    ]
+  }
+}

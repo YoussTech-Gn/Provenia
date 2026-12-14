@@ -9,6 +9,15 @@ The skill file title carries the version; this changelog records each release.
 
 Git history starts on 2026-12-01 with two commits: `dd9ddec` (usage guide) and `6b4e090` (the skill file). No earlier release, and no 3.0 or 3.1 text, is stored in this repository.
 
+## [Unreleased]
+
+### Added
+
+- `extract-url` reads computed colours, font families, sizes, line heights, spacing and radii from a URL or local file. Measurements are `MEASURED` on surface `web`. The saved HTML snapshot is the hashed input. The command does not register a reference, and it does not follow credentials in a URL. No browser skips the check with `no-browser`.
+- `render --compare-ref <id>` compares the viewport at the reference width with the PNG from `ref add`. `render-reference-clone` is a non-blocking lead (`FAIL`) when similarity exceeds 0.61; the threshold comes from three synthetic pairs, and real light pages also score above it. That threshold sits between the synthetic unrelated score 0.4136253419952606 and the recoloured score 0.8053098590642039 (`node tests/fixtures/clone/make-pairs.mjs`).
+- `gate --hook claude` and `gate --hook cursor` are optional stop-hook adapters. They stay off unless you copy `assets/hooks/claude-settings.json` or `assets/hooks/cursor-hooks.json` yourself. They do not write user settings.
+- Eval scenarios E7 (`evals/04-arabic-wallet-expo.md`) and E8 (`evals/05-rnweb-honesty.md`) are pass criteria only. They were not run.
+
 ## [4.1.0] - 2026-12-14
 
 Bug fixes from real use, native Android evidence, Expo Web evidence, Kinetia motion import and optical-craft lint rules. The evidence classes, gate states and `## C2. Motion` numbers are unchanged.
