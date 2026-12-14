@@ -81,7 +81,7 @@ Provenia's own list of patterns that make a native app look generated. Each is a
 
 A mobile deliverable reaches `VERIFIED_FOR_REVIEW` only with evidence from a real phone, an emulator or a simulator for every platform in scope. Expo Web (`rn-web`) evidence is labelled and capped; it never stands in for a device.
 
-`render --target android` automates the protocol below. The controller has been tested against synthetic adb responses. Each adb command is NOT_RUN on a real device. Real-device acceptance is pending.
+`render --target android` automates the protocol below. In E7, an A142 phone (API 37) captured two deep-linked screens at normal and enlarged text sizes and in dark mode. The original settings matched after the run. Arabic and RTL, locale writes, emulator coverage and other API levels remain untested in E7.
 
 1. Select exactly one device. With several attached, pass `--serial`.
 2. Read the device model, API level, fingerprint, screen size and density, and the installed app version. Provenia never installs, uninstalls or clears an app.

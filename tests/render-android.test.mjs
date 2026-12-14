@@ -70,6 +70,14 @@ test("synthetic failed restore reports exact remedial command through G20", posi
   assert.match(evaluate(loadProject(root)).warnings.join("\n"), /G20 .*font_scale 1\.15/);
 });
 
+test("Android 37 can capture when locale help exits 255 but the locale read succeeds", posix, (t) => {
+  const { env, result } = android(t, "locale-help-error");
+  assert.equal(env.captureReason, undefined);
+  assert.equal(result.status, 0, result.stderr);
+  assert.ok(env.configs[0].screens[0].screenshot);
+  assert.equal(env.restore.ok, true);
+});
+
 test("synthetic adb write error skips dependent checks and still restores the setting", posix, (t) => {
   const { env, state, result } = android(t, "setting-error");
   assert.equal(result.status, 3, result.stderr);

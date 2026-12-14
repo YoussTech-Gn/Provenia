@@ -48,8 +48,13 @@ function overflowX(screen) {
 
 function accessibleName(screen) {
   const named = new Set();
-  for (const node of interactive(screen)) {
-    if (!node.text.trim()) continue;
+  for (const node of labels(screen)) {
+    if (!node.clickable) {
+      const parent = screen.nodes[node.parent];
+      // Android can announce a grouped button's non-focusable child text.
+      if (node.focusable === false && parent?.clickable) named.add(parent);
+      continue;
+    }
     for (let parent = node.parent; parent != null; parent = screen.nodes[parent].parent) named.add(screen.nodes[parent]);
   }
   return violations(interactive(screen).filter((node) => !node.text.trim() && !node.contentDesc.trim() && !named.has(node)));

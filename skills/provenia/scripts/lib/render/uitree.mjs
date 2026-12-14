@@ -55,7 +55,8 @@ export function parseUiTree(xml) {
       if (!bounds || !["true", "false"].includes(values.clickable)) throw new Error("invalid UI node bounds or clickable flag");
       index = nodes.length;
       nodes.push({ bounds, resourceId: values["resource-id"] ?? "", contentDesc: values["content-desc"] ?? "",
-        text: values.text ?? "", clickable: values.clickable === "true", package: values.package ?? "", parent: stack.at(-1).index });
+        text: values.text ?? "", clickable: values.clickable === "true", focusable: values.focusable === "true" ? true : values.focusable === "false" ? false : undefined,
+        package: values.package ?? "", parent: stack.at(-1).index });
     }
     if (!selfClosing) stack.push({ name, index });
   }

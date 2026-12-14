@@ -138,8 +138,7 @@ function rtlLink(mobile, screen) {
 function runConfigs(env, config, device, shell, run, save) {
   const mobile = config.mobile, pkg = mobile.package;
   const systemLocale = readValue(shell, ["getprop", "persist.sys.locale"], (s) => LANGUAGE_TAG.test(s) ? s : undefined);
-  const localeHelp = device.apiLevel >= 33 ? shell("cmd", "locale", "help") : null;
-  const localeAvailable = localeHelp?.ok && /\bget-app-locales\b/.test(localeHelp.stdout) && /\bset-app-locales\b/.test(localeHelp.stdout);
+  const localeAvailable = device.apiLevel >= 33;
   const { font, night, forced, locale } = makeSettings(shell, pkg, localeAvailable);
   const settings = [font, night, forced, locale];
   if (font.original === undefined || night.original === undefined || forced.original === undefined ||

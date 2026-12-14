@@ -4,6 +4,12 @@ Sources read while designing Provenia 4.0, with the commit and date each was rea
 
 Rules that apply to every source below: ideas may be re-expressed in Provenia's own words and code; no code, prose, rule text, tables, data or fixtures are copied. Sources with no LICENSE file are read for orientation only and are not paraphrased.
 
+## Android E7 evidence (2026-12-14)
+
+A physical A142 phone running API 37 captured two installed-app routes in light mode at font scales 1, 1.3 and 2, and in dark mode at scale 1. The four original settings matched after the run. The SDK, commands, and remaining coverage gaps are in [Android shell commands](research/2026-12-facts-4.1.md#c-android-shell-commands-p1-1-render---target-android).
+
+The locale help command printed the locale operations and exited 255. The direct locale read exited 0. A separate hierarchy excerpt showed a clickable navigation item with visible text in its direct non-focusable child. [Android's guidance for grouped views](https://developer.android.com/guide/topics/ui/accessibility/views/principles-views#groups-related-content) describes this labeling pattern. The regression fixtures include sanitized excerpts from these observations.
+
 ## Sources (read 2026-12-11)
 
 | # | Source | Commit | License (as found) | Role |
