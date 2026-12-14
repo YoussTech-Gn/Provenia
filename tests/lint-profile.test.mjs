@@ -34,6 +34,7 @@ test("family-map provenia ids exist in rules.json", () => {
     ["rtl-tailwind-physical", "web:tailwind-physical"],
     ["rtl-latin-punct", "copy:ar-latin-punct"],
     ["rtl-mixed-digits", "copy:ar-mixed-digits"],
+    ["a11y-paste-blocked", "web:paste-blocked"],
   ]) assert.ok(pairs.has(`${provenia}\0${lumeni}`), `${provenia} → ${lumeni}`);
   for (const id of ["rtl-float-physical", "rtl-physical-radius", "token-hardcoded-length", "copy-filler"]) {
     assert.equal(family.entries.some((entry) => entry.provenia === id), false, id);

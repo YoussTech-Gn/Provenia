@@ -1,5 +1,5 @@
 // React Native / Expo / NativeWind adapter. Android render supplies these native checks.
-// The integration suite uses synthetic adb responses. Real-device acceptance is pending.
+// Exercised on a physical API 37 phone; the integration suite uses synthetic adb responses.
 import { lintAdapterFile } from "../lint/engine.mjs";
 
 export default {

@@ -122,3 +122,9 @@ Full notes, with a status for each item: [research/2026-12-facts-4.1.md](researc
 | github.com/nativewind/nativewind and react-native-css releases pages | page as of 2026-12-14 | MIT | reported | RC pair notes; RN 0.88 shim mention |
 | AOSP `LocaleManagerShellCommand.java` | `12f5992e4df6` | Apache-2.0 | reported | P1-1 `cmd locale set-app-locales` |
 | developer.android.com `tools/adb`, `training/tv/accessibility` | page as of 2026-12-14 | CC-BY 2.5 / Apache-2.0 | reported | P1-1 `screencap -p`, `font_scale` |
+
+## Lumeni 5.1.0 re-read (2026-12-14)
+
+| Source | Commit | License (as found) | Used for |
+|---|---|---|---|
+| YoussTech-Gn/lumeni-ux (renamed from YoussTech-Gn/lumeni) `docs/CONTRACTS.md`, `skills/lumeni/scripts/rules/web.mjs`, `copy_lint.mjs` | `c0f1ff9` | MIT | `family-map.json` re-checked: every mapped Lumeni id exists; new pair `a11y-paste-blocked` ↔ `web:paste-blocked`; `web:div-onclick` has no Provenia counterpart. Ownership table (§8a) gives Lumeni the accessibility and RTL findings when both run, which is what `--profile visual-only` does. |

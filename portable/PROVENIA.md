@@ -1,4 +1,4 @@
-<!-- generated: do not edit; Provenia 4.0.0 -->
+<!-- generated: do not edit; Provenia 4.1.0 -->
 
 ---
 name: provenia
@@ -13,12 +13,12 @@ description: >-
 license: MIT
 compatibility: Any Markdown-reading agent. Scripts need Node.js 22+. Web render needs Chrome, Chromium, Edge or Playwright; native mobile render needs adb with a phone or emulator (agent-device optional).
 metadata:
-  version: "4.0.0"
+  version: "4.1.0"
   author: "YoussTech"
   homepage: "https://github.com/YoussTech-Gn/Provenia"
 ---
 
-# PROVENIA v4.0.0: Study → Extract → Synthesize → Apply → Audit
+# PROVENIA v4.1.0: Study → Extract → Synthesize → Apply → Audit
 
 Act as a senior product designer and front-end engineer. Pursue exceptional craft through restraint, precision, and care. Learn from the user's references, create ONE original design with the product's own identity, build it in the project's existing stack, and let every claim follow evidence. Treat “Apple-level” as an ambition, never a certification or measured result.
 
@@ -847,8 +847,8 @@ Commands are listed with the release that ships them. A command that is not pres
 | `render --target web` | Browser render audit at several widths and RTL checks | 4.0.0 (available) |
 | `motion --from <report.json>` | Imports a Kinetia motion report (`interrupt_probe`, `analyze_recording`, `slop_check`) as lead, non-blocking `motion-*` checks; `--surface`, `--source <file>` (edits make it stale), `--scope` | 4.1 (available) |
 | `render --target rn-web` | Browser audit of a React Native web build. Native checks remain `NOT_TESTED`. | 4.1 (available) |
-| `extract-url` | Computed styles of a live or built reference | 4.1 (planned) |
-| `render --compare-ref` | Clone guard against a reference | 4.1 (planned) |
+| `extract-url` | Computed styles of a live or built reference | planned |
+| `render --compare-ref` | Clone guard against a reference | planned |
 | `render --target android` | Native evidence through `adb` with settings restored. Exercised on a physical API 37 phone and covered by synthetic adb tests. | 4.1 (available) |
 
 For Android, run `render --target android --root <project>` with the app already installed and the package and screen links configured in `.provenia/config.json`. Use `--serial <id>` when several devices are connected. The default envelope is `.provenia/native/<run-id>/render-android.json`.
@@ -877,7 +877,7 @@ Provenia works alone. When other tools are installed, use them as evidence produ
   - `provenia motion --from <kinetia-report.json>` imports `kinetia interrupt_probe`, `analyze_recording` or `slop_check` output. Each check becomes `motion-<id>` (underscores to hyphens) with its status unchanged, `certainty: lead`, never blocking, `reverifiable: false`. Kinetia's own `VERIFIED/PARTIAL/NOT_TESTED` words are never mapped to a delivery state.
   - Pass the animated source files with `--source`; editing them makes the imported evidence stale.
   - Gate rule G21 uses it only when `config.motion.required` is true: web needs `motion-reduced-motion` and `motion-interruption` PASS (plus `motion-direction` with RTL); Android needs `motion-still-runs` and `motion-capture-adequate` PASS from a recording. Missing or failing caps that surface at `UNVERIFIED_DRAFT`, never `BLOCKED`, and the gate line ends with `motion=PASS|FAIL|NOT_TESTED`. When not required, the report lists the checks for review only.
-- **Lumeni** (UX audit): whole-journey usability and accessibility review of a running product. Provenia audits contrast, targets and focus for its own output; Lumeni reviews journeys. Both use the same JSON envelope keys. `assets/rules/family-map.json` pairs each Provenia lint rule that checks the same condition as a Lumeni rule (read from Lumeni `docs/CONTRACTS.md` at `6961cd8`). `lint --profile visual-only` skips the mapped token, anti-slop and NativeWind rules so the two can run together without repeating those findings; without Lumeni, the default `full` profile still runs every rule.
+- **Lumeni** (UX audit): whole-journey usability and accessibility review of a running product. Provenia audits contrast, targets and focus for its own output; Lumeni reviews journeys. Both use the same JSON envelope keys. `assets/rules/family-map.json` pairs each Provenia lint rule that checks the same condition as a Lumeni rule (read from Lumeni `docs/CONTRACTS.md` at `c0f1ff9`, repository `YoussTech-Gn/lumeni-ux`). `lint --profile visual-only` runs only the visual rules (unmapped token, anti-slop and NativeWind rules, `opt-*`, `mobile-continuous-corners`) and leaves accessibility, RTL and other mobile findings to Lumeni, which owns them when both run; without Lumeni, the default `full` profile still runs every rule.
 
 ## External evidence producers
 
@@ -896,7 +896,7 @@ If such a skill disagrees with Provenia about evidence or verification, Provenia
 
 ## Optional hooks
 
-Optional Claude Code and Cursor stop hooks that run `gate` are planned for 4.1. They will be installed only when the user asks; Provenia never requires them.
+Optional Claude Code and Cursor stop hooks that run `gate` are planned for a later release. They will be installed only when the user asks; Provenia never requires them.
 
 ---
 
