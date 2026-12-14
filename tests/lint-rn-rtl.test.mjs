@@ -68,3 +68,23 @@ test("P0-4: two unmirrored icons are two findings", () => {
   const src = "export function S(){return (<View>\n<ChevronRight/>\n<ArrowLeft/>\n</View>)}";
   assert.deepEqual(iconHits(src).map((f) => f.line), [2, 3]);
 });
+
+// P0-5: inline style={{…}} findings carry the real line and column of the key.
+test("P0-5: inline style object keys report their own line and column", () => {
+  const src = [
+    'import { View } from "react-native";', "", "", "", "", "", "", "",
+    "export function A() {",
+    "  return <View style={{",
+    "    marginLeft: 8,",
+    "    paddingRight: 4 }}/>;",
+    "}",
+  ].join("\n");
+  const hits = lintSources([{ path: "A.tsx", source: src }], casesFor("rtl-rn-physical").opts).findings.filter((f) => f.ruleId === "rtl-rn-physical");
+  assert.deepEqual(hits.map((f) => [f.line, f.column]), [[11, 5], [12, 5]]);
+});
+
+test("P0-5: StyleSheet.create positions are unchanged", () => {
+  const src = 'import {StyleSheet} from "react-native";\nconst s = StyleSheet.create({\n  b: {\n    marginLeft: 8 }\n});';
+  const hits = lintSources([{ path: "A.tsx", source: src }], casesFor("rtl-rn-physical").opts).findings.filter((f) => f.ruleId === "rtl-rn-physical");
+  assert.deepEqual(hits.map((f) => [f.line, f.column]), [[4, 5]]);
+});
