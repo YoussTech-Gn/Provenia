@@ -27,6 +27,8 @@ const CASES = {
   "token-nearest": one("a.css", "a{color:#112234}", { ...web, tokens: [{ name: "ink", value: "#112233", file: "tokens.css", kind: "color" }] }),
   "opt-tabular-nums-missing": one("a.html", "<span>$12.00</span>"),
   "opt-dark-elevation-flat": one("a.css", ".dark{--surface:#111111;--surface-elevated:#0a0a0a}"),
+  "opt-concentric-radius-drift": one("a.html", "<div style=\"border-radius:24px;padding:8px\"><div style=\"border-radius:20px\"></div></div>"),
+  "opt-heading-wrap-balance": one("a.html", "<h1 style=\"font-size:2rem\">Title</h1>"),
   "rtl-physical-margin-padding": one("a.css", "a{margin-left:1px}"),
   "rtl-physical-border": one("a.css", "a{border-left-width:1px}"),
   "rtl-physical-radius": one("a.css", "a{border-top-left-radius:4px}"),

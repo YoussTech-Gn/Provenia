@@ -211,6 +211,39 @@
       "status": "implemented"
     },
     {
+      "id": "opt-concentric-radius-drift",
+      "category": "tokens",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web",
+        "rn"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "A direct child whose border radius, the parent's border radius, and the parent's uniform padding are all literals in the same file, and the inner radius is at least the outer or the outer is not the inner plus that padding.",
+      "fix": "Set the inner radius to the outer radius minus the padding between them.",
+      "credit": null,
+      "status": "implemented"
+    },
+    {
+      "id": "opt-heading-wrap-balance",
+      "category": "tokens",
+      "severity": "warn",
+      "certainty": "lead",
+      "platforms": [
+        "web"
+      ],
+      "rtlOnly": false,
+      "blockingInTiers": [],
+      "needsFact": null,
+      "summary": "An h1 or h2 whose own literal styles in the same file do not set text-wrap: balance. Missing or dynamic styles stay silent.",
+      "fix": "Set text-wrap: balance, or the text-balance class, on the heading.",
+      "credit": null,
+      "status": "implemented"
+    },
+    {
       "id": "rtl-physical-margin-padding",
       "category": "rtl",
       "severity": "error",

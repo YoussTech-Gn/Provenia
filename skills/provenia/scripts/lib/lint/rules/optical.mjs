@@ -18,7 +18,7 @@ const SURFACE_PREFIX = ["surface", "bg"];
 const ELEVATED_SUFFIX = ["elevated", "raised", "overlay", "1", "2"];
 
 export function run(model) {
-  return [...tabularFindings(model), ...elevationFindings(model)];
+  return [...tabularFindings(model), ...elevationFindings(model), ...concentricFindings(model), ...headingFindings(model)];
 }
 
 function tabularFindings(model) {
@@ -337,4 +337,80 @@ function lineOf(source, needle) {
   const at = source.indexOf(needle);
   if (at < 0) return 1;
   return source.slice(0, at).split("\n").length;
+}
+
+function concentricFindings(model) {
+  const findings = [];
+  for (const parent of model.elements) {
+    const props = styleProps(parent, model);
+    if (props.some((p) => p.dynamic && /^(?:border-radius|padding)/.test(kebab(p.key)))) continue;
+    const outer = lengthOf(props, "border-radius");
+    const padding = uniformPadding(props);
+    if (outer == null || padding == null) continue;
+    for (const child of parent.children ?? []) {
+      const childProps = styleProps(child, model);
+      if (childProps.some((p) => p.dynamic && kebab(p.key) === "border-radius")) continue;
+      const inner = lengthOf(childProps, "border-radius");
+      if (inner == null) continue;
+      if (inner < outer && outer === inner + padding) continue;
+      findings.push({
+        ruleId: "opt-concentric-radius-drift",
+        line: child.line,
+        column: child.column,
+        message: `inner radius ${inner}, outer radius ${outer}, padding ${padding}`,
+        snippet: String(inner),
+      });
+    }
+  }
+  return findings;
+}
+
+function headingFindings(model) {
+  const findings = [];
+  for (const el of model.elements) {
+    if (!/^h[12]$/i.test(el.tag)) continue;
+    if (!classReadable(el) || !styleReadable(el, model) || !classesDefined(el, model)) continue;
+    const props = styleProps(el, model);
+    if (props.some((p) => p.dynamic)) continue;
+    const css = model.declarations.filter((d) => !d.inline && selectorHits(d.selector, el));
+    if (props.length === 0 && classBases(el).length === 0 && css.length === 0) continue;
+    if (classBases(el).includes("text-balance")) continue;
+    if (props.some((p) => kebab(p.key) === "text-wrap" && String(p.value).includes("balance"))) continue;
+    if (css.some((d) => d.property === "text-wrap" && String(d.value).includes("balance"))) continue;
+    findings.push({
+      ruleId: "opt-heading-wrap-balance",
+      line: el.line,
+      column: el.column,
+      message: `${el.tag.toLowerCase()} styles do not set text-wrap: balance`,
+      snippet: el.tag.toLowerCase(),
+    });
+  }
+  return findings;
+}
+
+function uniformPadding(props) {
+  const shorthand = props.find((p) => kebab(p.key) === "padding");
+  if (shorthand) return oneLength(shorthand);
+  const four = ["padding-top", "padding-right", "padding-bottom", "padding-left"].map((name) => oneLength(props.find((p) => kebab(p.key) === name)));
+  if (four.every((n) => n != null) && four.every((n) => n === four[0])) return four[0];
+  const horizontal = oneLength(props.find((p) => kebab(p.key) === "padding-horizontal"));
+  const vertical = oneLength(props.find((p) => kebab(p.key) === "padding-vertical"));
+  if (horizontal != null && vertical != null && horizontal === vertical) return horizontal;
+  return null;
+}
+
+function lengthOf(props, name) {
+  return oneLength(props.find((p) => kebab(p.key) === name));
+}
+
+function oneLength(prop) {
+  if (!prop || prop.dynamic) return null;
+  if (prop.kind === "number" && Number.isFinite(prop.value)) return prop.value;
+  const text = String(prop.value ?? "").trim();
+  const match = /^(-?\d+(?:\.\d+)?)(px)?$/.exec(text);
+  return match ? Number(match[1]) : null;
+}
+
+function kebab(key) {
+  return String(key).replace(/[A-Z]/g, (char) => `-${char.toLowerCase()}`);
 }

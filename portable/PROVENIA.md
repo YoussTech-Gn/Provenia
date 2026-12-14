@@ -904,7 +904,7 @@ Optional Claude Code and Cursor stop hooks that run `gate` are planned for 4.1. 
 
 Static rules run by `provenia.mjs lint`. Severity `error` with certainty `certain` blocks delivery in the tiers listed; a `lead` never blocks. A rule with a fact ID is certain only for the package versions that fact lists in `assets/data/nativewind-support.json`; otherwise it is reported as a lead. RTL-only rules apply when the product has an RTL locale.
 
-81 rules.
+83 rules.
 
 ## tokens
 
@@ -921,6 +921,8 @@ Static rules run by `provenia.mjs lint`. Severity `error` with certainty `certai
 | `token-nearest` | web, rn | info / lead | Information attached to colour findings: the nearest existing token by OKLab difference of 5 or less. | Replace the literal with that token if it fits. |  |  |
 | `opt-tabular-nums-missing` | web, rn | warn / lead | A price, a numeric table cell, or a live counter/timer whose text and font styling are both literal in the same file, without tabular-nums. | Set font-variant-numeric: tabular-nums, the tabular-nums class, or fontVariant: ['tabular-nums']. |  |  |
 | `opt-dark-elevation-flat` | web, rn | warn / lead | In a dark context, an elevated surface token (surface/bg plus elevated, raised, overlay, 1 or 2) whose WCAG relative luminance is not above its base. Other names stay silent. | Lift the elevated surface above the base surface in dark mode. |  |  |
+| `opt-concentric-radius-drift` | web, rn | warn / lead | A direct child whose border radius, the parent's border radius, and the parent's uniform padding are all literals in the same file, and the inner radius is at least the outer or the outer is not the inner plus that padding. | Set the inner radius to the outer radius minus the padding between them. |  |  |
+| `opt-heading-wrap-balance` | web | warn / lead | An h1 or h2 whose own literal styles in the same file do not set text-wrap: balance. Missing or dynamic styles stay silent. | Set text-wrap: balance, or the text-balance class, on the heading. |  |  |
 
 ## rtl
 
