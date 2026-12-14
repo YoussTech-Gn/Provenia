@@ -81,9 +81,9 @@ Provenia's own list of patterns that make a native app look generated. Each is a
 
 A mobile deliverable reaches `VERIFIED_FOR_REVIEW` only with evidence from a real phone, an emulator or a simulator for every platform in scope. Expo Web (`rn-web`) evidence is labelled and capped; it never stands in for a device.
 
-The protocol, which `render --target android` will automate in 4.1:
+`render --target android` automates the protocol below. The controller has been tested against synthetic adb responses. Each adb command is NOT_RUN on a real device. Real-device acceptance is pending.
 
-1. Select exactly one device (`adb devices -l`); with several attached, name it explicitly.
+1. Select exactly one device. With several attached, pass `--serial`.
 2. Read the device model, API level, fingerprint, screen size and density, and the installed app version. Provenia never installs, uninstalls or clears an app.
 3. Save the current font scale, night mode and app locale before changing anything.
 4. For each screen, capture a baseline (light, font scale 1.0, left-to-right locale), dark, each font scale (default 1.3 and 2.0), and the Arabic locale when the product has one. Open screens through deep links from `config.mobile.screens`.
@@ -91,9 +91,9 @@ The protocol, which `render --target android` will automate in 4.1:
 6. Save the UI tree (primary evidence) and the screenshot (secondary evidence), each with a SHA-256 hash.
 7. Restore every saved setting, read it back, and report a failed restore with the exact command to fix it.
 
-Checks computed from those files: target size, safe area, horizontal overflow, accessible names, font-scale overflow and lost labels, font scale ignored, dark appearance applied, light and dark contrast, RTL applied, RTL mirrored, and Arabic ink edge. They are pure functions of the saved files, so a reviewer can re-run them offline.
+The checks cover target size, safe area, horizontal overflow, accessible names, font-scale overflow and lost labels, dark appearance, light and dark contrast, RTL application and mirroring, and Arabic ink position. Unreadable system bar insets, unresolved text pixels and unconfirmed font scaling are skipped. The tree exposes accessible bounds and text. It cannot show clipped pixels or how content outside the captured screen behaves. `gate --reverify` recomputes the checks from the saved artifacts.
 
-Until the command ships, do the same steps by hand with `adb` (screenshots with `adb exec-out screencap -p`, the UI tree with `uiautomator dump`), restore every setting you changed, record what you ran, and keep anything not run `SKIPPED`.
+For the opt-in RTL probe on older Android versions, `mobile.rtlDeeplink` must open a temporary Arabic state without storing an app preference. A single screen can use that URL directly. For multiple screens use a `{screen}` placeholder in the URL or set each screen's `arabicState` to its probe URL. The controller restores the original Force RTL setting when it changes it. Keep anything not run `SKIPPED`.
 
 ## Credits
 

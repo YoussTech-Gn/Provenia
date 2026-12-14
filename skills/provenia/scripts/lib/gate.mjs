@@ -119,7 +119,8 @@ export function evaluate(project, { strict = false, reverify = null } = {}) {
   }
   // G3 reverify
   if (reverify) {
-    for (const env of fresh.filter((x) => DETERMINISTIC.includes(x.env.tool))) {
+    for (const env of fresh.filter(({ env }) => DETERMINISTIC.includes(env.tool) ||
+      env.tool === "provenia render" && NATIVE_SURFACES.includes(env.surface))) {
       const r = reverify(env);
       if (r.status === "different") {
         for (const e of entries.filter((x) => x.class === "MEASURED" && splitRef(x.measurementRef).path === env.rel)) { unverifiable.add(e.id); g2.push(`${e.id}: re-run of ${env.rel} differs`); }
@@ -259,7 +260,7 @@ export function evaluate(project, { strict = false, reverify = null } = {}) {
     const valid = natives.filter((e) => e.env.device?.fingerprint && e.env.device?.kind && e.env.device?.capabilities && e.env.restore);
     const freshNative = valid.filter((e) => e.fresh && project.sourceHash && e.env.app?.sourceHash === project.sourceHash);
     const screens = (config.mobile?.screens ?? []).map((s) => s.name);
-    const covered = new Set(freshNative.flatMap((e) => (e.env.configs ?? []).flatMap((c) => (c.screens ?? []).map((s) => s.name))));
+    const covered = new Set(freshNative.flatMap((e) => (e.env.configs ?? []).flatMap((c) => (c.screens ?? []).filter((s) => s.idle === true).map((s) => s.name))));
     const uncovered = screens.filter((s) => !covered.has(s));
     if (valid.length && !freshNative.length) {
       cap(p, "UNVERIFIED_DRAFT", "G18", `native evidence for ${p} is stale (source changed since the device run)`);
@@ -269,7 +270,8 @@ export function evaluate(project, { strict = false, reverify = null } = {}) {
       const why = !freshNative.length ? (rnweb ? "only rn-web evidence (web rendering of the same code; native checks NOT_TESTED)" : "no device run") : `screens not covered: ${uncovered.join(", ")}`;
       findings.push({ rule: rnweb && !freshNative.length ? "G19" : "G16", id: "no-native-evidence", surface: p, message: why });
       cap(p, "UNVERIFIED_DRAFT", rnweb && !freshNative.length ? "G19" : "G16", `no-native-evidence (${p}): ${why}`);
-      fixes.push(`${p}: run render --target ${p} on a phone or emulator (planned for 4.1); until then ${p} stays UNVERIFIED_DRAFT`);
+      fixes.push(p === "android" ? "android: run render --target android with adb on a phone or emulator; its automated tests use synthetic adb responses"
+        : "ios: native evidence needs macOS + simctl; the owner can record an iOS scope decision");
     } else {
       rules.push({ id: "G16", outcome: "pass", surface: p, findings: [`device kinds: ${[...new Set(freshNative.map((e) => e.env.device.kind))].join(", ")}`] });
     }

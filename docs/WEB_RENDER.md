@@ -41,4 +41,6 @@ Unit tests use explicit geometry and color inputs with expectations derived from
 
 Browser-independent tests always cover backend selection, CDP transport, the server, missing-browser envelopes, widths and fake-DOM probes. Rendered tests skip explicitly if resolution returns `none`. The installed Edge/CDP backend is used for rendered verification. An actual Playwright-installed-browser run is NOT_RUN because no usable Playwright browser was available; the selection behavior is covered with injected resolvers.
 
-RN-web, native render targets, extract-url, clone comparison, hooks and evals ship in 4.1.
+`render --target rn-web` runs the same browser audit for an Expo Web URL or static export directory. It records browser checks on the `rn-web` surface. Native checks remain `NOT_TESTED`. G19 keeps Android at `UNVERIFIED_DRAFT` when only Expo Web render evidence is available.
+
+`render --target android` is available separately. Its integration tests use synthetic adb responses. Real-device acceptance is pending. Extract-url, clone comparison, hooks and evals are planned for 4.1.

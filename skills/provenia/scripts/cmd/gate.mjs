@@ -3,7 +3,7 @@
 // line, `PROVENIA GATE: <STATE> (pass n, fail n, skipped n, waived n)[ surfaces: ...]`.
 // Exit 0 / 10 / 11 for the three states, 2 usage, 4 internal error.
 import { writeFileSync, mkdtempSync, readFileSync, existsSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -12,6 +12,7 @@ import { loadProject, counted } from "../lib/project.mjs";
 import { evaluate } from "../lib/gate.mjs";
 import { GATE_EXIT, VERSION, SCHEMA_VERSION } from "../lib/envelope.mjs";
 import { sha256, stableStringify } from "../lib/hash.mjs";
+import { addNativeChecks } from "../lib/render/native-evidence.mjs";
 
 const router = fileURLToPath(new URL("../provenia.mjs", import.meta.url));
 
@@ -27,6 +28,15 @@ export function gateLine(result) {
 // Re-run a deterministic producer from its recorded argv and compare measurements and checks.
 export function makeReverifier(project) {
   return (entry) => {
+    if (entry.env.tool === "provenia render" && ["android", "ios"].includes(entry.env.surface)) {
+      if (entry.env.surface !== "android" || entry.env.controller !== "adb" || !Array.isArray(entry.env.deviceCommands)) {
+        return { status: "unavailable", reason: "no offline native artifacts in this envelope" };
+      }
+      const again = { ...entry.env, checks: [] };
+      addNativeChecks(again, dirname(join(project.dir, entry.rel)), project.config);
+      const same = stableStringify(again.checks) === stableStringify(entry.env.checks) && !entry.env.measurements.length;
+      return { status: same ? "same" : "different" };
+    }
     const [cmd, ...rest] = entry.env.run?.argv ?? [];
     if (!existsSync(join(fileURLToPath(new URL("..", import.meta.url)), "cmd", `${cmd}.mjs`))) return { status: "unavailable", reason: `${cmd} not in this build` };
     const out = join(mkdtempSync(join(tmpdir(), "provenia-reverify-")), "out.json");

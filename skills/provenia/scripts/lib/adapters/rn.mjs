@@ -1,6 +1,5 @@
-// React Native / Expo / NativeWind adapter. Native render (render --target android) arrives in 4.1;
-// until then the required native checks below cannot exist, so the gate keeps native surfaces at
-// UNVERIFIED_DRAFT (G16) unless the user records a scope decision (G15).
+// React Native / Expo / NativeWind adapter. Android render supplies these native checks.
+// The integration suite uses synthetic adb responses. Real-device acceptance is pending.
 import { lintAdapterFile } from "../lint/engine.mjs";
 
 export default {
