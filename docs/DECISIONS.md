@@ -46,7 +46,7 @@ Maintainer decisions for Provenia 4.0. `X-` rows were made by the maintainer (Yo
 | D-11 | Publish showcase screenshots in the public repo? | Yes, only from real runs |
 | D-12 | Install Chrome or Playwright for render acceptance? | Ask when 4.1 starts |
 | D-13 | iOS scope while no Mac or simulator is available? | Record "iOS out of scope" as a user scope decision; the gate prints `ios=OUT_OF_SCOPE` |
-| D-14 | NativeWind line for fixtures and doc examples? | Both v4 and v5 get lint fixtures; the E7 app uses whatever `nativewind` `latest` is when it is built |
+| D-14 | NativeWind line for fixtures and doc examples? | Both v4 and v5 get lint fixtures. The E7 scenario uses whatever `nativewind` `latest` is when it is built. `evals/04-arabic-wallet-expo.md` and `evals/05-rnweb-honesty.md` are scenario files only; neither was run |
 | D-15 | Installed Expo/RN newer than any pair NativeWind documents? | Warn only (`unverified-pair`) |
 | D-16 | Ship the opt-in `rn-i18n-probe` and `provenia-build` templates? | Yes, templates only (4.1) |
 | D-17 | Accept a dev deep link as the RTL switch below Android 13? | Yes, opt-in (4.1) |

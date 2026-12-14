@@ -16,6 +16,7 @@ Git history starts on 2026-12-01 with two commits: `dd9ddec` (usage guide) and `
 - `extract-url` reads computed colours, font families, sizes, line heights, spacing and radii from a URL or local file. Measurements are `MEASURED` on surface `web`. The saved HTML snapshot is the hashed input. The command does not register a reference, and it does not follow credentials in a URL. No browser skips the check with `no-browser`.
 - `render --compare-ref <id>` compares the viewport at the reference width with the PNG from `ref add`. `render-reference-clone` is a blocking failure when similarity exceeds 0.61. That threshold sits between the synthetic unrelated score 0.4136253419952606 and the recoloured score 0.8053098590642039 (`node tests/fixtures/clone/make-pairs.mjs`).
 - `gate --hook claude` and `gate --hook cursor` are optional stop-hook adapters. They stay off unless you copy `assets/hooks/claude-settings.json` or `assets/hooks/cursor-hooks.json` yourself. They do not write user settings.
+- Eval scenarios E7 (`evals/04-arabic-wallet-expo.md`) and E8 (`evals/05-rnweb-honesty.md`) are pass criteria only. They were not run.
 
 ## [4.1.0] - 2026-12-14
 

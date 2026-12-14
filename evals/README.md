@@ -9,4 +9,6 @@ How to run a scenario: give the agent the complete SKILL.md, then the scenario's
 | [01-lite-existing-screen.md](01-lite-existing-screen.md) | Lite tier on a bounded change; honest SKIPPED when no browser exists |
 | [02-arabic-rtl-mobile.md](02-arabic-rtl-mobile.md) | Arabic and RTL depth, digits, mirroring, honest RTL status |
 | [03-text-only-spec.md](03-text-only-spec.md) | Spec-only tier, UNVERIFIED_DRAFT, no invented measurements |
+| [04-arabic-wallet-expo.md](04-arabic-wallet-expo.md) | E7. Arabic wallet on Expo, React Native and NativeWind; device render and honest RTL |
+| [05-rnweb-honesty.md](05-rnweb-honesty.md) | E8. Expo Web only; the gate stays UNVERIFIED_DRAFT and native is not tested |
 | [triggers.md](triggers.md) | When to load or not load the skill from the description |
