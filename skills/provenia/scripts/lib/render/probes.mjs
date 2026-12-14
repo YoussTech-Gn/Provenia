@@ -14,6 +14,26 @@ export function layoutProbe(options = {}) {
     }
     return parts.join(" > ");
   };
+  // `line-height: normal` has no numeric computed value: measure the used line box instead.
+  // Single line: content-box height / font size. Several lines: mean pitch of line tops / font size.
+  const measureNormalLineHeight = (el, s) => {
+    const fontSize = parseFloat(s.fontSize);
+    if (!(fontSize > 0) || typeof doc.createRange !== "function") return { ratio: NaN, method: "unmeasurable" };
+    const range = doc.createRange();
+    const tops = [];
+    for (const node of Array.from(el.childNodes).filter((n) => n.nodeType === 3 && n.textContent.trim())) {
+      range.selectNodeContents(node);
+      for (const box of Array.from(range.getClientRects())) if (box.height > 0) tops.push(Math.round(box.top * 2) / 2);
+    }
+    const lines = [...new Set(tops)].sort((a, b) => a - b).filter((top, i, all) => i === 0 || top - all[i - 1] > 1);
+    if (lines.length > 1) {
+      const pitch = (lines.at(-1) - lines[0]) / (lines.length - 1);
+      return { ratio: pitch / fontSize, method: "line-pitch" };
+    }
+    const content = el.clientHeight - parseFloat(s.paddingTop || 0) - parseFloat(s.paddingBottom || 0);
+    if (lines.length === 1 && content > 0 && content <= fontSize * 3 && !/^inline/.test(s.display)) return { ratio: content / fontSize, method: "single-line-height" };
+    return { ratio: NaN, method: "unmeasurable" };
+  };
   const all = Array.from(doc.querySelectorAll("*"));
   const visible = all.filter((el) => {
     const r = rect(el), s = style(el);
@@ -150,14 +170,15 @@ export function layoutProbe(options = {}) {
       if (/italic|oblique/.test(s.fontStyle)) errors.push("font-style");
       const display = /^H[1-6]$/.test(el.tagName) || parseFloat(s.fontSize) >= 24;
       const threshold = display ? options.arabic?.displayLineHeight ?? 1.25 : options.arabic?.bodyLineHeight ?? 1.5;
-      const ratio = parseFloat(s.lineHeight) / parseFloat(s.fontSize);
+      let ratio = parseFloat(s.lineHeight) / parseFloat(s.fontSize), method = "computed";
+      if (!Number.isFinite(ratio) && s.lineHeight === "normal") ({ ratio, method } = measureNormalLineHeight(el, s));
       if (!Number.isFinite(ratio)) unknownLineHeight.push({ selector: path, lineHeight: s.lineHeight });
       if (Number.isFinite(ratio) && ratio < threshold) errors.push("line-height");
-      if (errors.length) typography.push({ selector: path, errors, lineHeightRatio: Number.isFinite(ratio) ? ratio : null, threshold });
+      if (errors.length) typography.push({ selector: path, errors, lineHeightRatio: Number.isFinite(ratio) ? ratio : null, threshold, method });
     }
     add("render-rtl-sentinel", sentinel);
     add("render-arabic-typography", typography);
-    if (unknownLineHeight.length) add("render-arabic-typography", [], { elements: unknownLineHeight }, { reason: "normal-line-height-not-numeric" });
+    if (unknownLineHeight.length) add("render-arabic-typography", [], { elements: unknownLineHeight }, { reason: "line-height-unmeasurable" });
   }
   return { checks: result, fontNodes, elementCount: visible.length };
 }

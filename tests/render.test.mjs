@@ -292,3 +292,25 @@ test("P0-7: real browser: a page with no author font is SKIPPED no-author-font, 
   assert.ok(font.length);
   assert.ok(font.every((c) => c.status === "SKIPPED" && c.reason === "no-author-font"), JSON.stringify(font.map((c) => [c.status, c.reason])));
 });
+
+// P0-8: `line-height: normal` is measured, not skipped (a SKIPPED required check blocks VERIFIED).
+test("P0-8: real browser: Arabic text with line-height normal is measured (single line and multi-line)", { timeout: 120000 }, (t) => {
+  if (resolveBackend().backend === "none") { t.skip("no-browser"); return; }
+  const dir = temporary(t);
+  writeFileSync(join(dir, "index.html"), `<!doctype html><html lang="ar" dir="rtl"><body style="margin:0">
+<p id="one" style="font-size:16px">مرحبا بكم في الرحلة</p>
+<p id="many" style="font-size:16px;width:120px">مرحبا بكم في الرحلة الطويلة عبر الواحة الخضراء في الصباح الباكر</p>
+<p id="tall" style="font-size:16px;line-height:1.8">مرحبا بكم في الرحلة</p>
+</body></html>`);
+  const result = run(join(dir, "index.html"), join(dir, "out"), "--rtl", "on", "--breakpoints", "off");
+  const env = JSON.parse(result.stdout);
+  const typo = env.checks.filter((c) => c.id === "render-arabic-typography");
+  assert.ok(typo.length);
+  assert.ok(!typo.some((c) => c.status === "SKIPPED"), JSON.stringify(typo.map((c) => [c.status, c.reason])));
+  const offenders = typo.flatMap((c) => c.evidence.offenders);
+  const one = offenders.find((o) => o.selector.endsWith("p:nth-of-type(1)"));
+  const many = offenders.find((o) => o.selector.endsWith("p:nth-of-type(2)"));
+  assert.ok(one && one.errors.includes("line-height") && one.method === "single-line-height", JSON.stringify(offenders));
+  assert.ok(many && many.method === "line-pitch" && many.lineHeightRatio > 0.9 && many.lineHeightRatio < 1.5, JSON.stringify(many));
+  assert.ok(!offenders.some((o) => o.selector.endsWith("p:nth-of-type(3)")));
+});
