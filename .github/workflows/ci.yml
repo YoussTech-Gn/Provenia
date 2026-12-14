@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  push:
+    branches: [Master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Browser available for the real-browser render tests
+        run: |
+          if command -v google-chrome || command -v chromium || command -v chromium-browser; then
+            echo "Chrome/Chromium found: real-browser render tests will run."
+          else
+            echo "No Chrome/Chromium on this runner: real-browser render tests will be SKIPPED (no-browser)."
+          fi
+      - run: node tools/check_repo.mjs
+      - run: node tools/build_portable.mjs --check
+      - run: node --test "tests/**/*.test.mjs"
+      - run: git diff --check
