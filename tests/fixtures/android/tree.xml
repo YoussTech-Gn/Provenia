@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC: hand-written Android UI hierarchy, not a device capture. -->
+<hierarchy rotation="0">
+  <node package="com.example.fixture" resource-id="root" bounds="[0,0][200,160]" clickable="false">
+    <node package="com.example.fixture" resource-id="button" content-desc="" text="" clickable="true" bounds="[10,30][70,90]">
+      <node package="com.example.fixture" resource-id="label" text="Save &amp; close" clickable="true" bounds="[10,30][70,90]" />
+    </node>
+  </node>
+</hierarchy>

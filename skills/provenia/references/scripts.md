@@ -15,14 +15,16 @@ Commands are listed with the release that ships them. A command that is not pres
 | `contrast` | Contrast of colour pairs; records MEASURED results for exact pairs | 4.0.0 (available) |
 | `measure-image` | Colour, area share and rhythm from a reference image, with uncertainty; a non-flat region is downgraded to INFERRED | 4.0.0 (available) |
 | `lint` | Static token, RTL, anti-slop, accessibility, motion and React Native / NativeWind rules; text, JSON or SARIF; baseline support; drift score | 4.0.0 (available) |
-| `gate` | Decides `VERIFIED_FOR_REVIEW`, `UNVERIFIED_DRAFT` or `BLOCKED` per surface from the ledger and run artifacts; `--reverify` re-runs deterministic producers | 4.0.0 (available) |
+| `gate` | Decides `VERIFIED_FOR_REVIEW`, `UNVERIFIED_DRAFT` or `BLOCKED` per surface from the ledger and run artifacts. `--reverify` re-runs deterministic producers and replays saved Android artifacts offline. | 4.0.0 (available) |
 | `report` | Writes `.provenia/report.md` with the proof table and check results | 4.0.0 (available) |
 | `render --target web` | Browser render audit at several widths and RTL checks | 4.0.0 (available) |
 | `motion --from <report.json>` | Imports a Kinetia motion report (`interrupt_probe`, `analyze_recording`, `slop_check`) as lead, non-blocking `motion-*` checks; `--surface`, `--source <file>` (edits make it stale), `--scope` | 4.1 (available) |
 | `render --target rn-web` | Browser render of a React Native web build, clone guard | 4.1 (planned) |
 | `extract-url` | Computed styles of a live or built reference | 4.1 (planned) |
 | `render --compare-ref` | Clone guard against a reference | 4.1 (planned) |
-| `render --target android` | Native device evidence through `adb` with settings restored | 4.1 (planned) |
+| `render --target android` | Native evidence through `adb` with settings restored. Integration tested against synthetic adb; real-device acceptance pending. | 4.1 (available) |
+
+For Android, run `render --target android --root <project>` with the app already installed and the package and screen links configured in `.provenia/config.json`. Use `--serial <id>` when several devices are connected. The default envelope is `.provenia/native/<run-id>/render-android.json`.
 
 ## Exit codes
 

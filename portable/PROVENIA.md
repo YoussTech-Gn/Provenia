@@ -529,9 +529,9 @@ Provenia's own list of patterns that make a native app look generated. Each is a
 
 A mobile deliverable reaches `VERIFIED_FOR_REVIEW` only with evidence from a real phone, an emulator or a simulator for every platform in scope. Expo Web (`rn-web`) evidence is labelled and capped; it never stands in for a device.
 
-The protocol, which `render --target android` will automate in 4.1:
+`render --target android` automates the protocol below. The controller has been tested against synthetic adb responses. Each adb command is NOT_RUN on a real device. Real-device acceptance is pending.
 
-1. Select exactly one device (`adb devices -l`); with several attached, name it explicitly.
+1. Select exactly one device. With several attached, pass `--serial`.
 2. Read the device model, API level, fingerprint, screen size and density, and the installed app version. Provenia never installs, uninstalls or clears an app.
 3. Save the current font scale, night mode and app locale before changing anything.
 4. For each screen, capture a baseline (light, font scale 1.0, left-to-right locale), dark, each font scale (default 1.3 and 2.0), and the Arabic locale when the product has one. Open screens through deep links from `config.mobile.screens`.
@@ -539,9 +539,9 @@ The protocol, which `render --target android` will automate in 4.1:
 6. Save the UI tree (primary evidence) and the screenshot (secondary evidence), each with a SHA-256 hash.
 7. Restore every saved setting, read it back, and report a failed restore with the exact command to fix it.
 
-Checks computed from those files: target size, safe area, horizontal overflow, accessible names, font-scale overflow and lost labels, font scale ignored, dark appearance applied, light and dark contrast, RTL applied, RTL mirrored, and Arabic ink edge. They are pure functions of the saved files, so a reviewer can re-run them offline.
+The checks cover target size, safe area, horizontal overflow, accessible names, font-scale overflow and lost labels, dark appearance, light and dark contrast, RTL application and mirroring, and Arabic ink position. Unreadable system bar insets, unresolved text pixels and unconfirmed font scaling are skipped. The tree exposes accessible bounds and text. It cannot show clipped pixels or how content outside the captured screen behaves. `gate --reverify` recomputes the checks from the saved artifacts.
 
-Until the command ships, do the same steps by hand with `adb` (screenshots with `adb exec-out screencap -p`, the UI tree with `uiautomator dump`), restore every setting you changed, record what you ran, and keep anything not run `SKIPPED`.
+For the opt-in RTL probe on older Android versions, `mobile.rtlDeeplink` must open a temporary Arabic state without storing an app preference. A single screen can use that URL directly. For multiple screens use a `{screen}` placeholder in the URL or set each screen's `arabicState` to its probe URL. The controller restores the original Force RTL setting when it changes it. Keep anything not run `SKIPPED`.
 
 ## Credits
 
@@ -764,7 +764,7 @@ Mobile limits:
 
 Every measurement and check names the surface it came from: `web`, `rn-web`, `android` or `ios`. `android` and `ios` are native. A claim about a native platform is supported only by evidence from that platform. `rn-web` evidence never satisfies a native requirement; a mobile deliverable verified only in Expo Web stays `UNVERIFIED_DRAFT` for that platform.
 
-Native device evidence comes from the `render --target android` command, which is planned for 4.1 (see `scripts.md`). Until it ships, every native platform in scope is honestly `UNVERIFIED_DRAFT`, unless the user records a scope decision that removes it.
+Android device evidence comes from `render --target android`. Its integration tests use synthetic adb responses and real-device acceptance is pending. `gate --reverify` recomputes Android checks from saved, hashed artifacts offline. iOS needs a separate device workflow or a recorded user scope decision.
 
 ---
 
@@ -842,14 +842,16 @@ Commands are listed with the release that ships them. A command that is not pres
 | `contrast` | Contrast of colour pairs; records MEASURED results for exact pairs | 4.0.0 (available) |
 | `measure-image` | Colour, area share and rhythm from a reference image, with uncertainty; a non-flat region is downgraded to INFERRED | 4.0.0 (available) |
 | `lint` | Static token, RTL, anti-slop, accessibility, motion and React Native / NativeWind rules; text, JSON or SARIF; baseline support; drift score | 4.0.0 (available) |
-| `gate` | Decides `VERIFIED_FOR_REVIEW`, `UNVERIFIED_DRAFT` or `BLOCKED` per surface from the ledger and run artifacts; `--reverify` re-runs deterministic producers | 4.0.0 (available) |
+| `gate` | Decides `VERIFIED_FOR_REVIEW`, `UNVERIFIED_DRAFT` or `BLOCKED` per surface from the ledger and run artifacts. `--reverify` re-runs deterministic producers and replays saved Android artifacts offline. | 4.0.0 (available) |
 | `report` | Writes `.provenia/report.md` with the proof table and check results | 4.0.0 (available) |
 | `render --target web` | Browser render audit at several widths and RTL checks | 4.0.0 (available) |
 | `motion --from <report.json>` | Imports a Kinetia motion report (`interrupt_probe`, `analyze_recording`, `slop_check`) as lead, non-blocking `motion-*` checks; `--surface`, `--source <file>` (edits make it stale), `--scope` | 4.1 (available) |
 | `render --target rn-web` | Browser render of a React Native web build, clone guard | 4.1 (planned) |
 | `extract-url` | Computed styles of a live or built reference | 4.1 (planned) |
 | `render --compare-ref` | Clone guard against a reference | 4.1 (planned) |
-| `render --target android` | Native device evidence through `adb` with settings restored | 4.1 (planned) |
+| `render --target android` | Native evidence through `adb` with settings restored. Integration tested against synthetic adb; real-device acceptance pending. | 4.1 (available) |
+
+For Android, run `render --target android --root <project>` with the app already installed and the package and screen links configured in `.provenia/config.json`. Use `--serial <id>` when several devices are connected. The default envelope is `.provenia/native/<run-id>/render-android.json`.
 
 ## Exit codes
 

@@ -4,6 +4,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { parseArgs, UsageError } from "../lib/args.mjs";
 import { fontOffenders } from "../lib/render/font-aliases.mjs";
 import { createEnvelope, addCheck, addMeasurement, skipAll, writeEnvelope, exitCodeFor, EXIT } from "../lib/envelope.mjs";
+import { renderAndroid } from "../lib/render/android.mjs";
 import { sha256 } from "../lib/hash.mjs";
 import { validate, loadSchema } from "../lib/schema.mjs";
 import { resolveBackend, launchBrowser } from "../lib/browser.mjs";
@@ -130,13 +131,16 @@ async function motionCheck(session, env, context) {
 
 export async function main(argv) {
   const { flags, positionals } = parseArgs(argv, {
-    target: { type: "string", default: "web" }, root: { type: "string" }, widths: { type: "string" },
+    target: { type: "string", default: "web" }, root: { type: "string" }, widths: { type: "string" }, serial: { type: "string" },
     breakpoints: { type: "string", default: "auto" }, height: { type: "string", default: "900" },
     rtl: { type: "string", default: "auto" }, state: { type: "string", multiple: true },
     "focus-walk": { type: "string", default: "30" }, deterministic: { type: "boolean", default: false },
     backend: { type: "string", default: "auto" },
   });
-  if (flags.target !== "web") throw new UsageError("render supports --target web only; other targets are deferred");
+  if (flags.target === "ios") throw new UsageError("render --target ios needs macOS + simctl; record a scope decision");
+  if (flags.target === "android") return renderAndroid(argv, flags, positionals);
+  if (flags.target !== "web") throw new UsageError("render target must be web, android or ios");
+  if (flags.serial !== undefined) throw new UsageError("--serial requires --target android");
   if (positionals.length !== 1) throw new UsageError("render requires one URL, file or directory");
   if (!["auto", "on", "off"].includes(flags.rtl)) throw new UsageError("rtl must be auto, on or off");
   const height = Number(flags.height), focusWalk = Number(flags["focus-walk"]);

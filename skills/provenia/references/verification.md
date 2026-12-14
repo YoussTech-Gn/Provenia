@@ -98,4 +98,4 @@ Mobile limits:
 
 Every measurement and check names the surface it came from: `web`, `rn-web`, `android` or `ios`. `android` and `ios` are native. A claim about a native platform is supported only by evidence from that platform. `rn-web` evidence never satisfies a native requirement; a mobile deliverable verified only in Expo Web stays `UNVERIFIED_DRAFT` for that platform.
 
-Native device evidence comes from the `render --target android` command, which is planned for 4.1 (see `scripts.md`). Until it ships, every native platform in scope is honestly `UNVERIFIED_DRAFT`, unless the user records a scope decision that removes it.
+Android device evidence comes from `render --target android`. Its integration tests use synthetic adb responses and real-device acceptance is pending. `gate --reverify` recomputes Android checks from saved, hashed artifacts offline. iOS needs a separate device workflow or a recorded user scope decision.
