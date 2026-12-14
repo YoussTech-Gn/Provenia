@@ -8,6 +8,9 @@
 // identical 1, recolour 0.8053098590642039, unrelated 0.4136253419952606.
 // 0.61 sits between the unrelated score and the recoloured score.
 // docs/WEB_RENDER.md records the same run.
+// The result is a lead, never blocking: the six small fixture pages under tests/fixtures/web score
+// 0.886 to 1.000 against each other, so light, sparse pages exceed the threshold. It becomes a
+// blocking check only after it is calibrated on real reference and output pairs.
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { UsageError } from "../args.mjs";
@@ -93,8 +96,8 @@ export function referenceCloneCheck(reference, shot, { refId, width }) {
   return {
     id: CLONE_CHECK,
     status: fail ? "FAIL" : "PASS",
-    blocking: fail,
-    certainty: "certain",
+    blocking: false,
+    certainty: "lead",
     evidence: {
       refId, width, threshold: CLONE_THRESHOLD, ...parts,
       method: "0.35 * OKLab k-means palette similarity + 0.65 * 8x8 average-hash similarity; non-opaque pixels composited on white",

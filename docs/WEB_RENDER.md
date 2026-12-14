@@ -55,7 +55,7 @@ The browser test for that fixture was run on this machine with the installed Chr
 
 ## Clone guard
 
-`render --compare-ref <id>` loads the PNG registered by `ref add`, renders the page at that reference's width (`cssWidth` when it is an integer CSS pixel width, otherwise the PNG pixel width), and compares the viewport screenshot with the PNG. The check id is `render-reference-clone`, `certainty: certain`. It is a blocking `FAIL` when the similarity exceeds the threshold. A missing reference, a non-PNG, or a file whose bytes no longer match `refs.json` is a usage error. No browser skips the check with `no-browser`.
+`render --compare-ref <id>` loads the PNG registered by `ref add`, renders the page at that reference's width (`cssWidth` when it is an integer CSS pixel width, otherwise the PNG pixel width), and compares the viewport screenshot with the PNG. The check id is `render-reference-clone`, `certainty: lead`. It is a non-blocking `FAIL` when the similarity exceeds the threshold, because the threshold is not yet calibrated on real pages (see below). A missing reference, a non-PNG, or a file whose bytes no longer match `refs.json` is a usage error. No browser skips the check with `no-browser`.
 
 The similarity is `0.35 * palette + 0.65 * hash`. The palette term is `exp(-mean OKLab Delta E / 20)` between k-means families (`k=6`, seed 1, at most 20,000 sampled pixels). The hash term is `1` minus the Hamming distance of an 8×8 average hash of relative luminance, divided by 64. Pixels that are not fully opaque are composited on white before either term. The palette of an unrelated pair can be closer than a recolour, because neutral grays sit nearer a card's cream and white than a hue shift does. The hash is what separates the same layout from a different one. The threshold uses the combined score.
 
@@ -73,5 +73,7 @@ threshold=0.61
 ```
 
 The threshold is 0.61, between the unrelated score 0.4136253419952606 and the recoloured score 0.8053098590642039. Identical is 1, so it fails the guard. The recoloured layout is above 0.61, so it fails too. The unrelated layout is below 0.61, so it passes. No live-page clone comparison was used to choose the threshold.
+
+A check on real renders, run 2026-12-14 with Playwright Chromium at 390 × 844 on the six pages in `tests/fixtures/web` (`cloneSimilarity` on each of the 15 pairs): every pair scored between 0.886 and 1.000, above 0.61. These are small, mostly white documents, so this is not a calibration, but it shows that sparse light pages score above the threshold against each other. For that reason the check is a lead and never blocks the gate. It can become blocking only after a threshold is calibrated on real pairs: a reference and a genuine copy, and a reference and an original design for the same product.
 
 `render --target android` is available separately. It was exercised on a physical API 37 phone and its integration tests use synthetic adb responses; Arabic and RTL capture on a device has not been run. Eval scenarios E7 and E8 are files in `evals/` and were not run. `gate --hook claude` and `gate --hook cursor` are available and stay off unless you copy a snippet from `skills/provenia/assets/hooks/`.
