@@ -1,4 +1,4 @@
-// SYNTHETIC adb responses and screenshot, never taken from a device.
+// Synthetic adb driver and screenshot. Device-shaped replies use sanitized fixtures.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { encodePng } from "../../skills/provenia/scripts/lib/png.mjs";
 
@@ -9,6 +9,15 @@ const [serialFlag, serial, command, ...args] = process.argv.slice(2);
 const print = (value) => console.log(value);
 function shell() {
   const key = args.join(" ");
+  if (mode === "locale-help-error") {
+    const fixture = JSON.parse(readFileSync(new URL("../fixtures/android/locale-api37.json", import.meta.url), "utf8"));
+    if (key === "getprop ro.build.version.sdk") return print(fixture.apiLevel);
+    if (key === "cmd locale help" || key === "cmd locale get-app-locales com.example.fixture") {
+      const reply = key === "cmd locale help" ? fixture.help : fixture.get;
+      process.exitCode = reply.status;
+      return print(reply.stdout);
+    }
+  }
   const values = {
     "getprop ro.build.version.sdk": "32", "getprop ro.product.model": "synthetic",
     "getprop ro.build.fingerprint": "synthetic/fixture", "getprop persist.sys.locale": "en-US",

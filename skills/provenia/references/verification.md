@@ -98,4 +98,4 @@ Mobile limits:
 
 Every measurement and check names the surface it came from: `web`, `rn-web`, `android` or `ios`. `android` and `ios` are native. A claim about a native platform is supported only by evidence from that platform. `render --target rn-web` audits an Expo Web URL or static export. G19 keeps native platforms at `UNVERIFIED_DRAFT` when the available render evidence is from Expo Web alone.
 
-Android device evidence comes from `render --target android`. Its integration tests use synthetic adb responses and real-device acceptance is pending. `gate --reverify` recomputes Android checks from saved, hashed artifacts offline. iOS needs a separate device workflow or a recorded user scope decision.
+Android device evidence comes from `render --target android`. E7 captured light, enlarged-text and dark states on a physical API 37 phone. `gate --reverify` recomputes Android checks from saved, hashed artifacts offline. iOS needs a separate device workflow or a recorded user scope decision.

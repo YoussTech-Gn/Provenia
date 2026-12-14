@@ -61,7 +61,7 @@ You can get a design review or specification. Implementation and live checks dep
 ## What it can verify
 
 - **Web:** code checks and browser audits at several screen widths, including Arabic/RTL checks. Command-line tools require Node.js 22 or newer. Browser audits also need an existing Chrome, Chromium, Edge or usable Playwright Chromium installation.
-- **React Native / Expo.** Code checks, `render --target android` and `render --target rn-web` are available. The Android integration tests use synthetic adb responses. Real-device acceptance is pending. Expo Web rendering leaves native checks `NOT_TESTED`.
+- **React Native / Expo.** Code checks, `render --target android` and `render --target rn-web` are available. E7 captured light, enlarged-text and dark states on a physical API 37 phone. Expo Web rendering leaves native checks `NOT_TESTED`.
 - **Browser coverage:** audits have been tested with Chrome and Edge. Playwright support is implemented; execution with its browser remains untested.
 
 Results depend on the assistant and its tools. Verification supports human review; production readiness and accessibility compliance still need their own review.

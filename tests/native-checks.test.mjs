@@ -69,6 +69,14 @@ test("unreadable safe area, unsampled ink and unchanged font geometry stay SKIPP
   assert.equal(audit("mobile-font-scale-overflow", baseline(), baseline()), "SKIPPED");
 });
 
+test("Android 37 nav button uses its own non-focusable label", () => {
+  const tree = readFileSync(new URL("./fixtures/android/nav-label-api37.xml", import.meta.url), "utf8");
+  assert.equal(audit("mobile-a11y-name", screen(tree)), "PASS");
+  assert.equal(audit("mobile-a11y-name", screen(tree.replace('text="Create"', 'text=""'))), "FAIL");
+  const separateLabel = tree.replace(/(text="Create"[^>]+focusable=)"false"/, '$1"true"');
+  assert.equal(audit("mobile-a11y-name", screen(separateLabel)), "FAIL");
+});
+
 test("position checks allow 1 dp (min 2 px) of rounding; contrast between 3:1 and 4.5:1 is undecided", () => {
   // Arabic ink touching the right edge of a wrap-content view, or centred, is right for RTL.
   assert.equal(audit("mobile-rtl-ink-edge", screen(rtlTree, image({ rtl: true, inkEdge: true }))), "PASS");
