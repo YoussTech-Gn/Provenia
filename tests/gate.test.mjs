@@ -1,7 +1,7 @@
 // Gate rules G1–G20 against generated fixture projects (brief §10 items 6 and 17).
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { dirname } from "node:path";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
@@ -185,5 +185,19 @@ test("P0-1: a stale run never supersedes a fresh one (freshness is applied first
   const r = gate("verified");
   assert.equal(r.status, 0, r.stdout);
   assert.equal(runGate(join(dir, "verified")).out.superseded.length, 0);
+  makeProjects(dir);
+});
+
+// P0-2: a real `contrast` envelope (not the hand-written fixture) satisfies the web adapter.
+test("P0-2: gate accepts the envelope the real contrast command writes", () => {
+  makeProjects(dir);
+  rmSync(join(dir, "verified/.provenia/runs/c1"), { recursive: true });
+  const before = gate("verified");
+  assert.match(before.stdout, /web: run or record contrast/);
+  const r = spawnSync(process.execPath, [cli, "contrast", "#000", "#fff", "--out", join(dir, "verified/.provenia/runs/real")], { encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+  const after = gate("verified");
+  assert.equal(after.status, 0, after.stdout);
+  assert.doesNotMatch(after.stdout, /run or record contrast/);
   makeProjects(dir);
 });

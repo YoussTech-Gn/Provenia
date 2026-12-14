@@ -55,3 +55,42 @@ test("thresholds use exact ratios, invalid inputs are usage errors, quiet still 
   assert.equal(quiet.status, 0); assert.equal(quiet.stdout, "");
   assert.ok(readFileSync(join(quiet.out, "contrast.json")).length);
 });
+
+// P0-2: the web adapter requires a check with id "contrast"; per-pair checks stay as non-blocking detail.
+test("P0-2: one aggregate blocking `contrast` check plus non-blocking per-pair checks", () => {
+  const fail = cli("contrast", ["#aaa", "#fff", "--json"]);
+  assert.equal(fail.status, 1);
+  const agg = fail.envelope.checks.find((c) => c.id === "contrast");
+  assert.equal(agg.status, "FAIL"); assert.equal(agg.blocking, true);
+  assert.deepEqual(agg.evidence.failing.map((f) => f.pair), [1]);
+  const pair = fail.envelope.checks.find((c) => c.id === "contrast-pair-1");
+  assert.equal(pair.status, "FAIL"); assert.equal(pair.blocking, false);
+  const ok = cli("contrast", ["#000", "#fff", "--json"]);
+  assert.equal(ok.status, 0);
+  assert.equal(ok.envelope.checks.find((c) => c.id === "contrast").status, "PASS");
+  const path = join(temporary(), "pairs.json");
+  writeFileSync(path, JSON.stringify([["#000", "#fff"], ["#aaa", "#fff"]]));
+  const mixed = cli("contrast", ["--pairs", path, "--json"]);
+  assert.equal(mixed.status, 1);
+  const m = mixed.envelope.checks.find((c) => c.id === "contrast");
+  assert.equal(m.evidence.pairs, 2);
+  assert.deepEqual(m.evidence.failing.map((f) => f.pair), [2]);
+});
+
+test("P0-2: human output prints one line per pair and a summary line", () => {
+  const r = cli("contrast", ["#aaa", "#fff"]);
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /#AAAAAA on #FFFFFF {2}2\.32:1 {2}AA FAIL \(needs 4\.5\) {2}AAA FAIL/);
+  assert.match(r.stdout.trim().split("\n").at(-1), /^contrast: FAIL \(1 of 1 pairs failing\) {2}\S+contrast\.json$/);
+  const ok = cli("contrast", ["#000", "#fff"]);
+  assert.match(ok.stdout, /21:1 {2}AA PASS {2}AAA PASS/);
+  assert.match(ok.stdout.trim().split("\n").at(-1), /^contrast: PASS \(0 of 1 pairs failing\)/);
+  assert.equal(cli("contrast", ["#aaa", "#fff", "--quiet"]).stdout, "");
+});
+
+test("P0-2: --scope is recorded as run.scope and validated", () => {
+  const r = cli("contrast", ["#000", "#fff", "--scope", "dark", "--json"]);
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(r.envelope.run.scope, "dark");
+  assert.equal(cli("contrast", ["#000", "#fff", "--scope", "Bad Scope"]).status, 2);
+});

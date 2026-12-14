@@ -44,8 +44,19 @@ export async function main(argv) {
   results.forEach((result, i) => {
     addMeasurement(env, { kind: "contrast", value: result.ratio, unit: "ratio", class: "MEASURED", ...result,
       method: "WCAG 2.x relative luminance after source-over sRGB compositing; thresholds use unrounded ratio" });
-    addCheck(env, { id: `contrast-pair-${i + 1}`, status: result.aa_text ? "PASS" : "FAIL", blocking: true, evidence: result });
+    addCheck(env, { id: `contrast-pair-${i + 1}`, status: result.aa_text ? "PASS" : "FAIL", blocking: false, evidence: result });
   });
-  emit(env, flags, "contrast.json");
+  // The web adapter requires one check named "contrast"; it is the blocking aggregate of every pair.
+  const failing = results.map((r, i) => ({ pair: i + 1, foreground: r.resolved_foreground, background: r.resolved_background, ratio: r.ratio, needs: r.large_text ? 3 : 4.5 })).filter((_, i) => !results[i].aa_text);
+  addCheck(env, { id: "contrast", status: failing.length ? "FAIL" : "PASS", blocking: true, evidence: { pairs: results.length, failing },
+    ...(failing.length ? { message: `${failing.length} of ${results.length} pair(s) below WCAG AA text contrast` } : {}) });
+  const path = emit(env, { ...flags, quiet: true }, "contrast.json");
+  if (!flags.json && !flags.quiet) {
+    for (const r of results) {
+      const need = r.large_text ? 3 : 4.5;
+      process.stdout.write(`${r.resolved_foreground} on ${r.resolved_background}  ${r.ratio}:1  AA ${r.aa_text ? "PASS" : `FAIL (needs ${need})`}  AAA ${r.aaa_text ? "PASS" : "FAIL"}${r.large_text ? "  (large text)" : ""}\n`);
+    }
+    process.stdout.write(`contrast: ${failing.length ? "FAIL" : "PASS"} (${failing.length} of ${results.length} pairs failing)  ${path}\n`);
+  }
   return exitCodeFor(env);
 }
