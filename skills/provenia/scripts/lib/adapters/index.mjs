@@ -1,4 +1,4 @@
-// Adapter registry (brief §5.12). Each platform is one adapter behind one contract; the gate imports
+// Adapter registry (see references/mobile-native.md "Adding an adapter later" and docs/DECISIONS.md X-4). Each platform is one adapter behind one contract; the gate imports
 // only requiredChecks() and the surface vocabulary. Adapters never import each other.
 //
 // export default {

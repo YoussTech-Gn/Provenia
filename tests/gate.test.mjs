@@ -1,4 +1,4 @@
-// Gate rules G1–G20 against generated fixture projects (brief §10 items 6 and 17).
+// Gate rules G1–G20 (references/verification.md) against generated, SYNTHETIC fixture projects.
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";

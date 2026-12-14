@@ -1,5 +1,6 @@
-// Gate rules G1–G20 (brief §6.4). evaluate() is pure over a loaded project (see loadProject in
-// cmd/gate.mjs) so every rule is testable without the file system.
+// Gate rules G1–G20. Rules and states are documented in references/verification.md ("D1. Proof table
+// and status", "Honest limits of the gate", "Surfaces"). evaluate() is pure over a project loaded by
+// lib/project.mjs loadProject(), so every rule is testable without the file system.
 import { DELIVERY, NATIVE_SURFACES } from "./envelope.mjs";
 import { requiredChecks, getAdapter } from "./adapters/index.mjs";
 import { counted } from "./project.mjs";
