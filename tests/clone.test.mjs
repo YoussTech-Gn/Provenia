@@ -22,8 +22,8 @@ test("identical image FAILs the clone guard", () => {
   const check = referenceCloneCheck(pair("identical-a"), pair("identical-b"), { refId: "R1", width: 160 });
   assert.equal(check.id, "render-reference-clone");
   assert.equal(check.status, "FAIL");
-  assert.equal(check.blocking, true);
-  assert.equal(check.certainty, "certain");
+  assert.equal(check.blocking, false);
+  assert.equal(check.certainty, "lead");
   assert.ok(check.evidence.similarity > CLONE_THRESHOLD);
 });
 
@@ -31,7 +31,7 @@ test("unrelated layout PASSes the clone guard", () => {
   const check = referenceCloneCheck(pair("unrelated-a"), pair("unrelated-b"), { refId: "R1", width: 160 });
   assert.equal(check.status, "PASS");
   assert.equal(check.blocking, false);
-  assert.equal(check.certainty, "certain");
+  assert.equal(check.certainty, "lead");
   assert.ok(check.evidence.similarity <= CLONE_THRESHOLD);
 });
 
@@ -42,7 +42,8 @@ test("threshold sits between the unrelated score and the recoloured score", () =
   assert.ok(unrelated < CLONE_THRESHOLD && CLONE_THRESHOLD < recolour, `threshold ${CLONE_THRESHOLD} is not between ${unrelated} and ${recolour}`);
   const check = referenceCloneCheck(pair("recolour-a"), pair("recolour-b"), { refId: "R1", width: 160 });
   assert.equal(check.status, "FAIL");
-  assert.equal(check.blocking, true);
+  assert.equal(check.certainty, "lead");
+  assert.equal(check.blocking, false);
 });
 
 test("missing reference is a usage error", () => {
